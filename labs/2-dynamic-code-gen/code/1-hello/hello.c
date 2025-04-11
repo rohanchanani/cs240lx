@@ -31,29 +31,37 @@ static void guard3(void) { asm volatile ("bkpt"); }
 // the routines to implement.
 static inline uint32_t armv6_push(int reg) {
     assert(reg<16);
-    todo("return the machine code to push{reg}\n");
+    uint32_t result = 0xe92d0000;
+    return result | (1 << reg);
 }
 static inline uint32_t armv6_pop(int reg) {
     assert(reg<16);
-    todo("return the machine code to pop{reg}\n");
+    uint32_t result = 0xe8bd0000;
+    return result | (1 << reg);
 }
 
 // pc = where the instruction will be put.  this is 
 // needed so that you can compute the offset from <pc>
 // to <addr> which is what gets put in <bl>
 static inline uint32_t armv6_bl(uint32_t bl_pc, uint32_t target) {
-    todo("return the machine code bl to <addr>\n");
+     int result = (int) (target - (bl_pc+8)) ;
+     return 0xeb000000 | ((result >> 2) & 0xffffff);
 }
 static inline uint32_t armv6_bx(uint32_t reg) {
     assert(reg<16);
-    todo("return the machine code to bx <reg>\n");
+    uint32_t result = 0xe12fff10 | reg;
+    return result;
 }
 
 static inline uint32_t 
 armv6_ldr(uint32_t dst_reg, uint32_t src_reg, uint32_t off) {
     assert(dst_reg<16);
     assert(src_reg<16);
-    todo("return the machine code to: ldr <dst>, [<src>+#<off>]\n");
+    uint32_t result = 0xe5900000;
+    result |= (dst_reg << 12);
+    result |= (src_reg << 16);
+    result |= off;
+    return result;
 }
 
 // generate a dynamic call to hello() 
@@ -83,13 +91,14 @@ void jit_hello(void *fn, void * arg) {
     // you can look at <prelab-code-pi/4-derive-pc-reg.c>
     // or also read the manual :)
     if(arg) {
-        todo("extend this code to handle a 32-bit argument!\n");
+        code[n++] = armv6_ldr(r0, pc, 8);
     }
 
     uint32_t src = (uint32_t)&code[n];
     code[n++] = armv6_bl(src, addr);
     code[n++] = armv6_pop(lr);
     code[n++] = armv6_bx(lr);
+    code[n++] = (uint32_t) arg;
 
     printk("emitted code at %x to call routine (%x):\n", code, addr);
     for(int i = 0; i < 4; i++) 

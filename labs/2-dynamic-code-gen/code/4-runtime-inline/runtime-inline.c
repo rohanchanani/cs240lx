@@ -30,8 +30,9 @@ static int inline_on_p = 0, inline_cnt = 0;
 // bytes past the call instruction to GET32_inline
 uint32_t GET32_inline_helper(uint32_t addr, uint32_t lr) {
     if(inline_on_p) {
-        todo("smash the call instruction to just do: ldr r0, [r0]\n");
+        //todo("smash the call instruction to just do: ldr r0, [r0]\n");
         uint32_t pc = lr - 4;
+	*(uint32_t *) pc = 0xe5900000;
 
         inline_cnt++;
 
@@ -48,8 +49,20 @@ uint32_t GET32_inline_helper(uint32_t addr, uint32_t lr) {
 // go through and rewrite similar to GET32_inline -- you have to 
 // modify <runtime-inline-asm.S> as well.
 void PUT32_inline_helper(uint32_t addr, uint32_t val, uint32_t lr) {
-    inline_on_p = 0;
-    todo("implement this\n");
+    if(inline_on_p) {
+        uint32_t pc = lr - 4;
+        *(uint32_t *) pc = 0xe5801000;
+
+        inline_cnt++;
+
+        // turn inlining off while we print to make debugging easier.
+        inline_on_p = 0;
+        output("PUT: rewriting address=%x, inline count=%d\n", pc, inline_cnt);
+        inline_on_p = 1;
+    }
+
+    // manually do the load and return the first time.
+    *(volatile uint32_t*)addr = val;
 }
 
 /********************************************************************
@@ -137,6 +150,45 @@ void test_get32_10(void) {
     GET32(0);
 }
 
+// use our inline PUT32: all of these calls should get inlined.
+// a good check as an extension: after running this onece, check
+// in PUT32_inline that we never get called with an <lr> in this
+// routine.
+void test_put32_inline_10(void) {
+    PUT32_inline(0, 0);
+    PUT32_inline(0, 0);
+    PUT32_inline(0, 0);
+    PUT32_inline(0, 0);
+    PUT32_inline(0, 0);
+
+    PUT32_inline(0, 0);
+    PUT32_inline(0, 0);
+    PUT32_inline(0, 0);
+    PUT32_inline(0, 0);
+    PUT32_inline(0, 0);
+}
+
+// use the raw GET32: these won't get inlined, which
+// gives us a comparison point.
+void test_put32_10(void) {
+    PUT32(0, 0);
+    PUT32(0, 0);
+    PUT32(0, 0);
+    PUT32(0, 0);
+    PUT32(0, 0);
+
+    PUT32(0, 0);
+    PUT32(0, 0);
+    PUT32(0, 0);
+    PUT32(0, 0);
+    PUT32(0, 0);
+}
+
+static inline uint32_t armv6_b(uint32_t bl_pc, uint32_t target) {
+     int result = (int) (target - (bl_pc+8)) ;
+     return 0xea000000 | ((result >> 2) & 0xffffff);
+}
+
 // we time things a bunch of different ways.
 void notmain(void) {
     assert(!inline_cnt);
@@ -167,23 +219,22 @@ void notmain(void) {
     output("time to run 10 times inlined:       %d\n", t_inline_run10);
     output("time to run 10 times non-inlined:   %d\n", t_run10);
     output("total inline count=%d\n", inline_cnt);
-
-    todo("smash the original get32: should get same speedup\n");
     
     // smash the GET32 code to call the GET32_inline_helper, identically
     // how GET32_inline does.  you can' just copy the code since the branch
     // is relative to the destination.
     // 
     //      note: 0xe1a0100e  =  mov r1, lr
+    output("rewriting GET32\n");
     uint32_t *get_pc = (void *)GET32;
-    uint32_t orig_val0 = get_pc[0];
-    uint32_t orig_val1 = get_pc[1];
+    get_pc[0] = 0xe1a0100e;
+    get_pc[1] = armv6_b((uint32_t) &get_pc[1], (uint32_t) GET32_inline_helper); 
 
     // 1. rewrite the GET32 code to call GET32_inline.
     // 2. this will result in all caller sites to GET32 getting
     //    inlined as well.
     // 3. thus: when it runs below, should have the same speedup
-    todo("assign the new instructions to get_pc[0] and get_pc[1]\n");
+    //todo("assign the new instructions to get_pc[0] and get_pc[1]\n");
 
     output("after rewriting get32!\n");
     output("    inst[0] = %x\n", get_pc[0]);
@@ -203,5 +254,59 @@ void notmain(void) {
     output("time to run 10 times non-inlined:   %d\n", t_run10);
     output("total inline count=%d\n", inline_cnt);
 
-    todo("now implement the same thing for PUT32\n");
+    
+    output("about to test put32 inlining\n");
+    inline_on_p = 1;
+    t_inline = TIME_CYC(test_put32_inline(1));
+    t_inline_run10 = TIME_CYC(test_put32_inline(100));
+    t_run10 = TIME_CYC(test_put32(100));
+    inline_on_p = 0;
+
+    output("time to run w/ inlining overhead:   %d\n", t_inline);
+    output("time to run 10 times inlined:       %d\n", t_inline_run10);
+    output("time to run 10 times non-inlined:   %d\n", t_run10);
+    output("total inline count=%d\n", inline_cnt);
+
+
+    output("about to test put32 inlining without loop or checking\n");
+
+    // test without a loop
+    inline_on_p = 1;
+    t_inline       = TIME_CYC(test_put32_inline_10());
+    t_inline_run10 = TIME_CYC(test_put32_inline_10());
+    t_run10        = TIME_CYC(test_put32_10());
+    inline_on_p = 0;
+
+    output("time to run w/ inlining overhead:   %d\n", t_inline);
+    output("time to run 10 times inlined:       %d\n", t_inline_run10);
+    output("time to run 10 times non-inlined:   %d\n", t_run10);
+    output("total inline count=%d\n", inline_cnt);
+    
+    // smash the GET32 code to call the GET32_inline_helper, identically
+    // how GET32_inline does.  you can' just copy the code since the branch
+    // is relative to the destination.
+    // 
+    //      note: 0xe1a0100e  =  mov r1, lr
+    output("rewriting PUT32\n");
+    uint32_t *put_pc = (void *)PUT32;
+    put_pc[0] = 0xe1a0200e;
+    put_pc[1] = armv6_b((uint32_t) &put_pc[1], (uint32_t) PUT32_inline_helper); 
+
+    output("after rewriting put32!\n");
+    output("    inst[0] = %x\n", put_pc[0]);
+    output("    inst[1] = %x\n", put_pc[1]);
+    inline_on_p = 1;
+
+    // this test should now have inline overhead.
+    t_inline       = TIME_CYC(test_put32_10());
+    // this is our original: should have the same speedup.
+    t_inline_run10 = TIME_CYC(test_put32_inline_10());
+    // after inlining this should be same as the GET32_inline overhead.
+    t_run10        = TIME_CYC(test_put32_10());
+    inline_on_p = 0;
+
+    output("time to run w/ inlining overhead:   %d\n", t_inline);
+    output("time to run 10 times inlined:       %d\n", t_inline_run10);
+    output("time to run 10 times non-inlined:   %d\n", t_run10);
+    output("total inline count=%d\n", inline_cnt);
 }

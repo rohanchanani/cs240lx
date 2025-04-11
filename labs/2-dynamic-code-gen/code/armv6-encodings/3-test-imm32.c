@@ -20,7 +20,6 @@ void notmain(void) {
     for(unsigned i = 0; i < ntrials; i++) {
         uint32_t *cp = code;
         uint32_t imm32 = pi_random();
-
         cp = armv6_load_imm32(cp, r0, imm32);
         *cp++ = armv6_bx(lr);
         prefetch_flush();

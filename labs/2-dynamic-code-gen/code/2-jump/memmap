@@ -1,7 +1,44 @@
 /* you should modify this linker script  */
 SECTIONS
 {
-    /*
+    
+     LINK_ADDR = 0x8000;
+
+    /* our simple a.out header.  will add as needed. */
+    .crt0_header LINK_ADDR : {
+        /* magic cookie for sanity checking */
+        LONG(0xea00000c);
+	__hello_string__ = .;
+        /*
+         * the second word is the size of the header.  this lets us avoid changing
+         * a bunch of code as we add fields.  You should copy the entire header
+         * and just jump over it.
+         */
+        BYTE(0x68);
+        BYTE(0x65);
+        BYTE(0x6C);
+        BYTE(0x6C);
+        BYTE(0x6F);
+        BYTE(0x0);
+        BYTE(0x0);
+        BYTE(0x0);
+
+	LONG(0);
+        LONG(0);
+        LONG(0);
+        
+	LONG(0);
+	LONG(0);
+        LONG(0);
+        LONG(0);
+        LONG(0);
+        LONG(0);
+        LONG(0);
+        LONG(0);
+        LONG(0);
+        LONG(0);
+    }
+     /*
      * cs107e uses this:
      *      .text 0x8000 :  { start.o(.text*)  *(.text*) } 
      * which makes linking in start.o awkward if you don't copy it into
@@ -9,7 +46,7 @@ SECTIONS
      *
      * XXX: I cannot make text.boot work if we link start into libpi.a 
      */
-    .text 0x8000 :  { KEEP(*(.text.boot))  *(.text*) }
+    .text :  { KEEP(*(.text.boot))  *(.text*) }
     .data : { *(.data*) } 
     .rodata : { *(.rodata*) }
     .bss : {

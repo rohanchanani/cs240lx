@@ -34,6 +34,55 @@ void specialized_call_int(void) {
     int_7();
 }
 
+uint32_t pc_val_get(void) {
+    uint32_t pc;
+    asm volatile ("mov %0, pc" : "=r" (pc));
+    return pc;
+}
+
+static inline uint32_t armv6_push(int reg) {
+    assert(reg<16);
+    uint32_t result = 0xe92d0000;
+    return result | (1 << reg);
+}
+static inline uint32_t armv6_pop(int reg) {
+    assert(reg<16);
+    uint32_t result = 0xe8bd0000;
+    return result | (1 << reg);
+}
+
+static inline uint32_t armv6_bx(uint32_t reg) {
+    assert(reg<16);
+    uint32_t result = 0xe12fff10 | reg;
+    return result;
+}
+
+static inline uint32_t armv6_bl(uint32_t bl_pc, uint32_t target) {
+     int result = (int) (target - (bl_pc+8)) ;
+     return 0xeb000000 | ((result >> 2) & 0xffffff);
+}
+
+static inline uint32_t armv6_b(uint32_t bl_pc, uint32_t target) {
+     int result = (int) (target - (bl_pc+8)) ;
+     return 0xea000000 | ((result >> 2) & 0xffffff);
+}
+
+
+void int_compile(int_fp *intv, unsigned n) {
+     int inst = 0;
+     static uint32_t compile[1000];
+     compile[inst++] = armv6_push(14);
+     for (int i = 0; i < n; i++) {
+ 	compile[inst] = armv6_bl((uint32_t) &compile[inst], (uint32_t) intv[i]);
+        inst++;	
+     }
+     compile[inst++] = armv6_pop(14);
+     compile[inst++] = armv6_bx(14);
+     //result[inst++] = armv6_bx(pc_val_get(), (uint32_t) intv[n-1]);
+     void (*fp)(void) = (typeof(fp)) compile;
+     fp();
+}
+
 void notmain(void) {
     int_fp intv[] = {
         int_0,
@@ -63,6 +112,10 @@ void notmain(void) {
     // rewrite to generate specialized caller dynamically.
     cnt = 0;
     TIME_CYC_PRINT10("cost of specialized int calling", specialized_call_int() );
+    demand(cnt == n*10, "cnt=%d, expected=%d\n", cnt, n*10);
+
+    cnt = 0;
+    TIME_CYC_PRINT10("cost of compile-int calling",  int_compile(intv,n));
     demand(cnt == n*10, "cnt=%d, expected=%d\n", cnt, n*10);
 
     clean_reboot();
