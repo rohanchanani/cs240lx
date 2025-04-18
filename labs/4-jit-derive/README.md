@@ -6,9 +6,15 @@ instruction encodings rather than do by hand.
 We already saw a trivial example of reverse engineering instruction
 encodings in the first machine code
 lab:
-  - [2-dynamic-code-gen/prelab-code-pi/5-derive-add.c](2-dynamic-code-gen/prelab-code-pi/5-derive-add.c)
+  - [2-dynamic-code-gen/prelab-code-pi/5-derive-add.c](../2-dynamic-code-gen/prelab-code-pi/5-derive-add.c)
 
-Today we will generalize this a bit more.
+Today we will generalize this a bit more.  This approach is based
+on the papers "Reverse engineering instruction encodings"
+I wrote with Wilson Hsieh and Godmar Back way back in the day:
+
+  - [2-dynamic-code-gen/docs/derive-short.pdf](../2-dynamic-code-gen/docs/derive-short.pdf)
+  - [2-dynamic-code-gen/docs/derive-usenix.pdf](../2-dynamic-code-gen/docs/derive-usenix.pdf)
+
 ----------------------------------------------------------------------------
 ### Part 1: reverse engineer instructions (`code/derive.c`)
 
@@ -39,6 +45,11 @@ simple, but it gives you a feel for how the more general tricks are played:
      arm-none-eabi-as test.s -o temp1 && arm-none-eabi-objcopy -O binary temp1 temp2
      ```
      and now a file named `temp2` will contain the encoding
+
+     NOTE: I emitted special sentinals at the beginning
+     and end of the emitted code so I could find the emitted
+     instructions reliably.
+
   2. Use (1) to implement a simple cross-checker that takes a
      machine code value and cross checks it against what is produced
      by the assembler.
@@ -91,6 +102,30 @@ The same principles here are how the linker takes all your .o's and
 links them together into an executable.
 
 ----------------------------------------------------------------------------
+#### Extension: reverse engineer for your laptop
+
+Instead of just reverse engineering for the pi, you can do the same for
+your laptop.  Which might actually be more useful over the course
+of your life.  In any case: The workflow is the same, only the
+names of the commands change (you'll use your native `gcc` and
+`objdump` rather than the cross compilation ones for the ARM).
+
+Note, that some modern OSes prevent running dynamically code as an attempt
+to make the security exploits more difficult.  If you're on linux the
+code in `2-dynamic-code-gen/prelab-code-unix` shows how defeat these
+measures by compiling as follows:
+
+	    gcc -O2 -z execstack dcg.c -o dcg
+
+Macos will likely need a different approach.
+
+I would first get the dcg example to work on your laptop and then start
+deriving.  You'll have to reverse engineer how to pass parameters.  You
+can do this by writing different C routines and looking at how they
+get compiled.  The 140E note discusses this:
+[https://github.com/dddrrreee/cs140e-25win/tree/main/notes/using-gcc-for-asm](https://github.com/dddrrreee/cs140e-25win/tree/main/notes/using-gcc-for-asm).
+
+----------------------------------------------------------------------------
 #### Extension: write a more general deriver
 
 The current approach hard-codes a ton of things that should be variables.
@@ -104,6 +139,8 @@ you can:
      immediates,  labels.
   3. Automatically generate routines (or macros) to encode them.
   4. Automatically generate routines (or macros) to decode them).
+
+The two derive papers might help.
 
 ----------------------------------------------------------------------------
 #### Extension: making a `curry` routine
@@ -159,41 +196,40 @@ makes it all more generic.
 
 To keep it simple:
 
-    1. allocate memory for code and to store the argument.
-    2. generate code to load the argument and call the original
-       routine.
+ 1. allocate memory for code and to store the argument.
+ 2. generate code to load the argument and call the original
+    routine.
+
+            int foo(int x);
+            int print_msg(const char *msg) {
+                printk("%s\n", msg);
+            }
+
+            typedef (*curry_fn)(void);
+        
+            curry_fn curry(const char *type, ...) {
+                p = alloc_mem();
+                p[0] = arg;
+                code = &p[1];
+
+                va_list args;
+                va_start(args, fmt);
+                switch(*type) {
+                case 'p':
+                        code[0] = load_uimm32(va_arg(args, void *);
+                        break;
+        
+                case 'i':
+                        code[0] = load_uimm32(va_arg(args, int);
+                        break;
+                default:
+                        panic("bad type: <%s>\n", type);
+                }
+                code[1] = gen_jal(fp);
+                code[2] = gen_bx(reg_lr);
+                return &code[0];
+            }
 
 
-    int foo(int x);
-    int print_msg(const char *msg) {
-        printk("%s\n", msg);
-    }
-
-    typedef (*curry_fn)(void);
-
-    curry_fn curry(const char *type, ...) {
-        p = alloc_mem();
-        p[0] = arg;
-        code = &p[1];
-
-        va_list args;
-        va_start(args, fmt);
-        switch(*type) {
-        case 'p':
-                code[0] = load_uimm32(va_arg(args, void *);
-                break;
-
-        case 'i':
-                code[0] = load_uimm32(va_arg(args, int);
-                break;
-        default:
-                panic("bad type: <%s>\n", type);
-        }
-        code[1] = gen_jal(fp);
-        code[2] = gen_bx(reg_lr);
-        return &code[0];
-    }
-
-
-    curry_fn foo5 = curry("i", foo, 5);
-    curry_fn hello = curry("i", bar, 5);
+            curry_fn foo5 = curry("i", foo, 5);
+            curry_fn hello = curry("i", bar, 5);
