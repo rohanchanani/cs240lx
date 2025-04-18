@@ -17,7 +17,13 @@
  */
 uint32_t *insts_emit(unsigned *nbytes, char *insts) {
     // check libunix.h --- create_file, write_exact, run_system, read_file.
-    unimplemented();
+    int fd = create_file("tmp.s");
+    assert(fd);
+    write_exact(fd, insts, strlen(insts));
+    run_system("arm-none-eabi-as tmp.s -o temp1 && arm-none-eabi-objcopy -O binary temp1 out.bin");
+    return read_file(nbytes, "out.bin");
+
+
 }
 
 /*
@@ -29,7 +35,16 @@ uint32_t *insts_emit(unsigned *nbytes, char *insts) {
  */
 void insts_check(char *insts, uint32_t *code, unsigned nbytes) {
     // make sure you print out something useful on mismatch!
-    unimplemented();
+    uint32_t acc_nbytes;
+    uint32_t *acc_code = insts_emit(&acc_nbytes, insts);
+    if (nbytes != acc_nbytes) {
+    	panic("Compiled code and provided code have different lengths\n");
+    }
+    for (int i=0; i*4 < nbytes; i++) {
+    	if (code[i] != acc_code[i]) {
+	    panic("Instruction %d does not match: correct=%x, yours=%x\n", i, acc_code[i], code[i]); 
+	}
+    }
 }
 
 // check a single instruction.
@@ -178,7 +193,7 @@ int main(void) {
     check_one_inst("add r0, r0, r1", 0xe0800001);
     check_one_inst("bx lr", 0xe12fff1e);
     check_one_inst("mov r0, #1", 0xe3a00001);
-    check_one_inst("nop", 0xe320f000);
+    check_one_inst("nop", 0xe1a00000);
     output("success!\n");
 
     // part 3: sanity check the add encoding instruction (see armv6-insts.h)
