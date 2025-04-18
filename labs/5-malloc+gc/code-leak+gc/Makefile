@@ -9,8 +9,8 @@ PROGS := $(wildcard tests/gc-test[0-9]*.c)
 
 # you should  comment out all staff objs and replace with your code.
 
-#COMMON_SRC = kr-malloc.c
-STAFF_OBJS += staff-kr-malloc.o
+COMMON_SRC = kr-malloc.c
+#STAFF_OBJS += staff-kr-malloc.o
 
 # COMMON_SRC += ckalloc.c
 STAFF_OBJS += staff-ckalloc.o

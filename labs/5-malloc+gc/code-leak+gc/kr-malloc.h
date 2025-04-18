@@ -14,9 +14,8 @@
 // bad results if we use malloc/free when intend to use
 // our internal [don't need this for rpi since libpi
 // doesn't have]
-
-#   define malloc "error: should not be using malloc!"
-#   define free "error: should not be using malloc!"
+#   define malloc "error: should not be using malloc()!"
+#   define free "error: should not be using free()!"
 
 #else
 
@@ -24,7 +23,6 @@
 
     // you have to implement this: fail if it tries to free.
     void *sbrk(long increment);
-
 #endif
 
 void *kr_malloc(unsigned nbytes);

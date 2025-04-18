@@ -154,7 +154,27 @@ static void mark(const char *where, uint32_t *p, uint32_t *e) {
     // blocks the integer could point to (start, or internal)
     //
     // for each marked block: sweep through that too.
-    todo("implement the rest\n");
+    for (uint32_t *candidate = p; candidate < e; candidate++) {
+    	hdr_t *header = is_ptr(*candidate);
+	if (header) {
+	    if (header->state == ALLOCED) {
+	    	header->refs_start++;
+		if (!header->mark) {
+		    header->mark = 1;
+		    mark(where, ck_data_start(header), ck_data_end(header));
+		}
+	    }
+	}
+       	for (hdr_t *test = ck_first_alloc(); test; test=test->next) {
+	    if (ck_ptr_in_block(test, (void *) candidate) && test->state==ALLOCED) {
+	    	test->refs_middle_++;
+		if (!test->mark) {
+		    test->mark = 1;
+		    mark(where, ck_data_start(test), ck_data_end(test));
+		}
+	    }
+	}	
+    } 
 }
 
 // do a sweep, warning about any leaks.
@@ -175,8 +195,13 @@ static unsigned sweep_leak(int warn_no_start_ref_p) {
     // for maybe leaks use:
     //      ck_error(h, "GC:MAYBE LEAK of block %u [addr=%p] (no pointer to the start)\n", h->block_id, ptr);
     //
-    for(hdr_t *h = ck_first_alloc(); h; h = ck_next_hdr(h), nblocks++)
-        todo("implement the rest\n");
+    for(hdr_t *h = ck_first_alloc(); h; h = ck_next_hdr(h), nblocks++) {
+        if (!h->mark && h->state=ALLOCED) {
+	    ck_error(h, "GC:DEFINITE LEAK of block=%u [addr=%p]\n", h->block_id, ptr);
+	} else if (!h->refs_start && warn_no_start_ref_p) {
+	    ck_error(h, "GC:MAYBE LEAK of block %u [addr=%p] (no pointer to the start)\n", h->block_id, ptr);
+	}
+    }
 
 	trace("\tGC:Checked %d blocks.\n", nblocks);
 	if(!errors && !maybe_errors)
@@ -214,7 +239,8 @@ static void mark_all(uint32_t *sp) {
     //  - <libpi/include/memmap.h>
     //  -:<libpi/memmap>
     mark("stack", sp, stack_top);
-    todo("sweep bss and data");
+    mark("bss", __bss_start__, __bss_end__);
+    mark("data", __data_start__, __data_end__);
 }
 
 
@@ -229,7 +255,12 @@ static unsigned sweep_free(void) {
     // for each free that you do print it:
     //      trace("GC:FREEing block id=%u [addr=%p]\n", h->block_id, ptr);
 
-    todo("sweep through allocated list: free any block that has no pointers\n");
+    for(hdr_t *h = ck_first_alloc(); h; h = ck_next_hdr(h), nblocks++) {
+        if (!h->mark && h->state=ALLOCED) {
+	    ckfree(ck_data_start(h));
+            trace("GC:FREEing block id=%u [addr=%p]\n", h->block_id, ptr);
+        } 
+    }
 
 	trace("\tGC:Checked %d blocks, freed %d, %d bytes\n", nblocks, nfreed, nbytes_freed);
 
