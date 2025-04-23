@@ -10,17 +10,17 @@ PROGS := tests/part1-test6-bugs.c
 # all the tests.
 PROGS := $(wildcard tests/part1-test[0-9]*.c)
 
-#COMMON_SRC = kr-malloc.c
-STAFF_OBJS += staff-kr-malloc.o
+COMMON_SRC = kr-malloc.c
+#STAFF_OBJS += staff-kr-malloc.o
 
-# COMMON_SRC += ckalloc.c
-STAFF_OBJS += staff-ckalloc.o
+COMMON_SRC += ckalloc.c
+#STAFF_OBJS += staff-ckalloc.o
 
-#COMMON_SRC += ck-gc.c
-STAFF_OBJS += staff-ck-gc.o
+COMMON_SRC += ck-gc.c
+#STAFF_OBJS += staff-ck-gc.o
 
-#COMMON_SRC += gc-asm.S
-STAFF_OBJS += staff-gc-asm.o
+COMMON_SRC += gc-asm.S
+#STAFF_OBJS += staff-gc-asm.o
 
 
 # define this if you need to give the device for your pi
