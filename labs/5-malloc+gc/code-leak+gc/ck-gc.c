@@ -51,9 +51,7 @@ void *sbrk(long increment) {
     static int init_p;
 
     assert(increment > 0);
-    if(init_p) 
-        panic("not handling\n");
-    else {
+    if (!init_p) {
         unsigned onemb = 0x100000;
         heap_start = (void*)onemb;
         heap_end = (char*)heap_start + onemb;
@@ -158,22 +156,17 @@ static void mark(const char *where, uint32_t *p, uint32_t *e) {
     	hdr_t *header = is_ptr(*candidate);
 	if (header) {
 	    if (header->state == ALLOCED) {
-	    	header->refs_start++;
+		if (*candidate == (uint32_t) ck_data_start(header)) {
+		    header->refs_start++;
+		} else {
+		    header->refs_middle++;
+		}
 		if (!header->mark) {
 		    header->mark = 1;
 		    mark(where, ck_data_start(header), ck_data_end(header));
 		}
 	    }
 	}
-       	for (hdr_t *test = ck_first_alloc(); test; test=test->next) {
-	    if (ck_ptr_in_block(test, (void *) candidate) && test->state==ALLOCED) {
-	    	test->refs_middle_++;
-		if (!test->mark) {
-		    test->mark = 1;
-		    mark(where, ck_data_start(test), ck_data_end(test));
-		}
-	    }
-	}	
     } 
 }
 
@@ -196,10 +189,12 @@ static unsigned sweep_leak(int warn_no_start_ref_p) {
     //      ck_error(h, "GC:MAYBE LEAK of block %u [addr=%p] (no pointer to the start)\n", h->block_id, ptr);
     //
     for(hdr_t *h = ck_first_alloc(); h; h = ck_next_hdr(h), nblocks++) {
-        if (!h->mark && h->state=ALLOCED) {
-	    ck_error(h, "GC:DEFINITE LEAK of block=%u [addr=%p]\n", h->block_id, ptr);
-	} else if (!h->refs_start && warn_no_start_ref_p) {
-	    ck_error(h, "GC:MAYBE LEAK of block %u [addr=%p] (no pointer to the start)\n", h->block_id, ptr);
+        if (!h->mark && h->state==ALLOCED) {
+	    ck_error(h, "GC:DEFINITE LEAK of block=%u [addr=%p]\n", h->block_id, ck_data_start(h));
+	    errors++;
+	} else if (!h->refs_start && warn_no_start_ref_p && h->state==ALLOCED) {
+	    ck_error(h, "GC:MAYBE LEAK of block %u [addr=%p] (no pointer to the start)\n", h->block_id, ck_data_start(h));
+	    maybe_errors++;
 	}
     }
 
@@ -256,10 +251,12 @@ static unsigned sweep_free(void) {
     //      trace("GC:FREEing block id=%u [addr=%p]\n", h->block_id, ptr);
 
     for(hdr_t *h = ck_first_alloc(); h; h = ck_next_hdr(h), nblocks++) {
-        if (!h->mark && h->state=ALLOCED) {
+        if (!h->mark && h->state==ALLOCED) {
+	    nfreed++;
+	    nbytes_freed += ck_data_end(h) - ck_data_start(h);
+            trace("GC:FREEing block id=%u [addr=%p]\n", h->block_id, ck_data_start(h)); 
 	    ckfree(ck_data_start(h));
-            trace("GC:FREEing block id=%u [addr=%p]\n", h->block_id, ptr);
-        } 
+	} 
     }
 
 	trace("\tGC:Checked %d blocks, freed %d, %d bytes\n", nblocks, nfreed, nbytes_freed);

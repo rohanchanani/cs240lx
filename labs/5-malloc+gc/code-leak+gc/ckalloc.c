@@ -82,7 +82,7 @@ void (ckfree)(void *addr, src_loc_t l) {
     h->state = FREED;
 
     // just remove from the allocated list.
-    list_remove(&ck_first_alloc(), h);
+    list_remove(&alloc_list, h);
 
     assert(!ck_ptr_is_alloced(addr));
 
@@ -110,7 +110,7 @@ void *(ckalloc)(uint32_t nbytes, src_loc_t l) {
     assert(!ck_ptr_is_alloced(addr));
 
     h->next = ck_first_alloc();
-    alloc_list = next; 
+    alloc_list = h; 
 
     assert(ck_ptr_is_alloced(addr));
     if(ck_verbose_p)

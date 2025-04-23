@@ -1,1 +1,1 @@
-add r15, r0, r0
+mov r2, r9

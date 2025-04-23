@@ -1,0 +1,393 @@
+-----------------------------------------
+part1: checking: correctly generating assembly.
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+getting encoding for: <       add r0, r0, r1 >	= [ 0xe0800001 ]
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+getting encoding for: <                bx lr >	= [ 0xe12fff1e ]
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+getting encoding for: <           mov r0, #1 >	= [ 0xe3a00001 ]
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+getting encoding for: <                  nop >	= [ 0xe1a00000 ]
+
+success!
+
+-----------------------------------------
+part 2: checking we correctly compare asm to machine code.
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+success!
+
+-----------------------------------------
+part3: checking that we can generate an <add> by hand
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+success!
+
+-----------------------------------------
+part4: checking that we can reverse engineer an <add>
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 0 are bits set in: f000
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 1 are bits set in: f0000
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 2 are bits set in: f
+opcode is in =fff00ff0
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+static int arm_add(uint32_t dst, uint32_t src1, uint32_t src2) {
+    return 0xe0800000 | (dst << 12) | (src1 << 16) | (src2 << 0);
+}
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s:1: use of r15 in bx in ARM mode is not really useful
+register 0 are bits set in: f
+opcode is in =fffffff0
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+static int jump(uint32_t dst) {
+    return 0xe12fff10 | (dst << 0);
+}
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 0 are bits set in: f000
+opcode is in =ffff0fff
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+static int push(uint32_t dst) {
+    return 0xe52d0004 | (dst << 12);
+}
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 0 are bits set in: f000
+opcode is in =ffff0fff
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+static int pop(uint32_t dst) {
+    return 0xe49d0004 | (dst << 12);
+}
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 0 are bits set in: f000
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 1 are bits set in: f0000
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 2 are bits set in: f
+opcode is in =fff00ff0
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+static int load_3(uint32_t dst, uint32_t src1, uint32_t src2) {
+    return 0xe7900000 | (dst << 12) | (src1 << 16) | (src2 << 0);
+}
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 0 are bits set in: f000
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 1 are bits set in: f0000
+opcode is in =fff00fff
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+static int load_2(uint32_t dst, uint32_t src1) {
+    return 0xe5900000 | (dst << 12) | (src1 << 16);
+}
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 0 are bits set in: f000
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 1 are bits set in: f0000
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 2 are bits set in: f
+opcode is in =fff00ff0
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+static int store_3(uint32_t dst, uint32_t src1, uint32_t src2) {
+    return 0xe7800000 | (dst << 12) | (src1 << 16) | (src2 << 0);
+}
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 0 are bits set in: f000
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 1 are bits set in: f0000
+opcode is in =fff00fff
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+static int store_2(uint32_t dst, uint32_t src1) {
+    return 0xe5800000 | (dst << 12) | (src1 << 16);
+}
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 0 are bits set in: f000
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+register 1 are bits set in: f
+opcode is in =ffff0ff0
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+static int move(uint32_t dst, uint32_t src1) {
+    return 0xe1a00000 | (dst << 12) | (src1 << 0);
+}
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+tmp.s: Assembler messages:
+tmp.s: Warning: end of file not at end of a line; newline inserted
+All TESTS PASSED!
