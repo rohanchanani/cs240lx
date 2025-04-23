@@ -1,5 +1,19 @@
 ## Lab: Leak detection, garbage collection
 
+-------------------------------------------------------------------------
+### tl;dr: BUGS and clarifications.
+  
+  - BUG: you do not need to implement `dump_regs` --- we used to use this
+    until 10 minutes before class when I realized the approach was
+    fundamentally broken.  Unfortunately there are still a couple old
+    comments that mention it.  You just need to do the two trampolines in
+    `gc-asm.S` (`ck_gc` and `ck_find_leaks`).
+
+  - If you get an error "not handling that" in `staff-ck-gc.c` just
+    have your kr_malloc allocate more memory on each call (for
+    the tests 64k should be enough, but can do 512k).
+
+-------------------------------------------------------------------------
 In this lab you'll:
   1. Adapt the K&R `malloc/free` implementation to the rpi so we have
      a correct (albeit slow) `free` implementation.
@@ -310,6 +324,9 @@ Some code mistakes:
 ---------------------------------------------------------------------------
 ### Part 2: Garbage collection (30 minutes)
 
+Currently just one test:
+  - `tests/gc-test5-gc.c`
+
 We can fairly easily flip our leak detector into a leap corrector
 ("garbage collector") that will free unreachable blocks.
 
@@ -334,6 +351,12 @@ all necessary internal allocation pointers.
 For this part: 
   1. Finish implementing `sweep_free` which will look alot like `sweep_leak` without
      some of the error checking.
+
+----------------------------------------------------------------------------
+### Simple useful extensions
+
+Write more tests!  Make sure they give the same results with -O0, -O1, -O2.
+TY TY.
 
 ----------------------------------------------------------------------------
 ### General limitations.
