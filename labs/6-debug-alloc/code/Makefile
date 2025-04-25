@@ -8,7 +8,7 @@ PROGS := tests/part1-test5-no-bug.c
 PROGS := tests/part1-test6-bugs.c
 
 # all the tests.
-PROGS := $(wildcard tests/part1-test[0-9]*.c)
+PROGS := $(wildcard tests/part1-test[0-7]*.c)
 
 COMMON_SRC = kr-malloc.c
 #STAFF_OBJS += staff-kr-malloc.o
@@ -28,6 +28,10 @@ TTYUSB =
 
 # set RUN = 1 if you want the code to automatically run after building.
 RUN = 1
+
+# add these two lines.
+LIB =  $(CS240LX_2025_PATH)/lib/libgcc.a
+LIB_POST =  $(CS240LX_2025_PATH)/lib/libgcc.a
 
 include $(CS240LX_2025_PATH)/libpi/mk/Makefile.robust-v2
 

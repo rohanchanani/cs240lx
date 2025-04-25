@@ -3,6 +3,7 @@
 #include "rpi.h"
 #include "ckalloc.h"
 #include "kr-malloc.h"
+#include "crc.h"
 
 unsigned ck_verbose_p = 0;
 
@@ -11,6 +12,7 @@ static hdr_t *alloc_list;
 static hdr_t *free_list;
 
 int mem_check(hdr_t *block, int *offset) {
+    assert(block->checksum == our_crc32(block, sizeof(hdr_t) - REDZONE_NBYTES - 4));
     for (uint8_t *to_check = block->rz1; to_check < &block->rz1[REDZONE_NBYTES]; to_check++) {
 	if (*to_check != REDZONE_VAL) {
 	   *offset = (int) (to_check - (uint8_t *) ck_data_start(block)); 
@@ -38,13 +40,13 @@ int mem_check(hdr_t *block, int *offset) {
 }
 
 unsigned check_list(unsigned *n_result, hdr_t *block_list, int free) {
-    uint32_t num_blocks = 0;
+    uint32_t num_blocks = *n_result;
     uint32_t nerrors = 0;
     int offset = 0;
     for (hdr_t *curr_block = block_list; curr_block; curr_block = ck_next_hdr(curr_block)) {
 	if (mem_check(curr_block, &offset)) {
 	    if (offset < 0) {
-	    	trace("Modified left redzone\n");
+	    	//trace("Modified left redzone\n");
 	    } else if (offset < curr_block->nbytes_alloc) {
 	    	trace("\tWrote block after free!\n");
 	    } else {
@@ -118,6 +120,7 @@ static void list_remove(hdr_t **l, hdr_t *h) {
     while((p = ck_next_hdr(prev))) {
         if(p == h) {
             prev->next = p->next;
+	    prev->checksum = our_crc32(prev, sizeof(hdr_t) - REDZONE_NBYTES - 4);
             return;
         }
         prev = p;
@@ -158,6 +161,7 @@ void (ckfree)(void *addr, src_loc_t l) {
     assert(!ck_ptr_is_alloced(addr));
 
     h->next = free_list;
+    h->checksum = our_crc32(h, sizeof(hdr_t) - REDZONE_NBYTES - 4);
     free_list = h;
 }
 
@@ -178,6 +182,8 @@ void *(ckalloc)(uint32_t nbytes, src_loc_t l) {
     memset(h->rz1, REDZONE_VAL, REDZONE_NBYTES);
     memset(ck_data_end(h), REDZONE_VAL, REDZONE_NBYTES);
     int offset = 0;
+
+    h->checksum = our_crc32(h, sizeof(hdr_t) - REDZONE_NBYTES - 4);
     assert(!mem_check(h, &offset));
 
     // set addr;
@@ -187,6 +193,8 @@ void *(ckalloc)(uint32_t nbytes, src_loc_t l) {
 
     h->next = ck_first_alloc();
     alloc_list = h; 
+    
+    h->checksum = our_crc32(h, sizeof(hdr_t) - REDZONE_NBYTES - 4);
 
     assert(ck_ptr_is_alloced(addr));
     if(ck_verbose_p)

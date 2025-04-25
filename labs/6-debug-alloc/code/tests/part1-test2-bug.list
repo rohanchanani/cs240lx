@@ -12,8 +12,8 @@ Disassembly of section .text:
     8010:	ee071f95 	mcr	15, 0, r1, cr7, cr5, {4}
     8014:	e3a0d302 	mov	sp, #134217728	; 0x8000000
     8018:	e3a0b000 	mov	fp, #0
-    801c:	eb0005ed 	bl	97d8 <_cstart>
-    8020:	eb000622 	bl	98b0 <rpi_reboot>
+    801c:	eb00061a 	bl	988c <_cstart>
+    8020:	eb00064f 	bl	9964 <rpi_reboot>
 
 00008024 <PUT32>:
     8024:	e5801000 	str	r1, [r0]
@@ -30,7 +30,7 @@ Disassembly of section .text:
     8038:	e92d4070 	push	{r4, r5, r6, lr}
     803c:	e24dd018 	sub	sp, sp, #24
     8040:	e59f0078 	ldr	r0, [pc, #120]	; 80c0 <notmain+0x88>
-    8044:	eb0004cf 	bl	9388 <printk>
+    8044:	eb0004fc 	bl	943c <printk>
     8048:	e59f5074 	ldr	r5, [pc, #116]	; 80c4 <notmain+0x8c>
     804c:	e58d5000 	str	r5, [sp]
     8050:	e59f6070 	ldr	r6, [pc, #112]	; 80c8 <notmain+0x90>
@@ -40,11 +40,11 @@ Disassembly of section .text:
     8060:	e1a0300d 	mov	r3, sp
     8064:	e893000e 	ldm	r3, {r1, r2, r3}
     8068:	e3a00004 	mov	r0, #4
-    806c:	eb000282 	bl	8a7c <ckalloc>
+    806c:	eb000294 	bl	8ac4 <ckalloc>
     8070:	e1a04000 	mov	r4, r0
     8074:	e3a02004 	mov	r2, #4
     8078:	e3a01000 	mov	r1, #0
-    807c:	eb00049b 	bl	92f0 <memset>
+    807c:	eb0004c8 	bl	93a4 <memset>
     8080:	e3a03001 	mov	r3, #1
     8084:	e5c43004 	strb	r3, [r4, #4]
     8088:	e58d500c 	str	r5, [sp, #12]
@@ -54,29 +54,29 @@ Disassembly of section .text:
     8098:	e28d3018 	add	r3, sp, #24
     809c:	e913000e 	ldmdb	r3, {r1, r2, r3}
     80a0:	e1a00004 	mov	r0, r4
-    80a4:	eb0001f5 	bl	8880 <ckfree>
+    80a4:	eb000203 	bl	88b8 <ckfree>
     80a8:	e3a0300c 	mov	r3, #12
     80ac:	e1a02006 	mov	r2, r6
     80b0:	e1a01005 	mov	r1, r5
     80b4:	e59f0010 	ldr	r0, [pc, #16]	; 80cc <notmain+0x94>
-    80b8:	eb0004b2 	bl	9388 <printk>
-    80bc:	eb0005ba 	bl	97ac <clean_reboot>
-    80c0:	0000a0e8 	.word	0x0000a0e8
-    80c4:	0000a10c 	.word	0x0000a10c
-    80c8:	0000a16c 	.word	0x0000a16c
-    80cc:	0000a124 	.word	0x0000a124
+    80b8:	eb0004df 	bl	943c <printk>
+    80bc:	eb0005e7 	bl	9860 <clean_reboot>
+    80c0:	0000a198 	.word	0x0000a198
+    80c4:	0000a1bc 	.word	0x0000a1bc
+    80c8:	0000a21c 	.word	0x0000a21c
+    80cc:	0000a1d4 	.word	0x0000a1d4
 
 000080d0 <ck_gc>:
     80d0:	e92d4ff0 	push	{r4, r5, r6, r7, r8, r9, sl, fp, lr}
     80d4:	e1a0000d 	mov	r0, sp
-    80d8:	eb000480 	bl	92e0 <ck_gc_fn>
+    80d8:	eb00049a 	bl	9348 <ck_gc_fn>
     80dc:	e8bd4ff0 	pop	{r4, r5, r6, r7, r8, r9, sl, fp, lr}
     80e0:	e12fff1e 	bx	lr
 
 000080e4 <ck_find_leaks>:
     80e4:	e92d4ff0 	push	{r4, r5, r6, r7, r8, r9, sl, fp, lr}
     80e8:	e1a0100d 	mov	r1, sp
-    80ec:	eb000446 	bl	920c <ck_find_leaks_fn>
+    80ec:	eb000460 	bl	9274 <ck_find_leaks_fn>
     80f0:	e8bd4ff0 	pop	{r4, r5, r6, r7, r8, r9, sl, fp, lr}
     80f4:	e12fff1e 	bx	lr
 
@@ -127,7 +127,7 @@ Disassembly of section .text:
     81a4:	e5102008 	ldr	r2, [r0, #-8]
     81a8:	e5832000 	str	r2, [r3]
     81ac:	eaffffef 	b	8170 <kr_free+0x78>
-    81b0:	0000ac08 	.word	0x0000ac08
+    81b0:	0000b0e8 	.word	0x0000b0e8
 
 000081b4 <morecore>:
     81b4:	e92d4010 	push	{r4, lr}
@@ -135,7 +135,7 @@ Disassembly of section .text:
     81bc:	e3500b01 	cmp	r0, #1024	; 0x400
     81c0:	33a04b01 	movcc	r4, #1024	; 0x400
     81c4:	e1a00184 	lsl	r0, r4, #3
-    81c8:	eb0003ec 	bl	9180 <sbrk>
+    81c8:	eb000406 	bl	91e8 <sbrk>
     81cc:	e3700001 	cmn	r0, #1
     81d0:	0a000005 	beq	81ec <morecore+0x38>
     81d4:	e5804004 	str	r4, [r0, #4]
@@ -146,7 +146,7 @@ Disassembly of section .text:
     81e8:	e8bd8010 	pop	{r4, pc}
     81ec:	e3a00000 	mov	r0, #0
     81f0:	e8bd8010 	pop	{r4, pc}
-    81f4:	0000ac08 	.word	0x0000ac08
+    81f4:	0000b0e8 	.word	0x0000b0e8
 
 000081f8 <kr_malloc>:
     81f8:	e92d4010 	push	{r4, lr}
@@ -191,2083 +191,2129 @@ Disassembly of section .text:
     8294:	e3500000 	cmp	r0, #0
     8298:	1afffff2 	bne	8268 <kr_malloc+0x70>
     829c:	e8bd8010 	pop	{r4, pc}
-    82a0:	0000ac08 	.word	0x0000ac08
+    82a0:	0000b0e8 	.word	0x0000b0e8
 
 000082a4 <hdr_print>:
     82a4:	e92d4010 	push	{r4, lr}
     82a8:	e1a04000 	mov	r4, r0
     82ac:	e59f1048 	ldr	r1, [pc, #72]	; 82fc <hdr_print+0x58>
     82b0:	e59f0048 	ldr	r0, [pc, #72]	; 8300 <hdr_print+0x5c>
-    82b4:	eb000433 	bl	9388 <printk>
+    82b4:	eb000460 	bl	943c <printk>
     82b8:	e5943004 	ldr	r3, [r4, #4]
-    82bc:	e28420a8 	add	r2, r4, #168	; 0xa8
+    82bc:	e28420ac 	add	r2, r4, #172	; 0xac
     82c0:	e594100c 	ldr	r1, [r4, #12]
     82c4:	e59f0038 	ldr	r0, [pc, #56]	; 8304 <hdr_print+0x60>
-    82c8:	eb00042e 	bl	9388 <printk>
+    82c8:	eb00045b 	bl	943c <printk>
     82cc:	e5943010 	ldr	r3, [r4, #16]
     82d0:	e3530000 	cmp	r3, #0
     82d4:	08bd8010 	popeq	{r4, pc}
     82d8:	e59f101c 	ldr	r1, [pc, #28]	; 82fc <hdr_print+0x58>
     82dc:	e59f001c 	ldr	r0, [pc, #28]	; 8300 <hdr_print+0x5c>
-    82e0:	eb000428 	bl	9388 <printk>
+    82e0:	eb000455 	bl	943c <printk>
     82e4:	e5943018 	ldr	r3, [r4, #24]
     82e8:	e5942014 	ldr	r2, [r4, #20]
     82ec:	e5941010 	ldr	r1, [r4, #16]
     82f0:	e59f0010 	ldr	r0, [pc, #16]	; 8308 <hdr_print+0x64>
-    82f4:	eb000423 	bl	9388 <printk>
+    82f4:	eb000450 	bl	943c <printk>
     82f8:	e8bd8010 	pop	{r4, pc}
-    82fc:	0000a488 	.word	0x0000a488
-    8300:	0000a174 	.word	0x0000a174
-    8304:	0000a180 	.word	0x0000a180
-    8308:	0000a1ac 	.word	0x0000a1ac
+    82fc:	0000a568 	.word	0x0000a568
+    8300:	0000a224 	.word	0x0000a224
+    8304:	0000a230 	.word	0x0000a230
+    8308:	0000a25c 	.word	0x0000a25c
 
 0000830c <list_remove>:
-    830c:	e52de004 	push	{lr}		; (str lr, [sp, #-4]!)
-    8310:	e24dd00c 	sub	sp, sp, #12
+    830c:	e92d4010 	push	{r4, lr}
+    8310:	e24dd008 	sub	sp, sp, #8
     8314:	e3500000 	cmp	r0, #0
     8318:	0a00000b 	beq	834c <list_remove+0x40>
-    831c:	e5902000 	ldr	r2, [r0]
-    8320:	e1520001 	cmp	r2, r1
+    831c:	e5904000 	ldr	r4, [r0]
+    8320:	e1540001 	cmp	r4, r1
     8324:	0a000010 	beq	836c <list_remove+0x60>
-    8328:	e3520000 	cmp	r2, #0
-    832c:	0a000015 	beq	8388 <list_remove+0x7c>
-    8330:	e5923000 	ldr	r3, [r2]
+    8328:	e3540000 	cmp	r4, #0
+    832c:	0a000019 	beq	8398 <list_remove+0x8c>
+    8330:	e5943000 	ldr	r3, [r4]
     8334:	e3530000 	cmp	r3, #0
-    8338:	0a000012 	beq	8388 <list_remove+0x7c>
+    8338:	0a000016 	beq	8398 <list_remove+0x8c>
     833c:	e1510003 	cmp	r1, r3
     8340:	0a00000d 	beq	837c <list_remove+0x70>
-    8344:	e1a02003 	mov	r2, r3
+    8344:	e1a04003 	mov	r4, r3
     8348:	eafffff6 	b	8328 <list_remove+0x1c>
-    834c:	e59f3050 	ldr	r3, [pc, #80]	; 83a4 <list_remove+0x98>
+    834c:	e59f3060 	ldr	r3, [pc, #96]	; 83b4 <list_remove+0xa8>
     8350:	e58d3000 	str	r3, [sp]
-    8354:	e3a0306d 	mov	r3, #109	; 0x6d
-    8358:	e59f2048 	ldr	r2, [pc, #72]	; 83a8 <list_remove+0x9c>
-    835c:	e59f1048 	ldr	r1, [pc, #72]	; 83ac <list_remove+0xa0>
-    8360:	e59f0048 	ldr	r0, [pc, #72]	; 83b0 <list_remove+0xa4>
-    8364:	eb000407 	bl	9388 <printk>
-    8368:	eb00050f 	bl	97ac <clean_reboot>
+    8354:	e3a0306f 	mov	r3, #111	; 0x6f
+    8358:	e59f2058 	ldr	r2, [pc, #88]	; 83b8 <list_remove+0xac>
+    835c:	e59f1058 	ldr	r1, [pc, #88]	; 83bc <list_remove+0xb0>
+    8360:	e59f0058 	ldr	r0, [pc, #88]	; 83c0 <list_remove+0xb4>
+    8364:	eb000434 	bl	943c <printk>
+    8368:	eb00053c 	bl	9860 <clean_reboot>
     836c:	e5913000 	ldr	r3, [r1]
     8370:	e5803000 	str	r3, [r0]
-    8374:	e28dd00c 	add	sp, sp, #12
-    8378:	e49df004 	pop	{pc}		; (ldr pc, [sp], #4)
+    8374:	e28dd008 	add	sp, sp, #8
+    8378:	e8bd8010 	pop	{r4, pc}
     837c:	e5933000 	ldr	r3, [r3]
-    8380:	e5823000 	str	r3, [r2]
-    8384:	eafffffa 	b	8374 <list_remove+0x68>
-    8388:	e58d1000 	str	r1, [sp]
-    838c:	e3a0307d 	mov	r3, #125	; 0x7d
-    8390:	e59f2010 	ldr	r2, [pc, #16]	; 83a8 <list_remove+0x9c>
-    8394:	e59f1010 	ldr	r1, [pc, #16]	; 83ac <list_remove+0xa0>
-    8398:	e59f0014 	ldr	r0, [pc, #20]	; 83b4 <list_remove+0xa8>
-    839c:	eb0003f9 	bl	9388 <printk>
-    83a0:	eb000501 	bl	97ac <clean_reboot>
-    83a4:	0000a208 	.word	0x0000a208
-    83a8:	0000a494 	.word	0x0000a494
-    83ac:	0000a1cc 	.word	0x0000a1cc
-    83b0:	0000a1d8 	.word	0x0000a1d8
-    83b4:	0000a20c 	.word	0x0000a20c
+    8380:	e5843000 	str	r3, [r4]
+    8384:	e3a01028 	mov	r1, #40	; 0x28
+    8388:	e1a00004 	mov	r0, r4
+    838c:	eb000400 	bl	9394 <our_crc32>
+    8390:	e5840028 	str	r0, [r4, #40]	; 0x28
+    8394:	eafffff6 	b	8374 <list_remove+0x68>
+    8398:	e58d1000 	str	r1, [sp]
+    839c:	e3a03080 	mov	r3, #128	; 0x80
+    83a0:	e59f2010 	ldr	r2, [pc, #16]	; 83b8 <list_remove+0xac>
+    83a4:	e59f1010 	ldr	r1, [pc, #16]	; 83bc <list_remove+0xb0>
+    83a8:	e59f0014 	ldr	r0, [pc, #20]	; 83c4 <list_remove+0xb8>
+    83ac:	eb000422 	bl	943c <printk>
+    83b0:	eb00052a 	bl	9860 <clean_reboot>
+    83b4:	0000a2b8 	.word	0x0000a2b8
+    83b8:	0000a574 	.word	0x0000a574
+    83bc:	0000a27c 	.word	0x0000a27c
+    83c0:	0000a288 	.word	0x0000a288
+    83c4:	0000a2bc 	.word	0x0000a2bc
 
-000083b8 <mem_check>:
-    83b8:	e92d4070 	push	{r4, r5, r6, lr}
-    83bc:	e24dd008 	sub	sp, sp, #8
-    83c0:	e1a04000 	mov	r4, r0
-    83c4:	e1a05001 	mov	r5, r1
-    83c8:	e2803026 	add	r3, r0, #38	; 0x26
-    83cc:	e28420a6 	add	r2, r4, #166	; 0xa6
-    83d0:	e1520003 	cmp	r2, r3
-    83d4:	9a00002d 	bls	8490 <mem_check+0xd8>
-    83d8:	e5d32000 	ldrb	r2, [r3]
-    83dc:	e35200fe 	cmp	r2, #254	; 0xfe
-    83e0:	02833001 	addeq	r3, r3, #1
-    83e4:	0afffff8 	beq	83cc <mem_check+0x14>
-    83e8:	e28460a8 	add	r6, r4, #168	; 0xa8
-    83ec:	e0433006 	sub	r3, r3, r6
-    83f0:	e5853000 	str	r3, [r5]
-    83f4:	e59f1248 	ldr	r1, [pc, #584]	; 8644 <mem_check+0x28c>
-    83f8:	e59f0248 	ldr	r0, [pc, #584]	; 8648 <mem_check+0x290>
-    83fc:	eb0003e1 	bl	9388 <printk>
-    8400:	e59f0244 	ldr	r0, [pc, #580]	; 864c <mem_check+0x294>
-    8404:	eb0003df 	bl	9388 <printk>
-    8408:	e5943008 	ldr	r3, [r4, #8]
-    840c:	e353000c 	cmp	r3, #12
-    8410:	0a00001c 	beq	8488 <mem_check+0xd0>
-    8414:	e59f1234 	ldr	r1, [pc, #564]	; 8650 <mem_check+0x298>
-    8418:	e5953000 	ldr	r3, [r5]
-    841c:	e58d3000 	str	r3, [sp]
-    8420:	e1a03006 	mov	r3, r6
-    8424:	e594200c 	ldr	r2, [r4, #12]
-    8428:	e59f0224 	ldr	r0, [pc, #548]	; 8654 <mem_check+0x29c>
-    842c:	eb0003d5 	bl	9388 <printk>
-    8430:	e59f1220 	ldr	r1, [pc, #544]	; 8658 <mem_check+0x2a0>
-    8434:	e59f020c 	ldr	r0, [pc, #524]	; 8648 <mem_check+0x290>
-    8438:	eb0003d2 	bl	9388 <printk>
-    843c:	e5943004 	ldr	r3, [r4, #4]
-    8440:	e28420a8 	add	r2, r4, #168	; 0xa8
-    8444:	e594100c 	ldr	r1, [r4, #12]
-    8448:	e59f020c 	ldr	r0, [pc, #524]	; 865c <mem_check+0x2a4>
-    844c:	eb0003cd 	bl	9388 <printk>
-    8450:	e5943010 	ldr	r3, [r4, #16]
-    8454:	e3530000 	cmp	r3, #0
-    8458:	0a000007 	beq	847c <mem_check+0xc4>
-    845c:	e59f11f4 	ldr	r1, [pc, #500]	; 8658 <mem_check+0x2a0>
-    8460:	e59f01e0 	ldr	r0, [pc, #480]	; 8648 <mem_check+0x290>
-    8464:	eb0003c7 	bl	9388 <printk>
-    8468:	e5943018 	ldr	r3, [r4, #24]
-    846c:	e5942014 	ldr	r2, [r4, #20]
-    8470:	e5941010 	ldr	r1, [r4, #16]
-    8474:	e59f01e4 	ldr	r0, [pc, #484]	; 8660 <mem_check+0x2a8>
-    8478:	eb0003c2 	bl	9388 <printk>
-    847c:	e3a00001 	mov	r0, #1
-    8480:	e28dd008 	add	sp, sp, #8
-    8484:	e8bd8070 	pop	{r4, r5, r6, pc}
-    8488:	e59f11d4 	ldr	r1, [pc, #468]	; 8664 <mem_check+0x2ac>
-    848c:	eaffffe1 	b	8418 <mem_check+0x60>
-    8490:	e5943008 	ldr	r3, [r4, #8]
-    8494:	e353000c 	cmp	r3, #12
-    8498:	0a00000b 	beq	84cc <mem_check+0x114>
-    849c:	e5941004 	ldr	r1, [r4, #4]
-    84a0:	e28130a8 	add	r3, r1, #168	; 0xa8
-    84a4:	e0843003 	add	r3, r4, r3
-    84a8:	e2812f4a 	add	r2, r1, #296	; 0x128
-    84ac:	e0842002 	add	r2, r4, r2
-    84b0:	e1520003 	cmp	r2, r3
-    84b4:	9a000060 	bls	863c <mem_check+0x284>
-    84b8:	e5d32000 	ldrb	r2, [r3]
-    84bc:	e35200fe 	cmp	r2, #254	; 0xfe
-    84c0:	1a000034 	bne	8598 <mem_check+0x1e0>
-    84c4:	e2833001 	add	r3, r3, #1
-    84c8:	eafffff6 	b	84a8 <mem_check+0xf0>
-    84cc:	e28460a8 	add	r6, r4, #168	; 0xa8
-    84d0:	e1a02006 	mov	r2, r6
-    84d4:	e5943004 	ldr	r3, [r4, #4]
-    84d8:	e28330a8 	add	r3, r3, #168	; 0xa8
-    84dc:	e0843003 	add	r3, r4, r3
-    84e0:	e1520003 	cmp	r2, r3
-    84e4:	2affffec 	bcs	849c <mem_check+0xe4>
-    84e8:	e5d23000 	ldrb	r3, [r2]
-    84ec:	e35300fe 	cmp	r3, #254	; 0xfe
-    84f0:	02822001 	addeq	r2, r2, #1
-    84f4:	0afffff6 	beq	84d4 <mem_check+0x11c>
-    84f8:	e0422006 	sub	r2, r2, r6
-    84fc:	e5852000 	str	r2, [r5]
-    8500:	e59f113c 	ldr	r1, [pc, #316]	; 8644 <mem_check+0x28c>
-    8504:	e59f013c 	ldr	r0, [pc, #316]	; 8648 <mem_check+0x290>
-    8508:	eb00039e 	bl	9388 <printk>
-    850c:	e59f0138 	ldr	r0, [pc, #312]	; 864c <mem_check+0x294>
-    8510:	eb00039c 	bl	9388 <printk>
-    8514:	e5943008 	ldr	r3, [r4, #8]
-    8518:	e353000c 	cmp	r3, #12
-    851c:	0a00001b 	beq	8590 <mem_check+0x1d8>
-    8520:	e59f1128 	ldr	r1, [pc, #296]	; 8650 <mem_check+0x298>
-    8524:	e5953000 	ldr	r3, [r5]
-    8528:	e58d3000 	str	r3, [sp]
-    852c:	e1a03006 	mov	r3, r6
-    8530:	e594200c 	ldr	r2, [r4, #12]
-    8534:	e59f0118 	ldr	r0, [pc, #280]	; 8654 <mem_check+0x29c>
-    8538:	eb000392 	bl	9388 <printk>
-    853c:	e59f1114 	ldr	r1, [pc, #276]	; 8658 <mem_check+0x2a0>
-    8540:	e59f0100 	ldr	r0, [pc, #256]	; 8648 <mem_check+0x290>
-    8544:	eb00038f 	bl	9388 <printk>
-    8548:	e5943004 	ldr	r3, [r4, #4]
-    854c:	e28420a8 	add	r2, r4, #168	; 0xa8
-    8550:	e594100c 	ldr	r1, [r4, #12]
-    8554:	e59f0100 	ldr	r0, [pc, #256]	; 865c <mem_check+0x2a4>
-    8558:	eb00038a 	bl	9388 <printk>
-    855c:	e5943010 	ldr	r3, [r4, #16]
-    8560:	e3530000 	cmp	r3, #0
-    8564:	0a000007 	beq	8588 <mem_check+0x1d0>
-    8568:	e59f10e8 	ldr	r1, [pc, #232]	; 8658 <mem_check+0x2a0>
-    856c:	e59f00d4 	ldr	r0, [pc, #212]	; 8648 <mem_check+0x290>
-    8570:	eb000384 	bl	9388 <printk>
-    8574:	e5943018 	ldr	r3, [r4, #24]
-    8578:	e5942014 	ldr	r2, [r4, #20]
-    857c:	e5941010 	ldr	r1, [r4, #16]
-    8580:	e59f00d8 	ldr	r0, [pc, #216]	; 8660 <mem_check+0x2a8>
-    8584:	eb00037f 	bl	9388 <printk>
-    8588:	e3a00001 	mov	r0, #1
-    858c:	eaffffbb 	b	8480 <mem_check+0xc8>
-    8590:	e59f10cc 	ldr	r1, [pc, #204]	; 8664 <mem_check+0x2ac>
-    8594:	eaffffe2 	b	8524 <mem_check+0x16c>
-    8598:	e28460a8 	add	r6, r4, #168	; 0xa8
-    859c:	e0433006 	sub	r3, r3, r6
-    85a0:	e5853000 	str	r3, [r5]
-    85a4:	e59f1098 	ldr	r1, [pc, #152]	; 8644 <mem_check+0x28c>
-    85a8:	e59f0098 	ldr	r0, [pc, #152]	; 8648 <mem_check+0x290>
-    85ac:	eb000375 	bl	9388 <printk>
-    85b0:	e59f0094 	ldr	r0, [pc, #148]	; 864c <mem_check+0x294>
-    85b4:	eb000373 	bl	9388 <printk>
-    85b8:	e5943008 	ldr	r3, [r4, #8]
-    85bc:	e353000c 	cmp	r3, #12
-    85c0:	0a00001b 	beq	8634 <mem_check+0x27c>
-    85c4:	e59f1084 	ldr	r1, [pc, #132]	; 8650 <mem_check+0x298>
-    85c8:	e5953000 	ldr	r3, [r5]
-    85cc:	e58d3000 	str	r3, [sp]
-    85d0:	e1a03006 	mov	r3, r6
-    85d4:	e594200c 	ldr	r2, [r4, #12]
-    85d8:	e59f0074 	ldr	r0, [pc, #116]	; 8654 <mem_check+0x29c>
-    85dc:	eb000369 	bl	9388 <printk>
-    85e0:	e59f1070 	ldr	r1, [pc, #112]	; 8658 <mem_check+0x2a0>
-    85e4:	e59f005c 	ldr	r0, [pc, #92]	; 8648 <mem_check+0x290>
-    85e8:	eb000366 	bl	9388 <printk>
-    85ec:	e5943004 	ldr	r3, [r4, #4]
-    85f0:	e28420a8 	add	r2, r4, #168	; 0xa8
-    85f4:	e594100c 	ldr	r1, [r4, #12]
-    85f8:	e59f005c 	ldr	r0, [pc, #92]	; 865c <mem_check+0x2a4>
-    85fc:	eb000361 	bl	9388 <printk>
-    8600:	e5943010 	ldr	r3, [r4, #16]
-    8604:	e3530000 	cmp	r3, #0
-    8608:	0a000007 	beq	862c <mem_check+0x274>
-    860c:	e59f1044 	ldr	r1, [pc, #68]	; 8658 <mem_check+0x2a0>
-    8610:	e59f0030 	ldr	r0, [pc, #48]	; 8648 <mem_check+0x290>
-    8614:	eb00035b 	bl	9388 <printk>
-    8618:	e5943018 	ldr	r3, [r4, #24]
-    861c:	e5942014 	ldr	r2, [r4, #20]
-    8620:	e5941010 	ldr	r1, [r4, #16]
-    8624:	e59f0034 	ldr	r0, [pc, #52]	; 8660 <mem_check+0x2a8>
-    8628:	eb000356 	bl	9388 <printk>
-    862c:	e3a00001 	mov	r0, #1
-    8630:	eaffff92 	b	8480 <mem_check+0xc8>
-    8634:	e59f1028 	ldr	r1, [pc, #40]	; 8664 <mem_check+0x2ac>
-    8638:	eaffffe2 	b	85c8 <mem_check+0x210>
-    863c:	e3a00000 	mov	r0, #0
-    8640:	eaffff8e 	b	8480 <mem_check+0xc8>
-    8644:	0000a4a0 	.word	0x0000a4a0
-    8648:	0000a174 	.word	0x0000a174
-    864c:	0000a24c 	.word	0x0000a24c
-    8650:	0000a238 	.word	0x0000a238
-    8654:	0000a254 	.word	0x0000a254
-    8658:	0000a488 	.word	0x0000a488
-    865c:	0000a180 	.word	0x0000a180
-    8660:	0000a1ac 	.word	0x0000a1ac
-    8664:	0000a244 	.word	0x0000a244
+000083c8 <mem_check>:
+    83c8:	e92d4070 	push	{r4, r5, r6, lr}
+    83cc:	e24dd008 	sub	sp, sp, #8
+    83d0:	e1a04000 	mov	r4, r0
+    83d4:	e1a05001 	mov	r5, r1
+    83d8:	e5906028 	ldr	r6, [r0, #40]	; 0x28
+    83dc:	e3a01028 	mov	r1, #40	; 0x28
+    83e0:	eb0003eb 	bl	9394 <our_crc32>
+    83e4:	e1560000 	cmp	r6, r0
+    83e8:	1a000008 	bne	8410 <mem_check+0x48>
+    83ec:	e284302c 	add	r3, r4, #44	; 0x2c
+    83f0:	e28420ac 	add	r2, r4, #172	; 0xac
+    83f4:	e1520003 	cmp	r2, r3
+    83f8:	9a000036 	bls	84d8 <mem_check+0x110>
+    83fc:	e5d32000 	ldrb	r2, [r3]
+    8400:	e35200fe 	cmp	r2, #254	; 0xfe
+    8404:	1a000009 	bne	8430 <mem_check+0x68>
+    8408:	e2833001 	add	r3, r3, #1
+    840c:	eafffff7 	b	83f0 <mem_check+0x28>
+    8410:	e59f3270 	ldr	r3, [pc, #624]	; 8688 <mem_check+0x2c0>
+    8414:	e58d3000 	str	r3, [sp]
+    8418:	e3a0300f 	mov	r3, #15
+    841c:	e59f2268 	ldr	r2, [pc, #616]	; 868c <mem_check+0x2c4>
+    8420:	e59f1268 	ldr	r1, [pc, #616]	; 8690 <mem_check+0x2c8>
+    8424:	e59f0268 	ldr	r0, [pc, #616]	; 8694 <mem_check+0x2cc>
+    8428:	eb000403 	bl	943c <printk>
+    842c:	eb00050b 	bl	9860 <clean_reboot>
+    8430:	e28460ac 	add	r6, r4, #172	; 0xac
+    8434:	e0433006 	sub	r3, r3, r6
+    8438:	e5853000 	str	r3, [r5]
+    843c:	e59f1248 	ldr	r1, [pc, #584]	; 868c <mem_check+0x2c4>
+    8440:	e59f0250 	ldr	r0, [pc, #592]	; 8698 <mem_check+0x2d0>
+    8444:	eb0003fc 	bl	943c <printk>
+    8448:	e59f024c 	ldr	r0, [pc, #588]	; 869c <mem_check+0x2d4>
+    844c:	eb0003fa 	bl	943c <printk>
+    8450:	e5943008 	ldr	r3, [r4, #8]
+    8454:	e353000c 	cmp	r3, #12
+    8458:	0a00001c 	beq	84d0 <mem_check+0x108>
+    845c:	e59f123c 	ldr	r1, [pc, #572]	; 86a0 <mem_check+0x2d8>
+    8460:	e5953000 	ldr	r3, [r5]
+    8464:	e58d3000 	str	r3, [sp]
+    8468:	e1a03006 	mov	r3, r6
+    846c:	e594200c 	ldr	r2, [r4, #12]
+    8470:	e59f022c 	ldr	r0, [pc, #556]	; 86a4 <mem_check+0x2dc>
+    8474:	eb0003f0 	bl	943c <printk>
+    8478:	e59f1228 	ldr	r1, [pc, #552]	; 86a8 <mem_check+0x2e0>
+    847c:	e59f0214 	ldr	r0, [pc, #532]	; 8698 <mem_check+0x2d0>
+    8480:	eb0003ed 	bl	943c <printk>
+    8484:	e5943004 	ldr	r3, [r4, #4]
+    8488:	e28420ac 	add	r2, r4, #172	; 0xac
+    848c:	e594100c 	ldr	r1, [r4, #12]
+    8490:	e59f0214 	ldr	r0, [pc, #532]	; 86ac <mem_check+0x2e4>
+    8494:	eb0003e8 	bl	943c <printk>
+    8498:	e5943010 	ldr	r3, [r4, #16]
+    849c:	e3530000 	cmp	r3, #0
+    84a0:	0a000007 	beq	84c4 <mem_check+0xfc>
+    84a4:	e59f11fc 	ldr	r1, [pc, #508]	; 86a8 <mem_check+0x2e0>
+    84a8:	e59f01e8 	ldr	r0, [pc, #488]	; 8698 <mem_check+0x2d0>
+    84ac:	eb0003e2 	bl	943c <printk>
+    84b0:	e5943018 	ldr	r3, [r4, #24]
+    84b4:	e5942014 	ldr	r2, [r4, #20]
+    84b8:	e5941010 	ldr	r1, [r4, #16]
+    84bc:	e59f01ec 	ldr	r0, [pc, #492]	; 86b0 <mem_check+0x2e8>
+    84c0:	eb0003dd 	bl	943c <printk>
+    84c4:	e3a00001 	mov	r0, #1
+    84c8:	e28dd008 	add	sp, sp, #8
+    84cc:	e8bd8070 	pop	{r4, r5, r6, pc}
+    84d0:	e59f11dc 	ldr	r1, [pc, #476]	; 86b4 <mem_check+0x2ec>
+    84d4:	eaffffe1 	b	8460 <mem_check+0x98>
+    84d8:	e5943008 	ldr	r3, [r4, #8]
+    84dc:	e353000c 	cmp	r3, #12
+    84e0:	0a00000b 	beq	8514 <mem_check+0x14c>
+    84e4:	e5941004 	ldr	r1, [r4, #4]
+    84e8:	e28130ac 	add	r3, r1, #172	; 0xac
+    84ec:	e0843003 	add	r3, r4, r3
+    84f0:	e2812f4b 	add	r2, r1, #300	; 0x12c
+    84f4:	e0842002 	add	r2, r4, r2
+    84f8:	e1520003 	cmp	r2, r3
+    84fc:	9a00005f 	bls	8680 <mem_check+0x2b8>
+    8500:	e5d32000 	ldrb	r2, [r3]
+    8504:	e35200fe 	cmp	r2, #254	; 0xfe
+    8508:	1a000033 	bne	85dc <mem_check+0x214>
+    850c:	e2833001 	add	r3, r3, #1
+    8510:	eafffff6 	b	84f0 <mem_check+0x128>
+    8514:	e1a06002 	mov	r6, r2
+    8518:	e5943004 	ldr	r3, [r4, #4]
+    851c:	e28330ac 	add	r3, r3, #172	; 0xac
+    8520:	e0843003 	add	r3, r4, r3
+    8524:	e1520003 	cmp	r2, r3
+    8528:	2affffed 	bcs	84e4 <mem_check+0x11c>
+    852c:	e5d23000 	ldrb	r3, [r2]
+    8530:	e35300fe 	cmp	r3, #254	; 0xfe
+    8534:	02822001 	addeq	r2, r2, #1
+    8538:	0afffff6 	beq	8518 <mem_check+0x150>
+    853c:	e0422006 	sub	r2, r2, r6
+    8540:	e5852000 	str	r2, [r5]
+    8544:	e59f1140 	ldr	r1, [pc, #320]	; 868c <mem_check+0x2c4>
+    8548:	e59f0148 	ldr	r0, [pc, #328]	; 8698 <mem_check+0x2d0>
+    854c:	eb0003ba 	bl	943c <printk>
+    8550:	e59f0144 	ldr	r0, [pc, #324]	; 869c <mem_check+0x2d4>
+    8554:	eb0003b8 	bl	943c <printk>
+    8558:	e5943008 	ldr	r3, [r4, #8]
+    855c:	e353000c 	cmp	r3, #12
+    8560:	0a00001b 	beq	85d4 <mem_check+0x20c>
+    8564:	e59f1134 	ldr	r1, [pc, #308]	; 86a0 <mem_check+0x2d8>
+    8568:	e5953000 	ldr	r3, [r5]
+    856c:	e58d3000 	str	r3, [sp]
+    8570:	e1a03006 	mov	r3, r6
+    8574:	e594200c 	ldr	r2, [r4, #12]
+    8578:	e59f0124 	ldr	r0, [pc, #292]	; 86a4 <mem_check+0x2dc>
+    857c:	eb0003ae 	bl	943c <printk>
+    8580:	e59f1120 	ldr	r1, [pc, #288]	; 86a8 <mem_check+0x2e0>
+    8584:	e59f010c 	ldr	r0, [pc, #268]	; 8698 <mem_check+0x2d0>
+    8588:	eb0003ab 	bl	943c <printk>
+    858c:	e5943004 	ldr	r3, [r4, #4]
+    8590:	e28420ac 	add	r2, r4, #172	; 0xac
+    8594:	e594100c 	ldr	r1, [r4, #12]
+    8598:	e59f010c 	ldr	r0, [pc, #268]	; 86ac <mem_check+0x2e4>
+    859c:	eb0003a6 	bl	943c <printk>
+    85a0:	e5943010 	ldr	r3, [r4, #16]
+    85a4:	e3530000 	cmp	r3, #0
+    85a8:	0a000007 	beq	85cc <mem_check+0x204>
+    85ac:	e59f10f4 	ldr	r1, [pc, #244]	; 86a8 <mem_check+0x2e0>
+    85b0:	e59f00e0 	ldr	r0, [pc, #224]	; 8698 <mem_check+0x2d0>
+    85b4:	eb0003a0 	bl	943c <printk>
+    85b8:	e5943018 	ldr	r3, [r4, #24]
+    85bc:	e5942014 	ldr	r2, [r4, #20]
+    85c0:	e5941010 	ldr	r1, [r4, #16]
+    85c4:	e59f00e4 	ldr	r0, [pc, #228]	; 86b0 <mem_check+0x2e8>
+    85c8:	eb00039b 	bl	943c <printk>
+    85cc:	e3a00001 	mov	r0, #1
+    85d0:	eaffffbc 	b	84c8 <mem_check+0x100>
+    85d4:	e59f10d8 	ldr	r1, [pc, #216]	; 86b4 <mem_check+0x2ec>
+    85d8:	eaffffe2 	b	8568 <mem_check+0x1a0>
+    85dc:	e28460ac 	add	r6, r4, #172	; 0xac
+    85e0:	e0433006 	sub	r3, r3, r6
+    85e4:	e5853000 	str	r3, [r5]
+    85e8:	e59f109c 	ldr	r1, [pc, #156]	; 868c <mem_check+0x2c4>
+    85ec:	e59f00a4 	ldr	r0, [pc, #164]	; 8698 <mem_check+0x2d0>
+    85f0:	eb000391 	bl	943c <printk>
+    85f4:	e59f00a0 	ldr	r0, [pc, #160]	; 869c <mem_check+0x2d4>
+    85f8:	eb00038f 	bl	943c <printk>
+    85fc:	e5943008 	ldr	r3, [r4, #8]
+    8600:	e353000c 	cmp	r3, #12
+    8604:	0a00001b 	beq	8678 <mem_check+0x2b0>
+    8608:	e59f1090 	ldr	r1, [pc, #144]	; 86a0 <mem_check+0x2d8>
+    860c:	e5953000 	ldr	r3, [r5]
+    8610:	e58d3000 	str	r3, [sp]
+    8614:	e1a03006 	mov	r3, r6
+    8618:	e594200c 	ldr	r2, [r4, #12]
+    861c:	e59f0080 	ldr	r0, [pc, #128]	; 86a4 <mem_check+0x2dc>
+    8620:	eb000385 	bl	943c <printk>
+    8624:	e59f107c 	ldr	r1, [pc, #124]	; 86a8 <mem_check+0x2e0>
+    8628:	e59f0068 	ldr	r0, [pc, #104]	; 8698 <mem_check+0x2d0>
+    862c:	eb000382 	bl	943c <printk>
+    8630:	e5943004 	ldr	r3, [r4, #4]
+    8634:	e28420ac 	add	r2, r4, #172	; 0xac
+    8638:	e594100c 	ldr	r1, [r4, #12]
+    863c:	e59f0068 	ldr	r0, [pc, #104]	; 86ac <mem_check+0x2e4>
+    8640:	eb00037d 	bl	943c <printk>
+    8644:	e5943010 	ldr	r3, [r4, #16]
+    8648:	e3530000 	cmp	r3, #0
+    864c:	0a000007 	beq	8670 <mem_check+0x2a8>
+    8650:	e59f1050 	ldr	r1, [pc, #80]	; 86a8 <mem_check+0x2e0>
+    8654:	e59f003c 	ldr	r0, [pc, #60]	; 8698 <mem_check+0x2d0>
+    8658:	eb000377 	bl	943c <printk>
+    865c:	e5943018 	ldr	r3, [r4, #24]
+    8660:	e5942014 	ldr	r2, [r4, #20]
+    8664:	e5941010 	ldr	r1, [r4, #16]
+    8668:	e59f0040 	ldr	r0, [pc, #64]	; 86b0 <mem_check+0x2e8>
+    866c:	eb000372 	bl	943c <printk>
+    8670:	e3a00001 	mov	r0, #1
+    8674:	eaffff93 	b	84c8 <mem_check+0x100>
+    8678:	e59f1034 	ldr	r1, [pc, #52]	; 86b4 <mem_check+0x2ec>
+    867c:	eaffffe2 	b	860c <mem_check+0x244>
+    8680:	e3a00000 	mov	r0, #0
+    8684:	eaffff8f 	b	84c8 <mem_check+0x100>
+    8688:	0000a2fc 	.word	0x0000a2fc
+    868c:	0000a580 	.word	0x0000a580
+    8690:	0000a27c 	.word	0x0000a27c
+    8694:	0000a288 	.word	0x0000a288
+    8698:	0000a224 	.word	0x0000a224
+    869c:	0000a344 	.word	0x0000a344
+    86a0:	0000a2e8 	.word	0x0000a2e8
+    86a4:	0000a34c 	.word	0x0000a34c
+    86a8:	0000a568 	.word	0x0000a568
+    86ac:	0000a230 	.word	0x0000a230
+    86b0:	0000a25c 	.word	0x0000a25c
+    86b4:	0000a2f4 	.word	0x0000a2f4
 
-00008668 <check_list>:
-    8668:	e92d40f0 	push	{r4, r5, r6, r7, lr}
-    866c:	e24dd00c 	sub	sp, sp, #12
-    8670:	e1a07000 	mov	r7, r0
-    8674:	e1a04001 	mov	r4, r1
-    8678:	e3a05000 	mov	r5, #0
-    867c:	e58d5004 	str	r5, [sp, #4]
-    8680:	e1a06005 	mov	r6, r5
-    8684:	ea000007 	b	86a8 <check_list+0x40>
-    8688:	e59f1074 	ldr	r1, [pc, #116]	; 8704 <check_list+0x9c>
-    868c:	e59f0074 	ldr	r0, [pc, #116]	; 8708 <check_list+0xa0>
-    8690:	eb00033c 	bl	9388 <printk>
-    8694:	e59f0070 	ldr	r0, [pc, #112]	; 870c <check_list+0xa4>
-    8698:	eb00033a 	bl	9388 <printk>
-    869c:	e2866001 	add	r6, r6, #1
-    86a0:	e2855001 	add	r5, r5, #1
-    86a4:	e5944000 	ldr	r4, [r4]
-    86a8:	e3540000 	cmp	r4, #0
-    86ac:	0a000010 	beq	86f4 <check_list+0x8c>
-    86b0:	e28d1004 	add	r1, sp, #4
-    86b4:	e1a00004 	mov	r0, r4
-    86b8:	ebffff3e 	bl	83b8 <mem_check>
-    86bc:	e3500000 	cmp	r0, #0
-    86c0:	0afffff6 	beq	86a0 <check_list+0x38>
-    86c4:	e59d3004 	ldr	r3, [sp, #4]
-    86c8:	e3530000 	cmp	r3, #0
-    86cc:	baffffed 	blt	8688 <check_list+0x20>
-    86d0:	e5942004 	ldr	r2, [r4, #4]
-    86d4:	e1520003 	cmp	r2, r3
-    86d8:	9affffef 	bls	869c <check_list+0x34>
-    86dc:	e59f1020 	ldr	r1, [pc, #32]	; 8704 <check_list+0x9c>
-    86e0:	e59f0020 	ldr	r0, [pc, #32]	; 8708 <check_list+0xa0>
-    86e4:	eb000327 	bl	9388 <printk>
-    86e8:	e59f0020 	ldr	r0, [pc, #32]	; 8710 <check_list+0xa8>
-    86ec:	eb000325 	bl	9388 <printk>
-    86f0:	eaffffe9 	b	869c <check_list+0x34>
-    86f4:	e5875000 	str	r5, [r7]
-    86f8:	e1a00006 	mov	r0, r6
-    86fc:	e28dd00c 	add	sp, sp, #12
-    8700:	e8bd80f0 	pop	{r4, r5, r6, r7, pc}
-    8704:	0000a4ac 	.word	0x0000a4ac
-    8708:	0000a174 	.word	0x0000a174
-    870c:	0000a280 	.word	0x0000a280
-    8710:	0000a298 	.word	0x0000a298
+000086b8 <check_list>:
+    86b8:	e92d40f0 	push	{r4, r5, r6, r7, lr}
+    86bc:	e24dd00c 	sub	sp, sp, #12
+    86c0:	e1a07000 	mov	r7, r0
+    86c4:	e1a04001 	mov	r4, r1
+    86c8:	e5905000 	ldr	r5, [r0]
+    86cc:	e3a06000 	mov	r6, #0
+    86d0:	e58d6004 	str	r6, [sp, #4]
+    86d4:	ea000002 	b	86e4 <check_list+0x2c>
+    86d8:	e2866001 	add	r6, r6, #1
+    86dc:	e2855001 	add	r5, r5, #1
+    86e0:	e5944000 	ldr	r4, [r4]
+    86e4:	e3540000 	cmp	r4, #0
+    86e8:	0a000010 	beq	8730 <check_list+0x78>
+    86ec:	e28d1004 	add	r1, sp, #4
+    86f0:	e1a00004 	mov	r0, r4
+    86f4:	ebffff33 	bl	83c8 <mem_check>
+    86f8:	e3500000 	cmp	r0, #0
+    86fc:	0afffff6 	beq	86dc <check_list+0x24>
+    8700:	e59d3004 	ldr	r3, [sp, #4]
+    8704:	e3530000 	cmp	r3, #0
+    8708:	bafffff2 	blt	86d8 <check_list+0x20>
+    870c:	e5942004 	ldr	r2, [r4, #4]
+    8710:	e1520003 	cmp	r2, r3
+    8714:	9affffef 	bls	86d8 <check_list+0x20>
+    8718:	e59f1020 	ldr	r1, [pc, #32]	; 8740 <check_list+0x88>
+    871c:	e59f0020 	ldr	r0, [pc, #32]	; 8744 <check_list+0x8c>
+    8720:	eb000345 	bl	943c <printk>
+    8724:	e59f001c 	ldr	r0, [pc, #28]	; 8748 <check_list+0x90>
+    8728:	eb000343 	bl	943c <printk>
+    872c:	eaffffe9 	b	86d8 <check_list+0x20>
+    8730:	e5875000 	str	r5, [r7]
+    8734:	e1a00006 	mov	r0, r6
+    8738:	e28dd00c 	add	sp, sp, #12
+    873c:	e8bd80f0 	pop	{r4, r5, r6, r7, pc}
+    8740:	0000a58c 	.word	0x0000a58c
+    8744:	0000a224 	.word	0x0000a224
+    8748:	0000a378 	.word	0x0000a378
 
-00008714 <ck_heap_errors>:
-    8714:	e92d4030 	push	{r4, r5, lr}
-    8718:	e24dd00c 	sub	sp, sp, #12
-    871c:	e59f1084 	ldr	r1, [pc, #132]	; 87a8 <ck_heap_errors+0x94>
-    8720:	e59f0084 	ldr	r0, [pc, #132]	; 87ac <ck_heap_errors+0x98>
-    8724:	eb000317 	bl	9388 <printk>
-    8728:	e59f0080 	ldr	r0, [pc, #128]	; 87b0 <ck_heap_errors+0x9c>
-    872c:	eb000315 	bl	9388 <printk>
-    8730:	e3a02000 	mov	r2, #0
-    8734:	e58d2004 	str	r2, [sp, #4]
-    8738:	e59f5074 	ldr	r5, [pc, #116]	; 87b4 <ck_heap_errors+0xa0>
-    873c:	e5951000 	ldr	r1, [r5]
-    8740:	e28d0004 	add	r0, sp, #4
-    8744:	ebffffc7 	bl	8668 <check_list>
-    8748:	e1a04000 	mov	r4, r0
-    874c:	e3a02001 	mov	r2, #1
-    8750:	e5951004 	ldr	r1, [r5, #4]
-    8754:	e28d0004 	add	r0, sp, #4
-    8758:	ebffffc2 	bl	8668 <check_list>
-    875c:	e0944000 	adds	r4, r4, r0
-    8760:	0a000009 	beq	878c <ck_heap_errors+0x78>
-    8764:	e59f103c 	ldr	r1, [pc, #60]	; 87a8 <ck_heap_errors+0x94>
-    8768:	e59f003c 	ldr	r0, [pc, #60]	; 87ac <ck_heap_errors+0x98>
-    876c:	eb000305 	bl	9388 <printk>
-    8770:	e1a02004 	mov	r2, r4
-    8774:	e59d1004 	ldr	r1, [sp, #4]
-    8778:	e59f0038 	ldr	r0, [pc, #56]	; 87b8 <ck_heap_errors+0xa4>
-    877c:	eb000301 	bl	9388 <printk>
-    8780:	e1a00004 	mov	r0, r4
-    8784:	e28dd00c 	add	sp, sp, #12
-    8788:	e8bd8030 	pop	{r4, r5, pc}
-    878c:	e59f1014 	ldr	r1, [pc, #20]	; 87a8 <ck_heap_errors+0x94>
-    8790:	e59f0014 	ldr	r0, [pc, #20]	; 87ac <ck_heap_errors+0x98>
-    8794:	eb0002fb 	bl	9388 <printk>
-    8798:	e59d1004 	ldr	r1, [sp, #4]
-    879c:	e59f0018 	ldr	r0, [pc, #24]	; 87bc <ck_heap_errors+0xa8>
-    87a0:	eb0002f8 	bl	9388 <printk>
-    87a4:	eafffff5 	b	8780 <ck_heap_errors+0x6c>
-    87a8:	0000a4b8 	.word	0x0000a4b8
-    87ac:	0000a174 	.word	0x0000a174
-    87b0:	0000a2b4 	.word	0x0000a2b4
-    87b4:	0000ac18 	.word	0x0000ac18
-    87b8:	0000a2cc 	.word	0x0000a2cc
-    87bc:	0000a2f4 	.word	0x0000a2f4
+0000874c <ck_heap_errors>:
+    874c:	e92d4030 	push	{r4, r5, lr}
+    8750:	e24dd00c 	sub	sp, sp, #12
+    8754:	e59f1084 	ldr	r1, [pc, #132]	; 87e0 <ck_heap_errors+0x94>
+    8758:	e59f0084 	ldr	r0, [pc, #132]	; 87e4 <ck_heap_errors+0x98>
+    875c:	eb000336 	bl	943c <printk>
+    8760:	e59f0080 	ldr	r0, [pc, #128]	; 87e8 <ck_heap_errors+0x9c>
+    8764:	eb000334 	bl	943c <printk>
+    8768:	e3a02000 	mov	r2, #0
+    876c:	e58d2004 	str	r2, [sp, #4]
+    8770:	e59f5074 	ldr	r5, [pc, #116]	; 87ec <ck_heap_errors+0xa0>
+    8774:	e5951000 	ldr	r1, [r5]
+    8778:	e28d0004 	add	r0, sp, #4
+    877c:	ebffffcd 	bl	86b8 <check_list>
+    8780:	e1a04000 	mov	r4, r0
+    8784:	e3a02001 	mov	r2, #1
+    8788:	e5951004 	ldr	r1, [r5, #4]
+    878c:	e28d0004 	add	r0, sp, #4
+    8790:	ebffffc8 	bl	86b8 <check_list>
+    8794:	e0944000 	adds	r4, r4, r0
+    8798:	0a000009 	beq	87c4 <ck_heap_errors+0x78>
+    879c:	e59f103c 	ldr	r1, [pc, #60]	; 87e0 <ck_heap_errors+0x94>
+    87a0:	e59f003c 	ldr	r0, [pc, #60]	; 87e4 <ck_heap_errors+0x98>
+    87a4:	eb000324 	bl	943c <printk>
+    87a8:	e1a02004 	mov	r2, r4
+    87ac:	e59d1004 	ldr	r1, [sp, #4]
+    87b0:	e59f0038 	ldr	r0, [pc, #56]	; 87f0 <ck_heap_errors+0xa4>
+    87b4:	eb000320 	bl	943c <printk>
+    87b8:	e1a00004 	mov	r0, r4
+    87bc:	e28dd00c 	add	sp, sp, #12
+    87c0:	e8bd8030 	pop	{r4, r5, pc}
+    87c4:	e59f1014 	ldr	r1, [pc, #20]	; 87e0 <ck_heap_errors+0x94>
+    87c8:	e59f0014 	ldr	r0, [pc, #20]	; 87e4 <ck_heap_errors+0x98>
+    87cc:	eb00031a 	bl	943c <printk>
+    87d0:	e59d1004 	ldr	r1, [sp, #4]
+    87d4:	e59f0018 	ldr	r0, [pc, #24]	; 87f4 <ck_heap_errors+0xa8>
+    87d8:	eb000317 	bl	943c <printk>
+    87dc:	eafffff5 	b	87b8 <ck_heap_errors+0x6c>
+    87e0:	0000a598 	.word	0x0000a598
+    87e4:	0000a224 	.word	0x0000a224
+    87e8:	0000a394 	.word	0x0000a394
+    87ec:	0000b0f8 	.word	0x0000b0f8
+    87f0:	0000a3ac 	.word	0x0000a3ac
+    87f4:	0000a3d4 	.word	0x0000a3d4
 
-000087c0 <ck_first_alloc>:
-    87c0:	e59f3004 	ldr	r3, [pc, #4]	; 87cc <ck_first_alloc+0xc>
-    87c4:	e5930000 	ldr	r0, [r3]
-    87c8:	e12fff1e 	bx	lr
-    87cc:	0000ac18 	.word	0x0000ac18
-
-000087d0 <ck_ptr_in_block>:
-    87d0:	e5903008 	ldr	r3, [r0, #8]
-    87d4:	e353000b 	cmp	r3, #11
-    87d8:	1a000009 	bne	8804 <ck_ptr_in_block+0x34>
-    87dc:	e28030a8 	add	r3, r0, #168	; 0xa8
-    87e0:	e1510003 	cmp	r1, r3
-    87e4:	3a00000f 	bcc	8828 <ck_ptr_in_block+0x58>
-    87e8:	e5903004 	ldr	r3, [r0, #4]
-    87ec:	e28330a8 	add	r3, r3, #168	; 0xa8
-    87f0:	e0800003 	add	r0, r0, r3
-    87f4:	e1510000 	cmp	r1, r0
-    87f8:	2a00000c 	bcs	8830 <ck_ptr_in_block+0x60>
-    87fc:	e3a00001 	mov	r0, #1
+000087f8 <ck_first_alloc>:
+    87f8:	e59f3004 	ldr	r3, [pc, #4]	; 8804 <ck_first_alloc+0xc>
+    87fc:	e5930000 	ldr	r0, [r3]
     8800:	e12fff1e 	bx	lr
-    8804:	e52de004 	push	{lr}		; (str lr, [sp, #-4]!)
-    8808:	e24dd00c 	sub	sp, sp, #12
-    880c:	e58d3000 	str	r3, [sp]
-    8810:	e3a03062 	mov	r3, #98	; 0x62
-    8814:	e59f201c 	ldr	r2, [pc, #28]	; 8838 <ck_ptr_in_block+0x68>
-    8818:	e59f101c 	ldr	r1, [pc, #28]	; 883c <ck_ptr_in_block+0x6c>
-    881c:	e59f001c 	ldr	r0, [pc, #28]	; 8840 <ck_ptr_in_block+0x70>
-    8820:	eb0002d8 	bl	9388 <printk>
-    8824:	eb0003e0 	bl	97ac <clean_reboot>
-    8828:	e3a00000 	mov	r0, #0
-    882c:	e12fff1e 	bx	lr
-    8830:	e3a00000 	mov	r0, #0
-    8834:	e12fff1e 	bx	lr
-    8838:	0000a4c8 	.word	0x0000a4c8
-    883c:	0000a1cc 	.word	0x0000a1cc
-    8840:	0000a324 	.word	0x0000a324
+    8804:	0000b0f8 	.word	0x0000b0f8
 
-00008844 <ck_ptr_is_alloced>:
-    8844:	e92d4070 	push	{r4, r5, r6, lr}
-    8848:	e1a05000 	mov	r5, r0
-    884c:	ebffffdb 	bl	87c0 <ck_first_alloc>
-    8850:	e1a04000 	mov	r4, r0
-    8854:	ea000000 	b	885c <ck_ptr_is_alloced+0x18>
-    8858:	e5944000 	ldr	r4, [r4]
-    885c:	e3540000 	cmp	r4, #0
-    8860:	0a000004 	beq	8878 <ck_ptr_is_alloced+0x34>
-    8864:	e1a01005 	mov	r1, r5
-    8868:	e1a00004 	mov	r0, r4
-    886c:	ebffffd7 	bl	87d0 <ck_ptr_in_block>
-    8870:	e3500000 	cmp	r0, #0
-    8874:	0afffff7 	beq	8858 <ck_ptr_is_alloced+0x14>
-    8878:	e1a00004 	mov	r0, r4
-    887c:	e8bd8070 	pop	{r4, r5, r6, pc}
+00008808 <ck_ptr_in_block>:
+    8808:	e5903008 	ldr	r3, [r0, #8]
+    880c:	e353000b 	cmp	r3, #11
+    8810:	1a000009 	bne	883c <ck_ptr_in_block+0x34>
+    8814:	e28030ac 	add	r3, r0, #172	; 0xac
+    8818:	e1510003 	cmp	r1, r3
+    881c:	3a00000f 	bcc	8860 <ck_ptr_in_block+0x58>
+    8820:	e5903004 	ldr	r3, [r0, #4]
+    8824:	e28330ac 	add	r3, r3, #172	; 0xac
+    8828:	e0800003 	add	r0, r0, r3
+    882c:	e1510000 	cmp	r1, r0
+    8830:	2a00000c 	bcs	8868 <ck_ptr_in_block+0x60>
+    8834:	e3a00001 	mov	r0, #1
+    8838:	e12fff1e 	bx	lr
+    883c:	e52de004 	push	{lr}		; (str lr, [sp, #-4]!)
+    8840:	e24dd00c 	sub	sp, sp, #12
+    8844:	e58d3000 	str	r3, [sp]
+    8848:	e3a03064 	mov	r3, #100	; 0x64
+    884c:	e59f201c 	ldr	r2, [pc, #28]	; 8870 <ck_ptr_in_block+0x68>
+    8850:	e59f101c 	ldr	r1, [pc, #28]	; 8874 <ck_ptr_in_block+0x6c>
+    8854:	e59f001c 	ldr	r0, [pc, #28]	; 8878 <ck_ptr_in_block+0x70>
+    8858:	eb0002f7 	bl	943c <printk>
+    885c:	eb0003ff 	bl	9860 <clean_reboot>
+    8860:	e3a00000 	mov	r0, #0
+    8864:	e12fff1e 	bx	lr
+    8868:	e3a00000 	mov	r0, #0
+    886c:	e12fff1e 	bx	lr
+    8870:	0000a5a8 	.word	0x0000a5a8
+    8874:	0000a27c 	.word	0x0000a27c
+    8878:	0000a404 	.word	0x0000a404
 
-00008880 <ckfree>:
-    8880:	e92d4070 	push	{r4, r5, r6, lr}
-    8884:	e24dd020 	sub	sp, sp, #32
-    8888:	e1a05000 	mov	r5, r0
-    888c:	e28dc00c 	add	ip, sp, #12
-    8890:	e88c000e 	stm	ip, {r1, r2, r3}
-    8894:	ebffffea 	bl	8844 <ck_ptr_is_alloced>
-    8898:	e2504000 	subs	r4, r0, #0
-    889c:	0a000027 	beq	8940 <ckfree+0xc0>
-    88a0:	e28460a8 	add	r6, r4, #168	; 0xa8
-    88a4:	e1550006 	cmp	r5, r6
-    88a8:	1a00002d 	bne	8964 <ckfree+0xe4>
-    88ac:	e5943008 	ldr	r3, [r4, #8]
-    88b0:	e353000b 	cmp	r3, #11
-    88b4:	1a000034 	bne	898c <ckfree+0x10c>
-    88b8:	e59f3180 	ldr	r3, [pc, #384]	; 8a40 <ckfree+0x1c0>
-    88bc:	e5933008 	ldr	r3, [r3, #8]
-    88c0:	e3530000 	cmp	r3, #0
-    88c4:	1a000039 	bne	89b0 <ckfree+0x130>
-    88c8:	e1a00005 	mov	r0, r5
-    88cc:	ebffffdc 	bl	8844 <ck_ptr_is_alloced>
-    88d0:	e3500000 	cmp	r0, #0
-    88d4:	0a00003e 	beq	89d4 <ckfree+0x154>
-    88d8:	e3a03000 	mov	r3, #0
-    88dc:	e58d301c 	str	r3, [sp, #28]
-    88e0:	e28d101c 	add	r1, sp, #28
-    88e4:	e1a00004 	mov	r0, r4
-    88e8:	ebfffeb2 	bl	83b8 <mem_check>
-    88ec:	e3500000 	cmp	r0, #0
-    88f0:	1a00003f 	bne	89f4 <ckfree+0x174>
-    88f4:	e3a0300c 	mov	r3, #12
-    88f8:	e5843008 	str	r3, [r4, #8]
-    88fc:	e5942004 	ldr	r2, [r4, #4]
-    8900:	e3a010fe 	mov	r1, #254	; 0xfe
-    8904:	e1a00006 	mov	r0, r6
-    8908:	eb000278 	bl	92f0 <memset>
-    890c:	e1a01004 	mov	r1, r4
-    8910:	e59f0128 	ldr	r0, [pc, #296]	; 8a40 <ckfree+0x1c0>
-    8914:	ebfffe7c 	bl	830c <list_remove>
-    8918:	e1a00005 	mov	r0, r5
-    891c:	ebffffc8 	bl	8844 <ck_ptr_is_alloced>
-    8920:	e3500000 	cmp	r0, #0
-    8924:	1a00003d 	bne	8a20 <ckfree+0x1a0>
-    8928:	e59f3110 	ldr	r3, [pc, #272]	; 8a40 <ckfree+0x1c0>
-    892c:	e5932004 	ldr	r2, [r3, #4]
-    8930:	e5842000 	str	r2, [r4]
-    8934:	e5834004 	str	r4, [r3, #4]
-    8938:	e28dd020 	add	sp, sp, #32
-    893c:	e8bd8070 	pop	{r4, r5, r6, pc}
-    8940:	e59d3014 	ldr	r3, [sp, #20]
-    8944:	e59d2010 	ldr	r2, [sp, #16]
-    8948:	e59d100c 	ldr	r1, [sp, #12]
-    894c:	e59f00f0 	ldr	r0, [pc, #240]	; 8a44 <ckfree+0x1c4>
-    8950:	eb00028c 	bl	9388 <printk>
-    8954:	e1a01005 	mov	r1, r5
-    8958:	e59f00e8 	ldr	r0, [pc, #232]	; 8a48 <ckfree+0x1c8>
-    895c:	eb000289 	bl	9388 <printk>
-    8960:	eb000391 	bl	97ac <clean_reboot>
-    8964:	e59d3014 	ldr	r3, [sp, #20]
-    8968:	e59d2010 	ldr	r2, [sp, #16]
-    896c:	e59d100c 	ldr	r1, [sp, #12]
-    8970:	e59f00cc 	ldr	r0, [pc, #204]	; 8a44 <ckfree+0x1c4>
-    8974:	eb000283 	bl	9388 <printk>
-    8978:	e1a02006 	mov	r2, r6
-    897c:	e1a01005 	mov	r1, r5
-    8980:	e59f00c4 	ldr	r0, [pc, #196]	; 8a4c <ckfree+0x1cc>
-    8984:	eb00027f 	bl	9388 <printk>
-    8988:	eb000387 	bl	97ac <clean_reboot>
-    898c:	e59d3014 	ldr	r3, [sp, #20]
-    8990:	e59d2010 	ldr	r2, [sp, #16]
-    8994:	e59d100c 	ldr	r1, [sp, #12]
-    8998:	e59f00a4 	ldr	r0, [pc, #164]	; 8a44 <ckfree+0x1c4>
-    899c:	eb000279 	bl	9388 <printk>
-    89a0:	e5941008 	ldr	r1, [r4, #8]
-    89a4:	e59f00a4 	ldr	r0, [pc, #164]	; 8a50 <ckfree+0x1d0>
-    89a8:	eb000276 	bl	9388 <printk>
-    89ac:	eb00037e 	bl	97ac <clean_reboot>
-    89b0:	e59d3014 	ldr	r3, [sp, #20]
-    89b4:	e59d2010 	ldr	r2, [sp, #16]
-    89b8:	e59d100c 	ldr	r1, [sp, #12]
-    89bc:	e59f0090 	ldr	r0, [pc, #144]	; 8a54 <ckfree+0x1d4>
-    89c0:	eb000270 	bl	9388 <printk>
+0000887c <ck_ptr_is_alloced>:
+    887c:	e92d4070 	push	{r4, r5, r6, lr}
+    8880:	e1a05000 	mov	r5, r0
+    8884:	ebffffdb 	bl	87f8 <ck_first_alloc>
+    8888:	e1a04000 	mov	r4, r0
+    888c:	ea000000 	b	8894 <ck_ptr_is_alloced+0x18>
+    8890:	e5944000 	ldr	r4, [r4]
+    8894:	e3540000 	cmp	r4, #0
+    8898:	0a000004 	beq	88b0 <ck_ptr_is_alloced+0x34>
+    889c:	e1a01005 	mov	r1, r5
+    88a0:	e1a00004 	mov	r0, r4
+    88a4:	ebffffd7 	bl	8808 <ck_ptr_in_block>
+    88a8:	e3500000 	cmp	r0, #0
+    88ac:	0afffff7 	beq	8890 <ck_ptr_is_alloced+0x14>
+    88b0:	e1a00004 	mov	r0, r4
+    88b4:	e8bd8070 	pop	{r4, r5, r6, pc}
+
+000088b8 <ckfree>:
+    88b8:	e92d4070 	push	{r4, r5, r6, lr}
+    88bc:	e24dd020 	sub	sp, sp, #32
+    88c0:	e1a05000 	mov	r5, r0
+    88c4:	e28dc00c 	add	ip, sp, #12
+    88c8:	e88c000e 	stm	ip, {r1, r2, r3}
+    88cc:	ebffffea 	bl	887c <ck_ptr_is_alloced>
+    88d0:	e2504000 	subs	r4, r0, #0
+    88d4:	0a00002b 	beq	8988 <ckfree+0xd0>
+    88d8:	e28460ac 	add	r6, r4, #172	; 0xac
+    88dc:	e1550006 	cmp	r5, r6
+    88e0:	1a000031 	bne	89ac <ckfree+0xf4>
+    88e4:	e5943008 	ldr	r3, [r4, #8]
+    88e8:	e353000b 	cmp	r3, #11
+    88ec:	1a000038 	bne	89d4 <ckfree+0x11c>
+    88f0:	e59f3190 	ldr	r3, [pc, #400]	; 8a88 <ckfree+0x1d0>
+    88f4:	e5933008 	ldr	r3, [r3, #8]
+    88f8:	e3530000 	cmp	r3, #0
+    88fc:	1a00003d 	bne	89f8 <ckfree+0x140>
+    8900:	e1a00005 	mov	r0, r5
+    8904:	ebffffdc 	bl	887c <ck_ptr_is_alloced>
+    8908:	e3500000 	cmp	r0, #0
+    890c:	0a000042 	beq	8a1c <ckfree+0x164>
+    8910:	e3a03000 	mov	r3, #0
+    8914:	e58d301c 	str	r3, [sp, #28]
+    8918:	e28d101c 	add	r1, sp, #28
+    891c:	e1a00004 	mov	r0, r4
+    8920:	ebfffea8 	bl	83c8 <mem_check>
+    8924:	e3500000 	cmp	r0, #0
+    8928:	1a000043 	bne	8a3c <ckfree+0x184>
+    892c:	e3a0300c 	mov	r3, #12
+    8930:	e5843008 	str	r3, [r4, #8]
+    8934:	e5942004 	ldr	r2, [r4, #4]
+    8938:	e3a010fe 	mov	r1, #254	; 0xfe
+    893c:	e1a00006 	mov	r0, r6
+    8940:	eb000297 	bl	93a4 <memset>
+    8944:	e1a01004 	mov	r1, r4
+    8948:	e59f0138 	ldr	r0, [pc, #312]	; 8a88 <ckfree+0x1d0>
+    894c:	ebfffe6e 	bl	830c <list_remove>
+    8950:	e1a00005 	mov	r0, r5
+    8954:	ebffffc8 	bl	887c <ck_ptr_is_alloced>
+    8958:	e3500000 	cmp	r0, #0
+    895c:	1a000041 	bne	8a68 <ckfree+0x1b0>
+    8960:	e59f5120 	ldr	r5, [pc, #288]	; 8a88 <ckfree+0x1d0>
+    8964:	e5953004 	ldr	r3, [r5, #4]
+    8968:	e5843000 	str	r3, [r4]
+    896c:	e3a01028 	mov	r1, #40	; 0x28
+    8970:	e1a00004 	mov	r0, r4
+    8974:	eb000286 	bl	9394 <our_crc32>
+    8978:	e5840028 	str	r0, [r4, #40]	; 0x28
+    897c:	e5854004 	str	r4, [r5, #4]
+    8980:	e28dd020 	add	sp, sp, #32
+    8984:	e8bd8070 	pop	{r4, r5, r6, pc}
+    8988:	e59d3014 	ldr	r3, [sp, #20]
+    898c:	e59d2010 	ldr	r2, [sp, #16]
+    8990:	e59d100c 	ldr	r1, [sp, #12]
+    8994:	e59f00f0 	ldr	r0, [pc, #240]	; 8a8c <ckfree+0x1d4>
+    8998:	eb0002a7 	bl	943c <printk>
+    899c:	e1a01005 	mov	r1, r5
+    89a0:	e59f00e8 	ldr	r0, [pc, #232]	; 8a90 <ckfree+0x1d8>
+    89a4:	eb0002a4 	bl	943c <printk>
+    89a8:	eb0003ac 	bl	9860 <clean_reboot>
+    89ac:	e59d3014 	ldr	r3, [sp, #20]
+    89b0:	e59d2010 	ldr	r2, [sp, #16]
+    89b4:	e59d100c 	ldr	r1, [sp, #12]
+    89b8:	e59f00cc 	ldr	r0, [pc, #204]	; 8a8c <ckfree+0x1d4>
+    89bc:	eb00029e 	bl	943c <printk>
+    89c0:	e1a02006 	mov	r2, r6
     89c4:	e1a01005 	mov	r1, r5
-    89c8:	e59f0088 	ldr	r0, [pc, #136]	; 8a58 <ckfree+0x1d8>
-    89cc:	eb00026d 	bl	9388 <printk>
-    89d0:	eaffffbc 	b	88c8 <ckfree+0x48>
-    89d4:	e59f3080 	ldr	r3, [pc, #128]	; 8a5c <ckfree+0x1dc>
-    89d8:	e58d3000 	str	r3, [sp]
-    89dc:	e3a03092 	mov	r3, #146	; 0x92
-    89e0:	e59f2078 	ldr	r2, [pc, #120]	; 8a60 <ckfree+0x1e0>
-    89e4:	e59f1078 	ldr	r1, [pc, #120]	; 8a64 <ckfree+0x1e4>
-    89e8:	e59f0078 	ldr	r0, [pc, #120]	; 8a68 <ckfree+0x1e8>
-    89ec:	eb000265 	bl	9388 <printk>
-    89f0:	eb00036d 	bl	97ac <clean_reboot>
-    89f4:	e59f1064 	ldr	r1, [pc, #100]	; 8a60 <ckfree+0x1e0>
-    89f8:	e59f006c 	ldr	r0, [pc, #108]	; 8a6c <ckfree+0x1ec>
-    89fc:	eb000261 	bl	9388 <printk>
-    8a00:	e59f0068 	ldr	r0, [pc, #104]	; 8a70 <ckfree+0x1f0>
-    8a04:	eb00025f 	bl	9388 <printk>
-    8a08:	e594100c 	ldr	r1, [r4, #12]
-    8a0c:	e59f0060 	ldr	r0, [pc, #96]	; 8a74 <ckfree+0x1f4>
-    8a10:	eb00025c 	bl	9388 <printk>
-    8a14:	e1a00004 	mov	r0, r4
-    8a18:	ebfffe21 	bl	82a4 <hdr_print>
-    8a1c:	eb000362 	bl	97ac <clean_reboot>
-    8a20:	e59f3050 	ldr	r3, [pc, #80]	; 8a78 <ckfree+0x1f8>
-    8a24:	e58d3000 	str	r3, [sp]
-    8a28:	e3a0309e 	mov	r3, #158	; 0x9e
-    8a2c:	e59f202c 	ldr	r2, [pc, #44]	; 8a60 <ckfree+0x1e0>
-    8a30:	e59f102c 	ldr	r1, [pc, #44]	; 8a64 <ckfree+0x1e4>
-    8a34:	e59f002c 	ldr	r0, [pc, #44]	; 8a68 <ckfree+0x1e8>
-    8a38:	eb000252 	bl	9388 <printk>
-    8a3c:	eb00035a 	bl	97ac <clean_reboot>
-    8a40:	0000ac18 	.word	0x0000ac18
-    8a44:	0000a364 	.word	0x0000a364
-    8a48:	0000a37c 	.word	0x0000a37c
-    8a4c:	0000a398 	.word	0x0000a398
-    8a50:	0000a3cc 	.word	0x0000a3cc
-    8a54:	0000a3f4 	.word	0x0000a3f4
-    8a58:	0000a400 	.word	0x0000a400
-    8a5c:	0000a40c 	.word	0x0000a40c
-    8a60:	0000a4d8 	.word	0x0000a4d8
-    8a64:	0000a1cc 	.word	0x0000a1cc
-    8a68:	0000a1d8 	.word	0x0000a1d8
-    8a6c:	0000a174 	.word	0x0000a174
-    8a70:	0000a24c 	.word	0x0000a24c
-    8a74:	0000a424 	.word	0x0000a424
-    8a78:	0000a43c 	.word	0x0000a43c
+    89c8:	e59f00c4 	ldr	r0, [pc, #196]	; 8a94 <ckfree+0x1dc>
+    89cc:	eb00029a 	bl	943c <printk>
+    89d0:	eb0003a2 	bl	9860 <clean_reboot>
+    89d4:	e59d3014 	ldr	r3, [sp, #20]
+    89d8:	e59d2010 	ldr	r2, [sp, #16]
+    89dc:	e59d100c 	ldr	r1, [sp, #12]
+    89e0:	e59f00a4 	ldr	r0, [pc, #164]	; 8a8c <ckfree+0x1d4>
+    89e4:	eb000294 	bl	943c <printk>
+    89e8:	e5941008 	ldr	r1, [r4, #8]
+    89ec:	e59f00a4 	ldr	r0, [pc, #164]	; 8a98 <ckfree+0x1e0>
+    89f0:	eb000291 	bl	943c <printk>
+    89f4:	eb000399 	bl	9860 <clean_reboot>
+    89f8:	e59d3014 	ldr	r3, [sp, #20]
+    89fc:	e59d2010 	ldr	r2, [sp, #16]
+    8a00:	e59d100c 	ldr	r1, [sp, #12]
+    8a04:	e59f0090 	ldr	r0, [pc, #144]	; 8a9c <ckfree+0x1e4>
+    8a08:	eb00028b 	bl	943c <printk>
+    8a0c:	e1a01005 	mov	r1, r5
+    8a10:	e59f0088 	ldr	r0, [pc, #136]	; 8aa0 <ckfree+0x1e8>
+    8a14:	eb000288 	bl	943c <printk>
+    8a18:	eaffffb8 	b	8900 <ckfree+0x48>
+    8a1c:	e59f3080 	ldr	r3, [pc, #128]	; 8aa4 <ckfree+0x1ec>
+    8a20:	e58d3000 	str	r3, [sp]
+    8a24:	e3a03095 	mov	r3, #149	; 0x95
+    8a28:	e59f2078 	ldr	r2, [pc, #120]	; 8aa8 <ckfree+0x1f0>
+    8a2c:	e59f1078 	ldr	r1, [pc, #120]	; 8aac <ckfree+0x1f4>
+    8a30:	e59f0078 	ldr	r0, [pc, #120]	; 8ab0 <ckfree+0x1f8>
+    8a34:	eb000280 	bl	943c <printk>
+    8a38:	eb000388 	bl	9860 <clean_reboot>
+    8a3c:	e59f1064 	ldr	r1, [pc, #100]	; 8aa8 <ckfree+0x1f0>
+    8a40:	e59f006c 	ldr	r0, [pc, #108]	; 8ab4 <ckfree+0x1fc>
+    8a44:	eb00027c 	bl	943c <printk>
+    8a48:	e59f0068 	ldr	r0, [pc, #104]	; 8ab8 <ckfree+0x200>
+    8a4c:	eb00027a 	bl	943c <printk>
+    8a50:	e594100c 	ldr	r1, [r4, #12]
+    8a54:	e59f0060 	ldr	r0, [pc, #96]	; 8abc <ckfree+0x204>
+    8a58:	eb000277 	bl	943c <printk>
+    8a5c:	e1a00004 	mov	r0, r4
+    8a60:	ebfffe0f 	bl	82a4 <hdr_print>
+    8a64:	eb00037d 	bl	9860 <clean_reboot>
+    8a68:	e59f3050 	ldr	r3, [pc, #80]	; 8ac0 <ckfree+0x208>
+    8a6c:	e58d3000 	str	r3, [sp]
+    8a70:	e3a030a1 	mov	r3, #161	; 0xa1
+    8a74:	e59f202c 	ldr	r2, [pc, #44]	; 8aa8 <ckfree+0x1f0>
+    8a78:	e59f102c 	ldr	r1, [pc, #44]	; 8aac <ckfree+0x1f4>
+    8a7c:	e59f002c 	ldr	r0, [pc, #44]	; 8ab0 <ckfree+0x1f8>
+    8a80:	eb00026d 	bl	943c <printk>
+    8a84:	eb000375 	bl	9860 <clean_reboot>
+    8a88:	0000b0f8 	.word	0x0000b0f8
+    8a8c:	0000a444 	.word	0x0000a444
+    8a90:	0000a45c 	.word	0x0000a45c
+    8a94:	0000a478 	.word	0x0000a478
+    8a98:	0000a4ac 	.word	0x0000a4ac
+    8a9c:	0000a4d4 	.word	0x0000a4d4
+    8aa0:	0000a4e0 	.word	0x0000a4e0
+    8aa4:	0000a4ec 	.word	0x0000a4ec
+    8aa8:	0000a5b8 	.word	0x0000a5b8
+    8aac:	0000a27c 	.word	0x0000a27c
+    8ab0:	0000a288 	.word	0x0000a288
+    8ab4:	0000a224 	.word	0x0000a224
+    8ab8:	0000a344 	.word	0x0000a344
+    8abc:	0000a504 	.word	0x0000a504
+    8ac0:	0000a51c 	.word	0x0000a51c
 
-00008a7c <ckalloc>:
-    8a7c:	e92d4070 	push	{r4, r5, r6, lr}
-    8a80:	e24dd020 	sub	sp, sp, #32
-    8a84:	e1a06000 	mov	r6, r0
-    8a88:	e28d500c 	add	r5, sp, #12
-    8a8c:	e885000e 	stm	r5, {r1, r2, r3}
-    8a90:	e2800f4a 	add	r0, r0, #296	; 0x128
-    8a94:	ebfffdd7 	bl	81f8 <kr_malloc>
-    8a98:	e1a04000 	mov	r4, r0
-    8a9c:	e3a020a8 	mov	r2, #168	; 0xa8
-    8aa0:	e3a01000 	mov	r1, #0
-    8aa4:	eb000211 	bl	92f0 <memset>
-    8aa8:	e5846004 	str	r6, [r4, #4]
-    8aac:	e3a0300b 	mov	r3, #11
-    8ab0:	e5843008 	str	r3, [r4, #8]
-    8ab4:	e2843010 	add	r3, r4, #16
-    8ab8:	e8950007 	ldm	r5, {r0, r1, r2}
-    8abc:	e8830007 	stm	r3, {r0, r1, r2}
-    8ac0:	e59f2124 	ldr	r2, [pc, #292]	; 8bec <ckalloc+0x170>
-    8ac4:	e5923000 	ldr	r3, [r2]
-    8ac8:	e2831001 	add	r1, r3, #1
-    8acc:	e5821000 	str	r1, [r2]
-    8ad0:	e584300c 	str	r3, [r4, #12]
-    8ad4:	e3a02080 	mov	r2, #128	; 0x80
-    8ad8:	e3a010fe 	mov	r1, #254	; 0xfe
-    8adc:	e2840026 	add	r0, r4, #38	; 0x26
-    8ae0:	eb000202 	bl	92f0 <memset>
-    8ae4:	e5940004 	ldr	r0, [r4, #4]
-    8ae8:	e28000a8 	add	r0, r0, #168	; 0xa8
-    8aec:	e3a02080 	mov	r2, #128	; 0x80
-    8af0:	e3a010fe 	mov	r1, #254	; 0xfe
-    8af4:	e0840000 	add	r0, r4, r0
-    8af8:	eb0001fc 	bl	92f0 <memset>
-    8afc:	e3a03000 	mov	r3, #0
-    8b00:	e58d301c 	str	r3, [sp, #28]
-    8b04:	e28d101c 	add	r1, sp, #28
-    8b08:	e1a00004 	mov	r0, r4
-    8b0c:	ebfffe29 	bl	83b8 <mem_check>
-    8b10:	e3500000 	cmp	r0, #0
-    8b14:	1a000013 	bne	8b68 <ckalloc+0xec>
-    8b18:	e28450a8 	add	r5, r4, #168	; 0xa8
-    8b1c:	e1a00005 	mov	r0, r5
-    8b20:	ebffff47 	bl	8844 <ck_ptr_is_alloced>
-    8b24:	e3500000 	cmp	r0, #0
-    8b28:	1a000016 	bne	8b88 <ckalloc+0x10c>
-    8b2c:	ebffff23 	bl	87c0 <ck_first_alloc>
-    8b30:	e5840000 	str	r0, [r4]
-    8b34:	e59f30b4 	ldr	r3, [pc, #180]	; 8bf0 <ckalloc+0x174>
-    8b38:	e5834000 	str	r4, [r3]
-    8b3c:	e1a00005 	mov	r0, r5
-    8b40:	ebffff3f 	bl	8844 <ck_ptr_is_alloced>
-    8b44:	e3500000 	cmp	r0, #0
-    8b48:	0a000016 	beq	8ba8 <ckalloc+0x12c>
-    8b4c:	e59f309c 	ldr	r3, [pc, #156]	; 8bf0 <ckalloc+0x174>
-    8b50:	e5933008 	ldr	r3, [r3, #8]
-    8b54:	e3530000 	cmp	r3, #0
-    8b58:	1a00001a 	bne	8bc8 <ckalloc+0x14c>
-    8b5c:	e1a00005 	mov	r0, r5
-    8b60:	e28dd020 	add	sp, sp, #32
-    8b64:	e8bd8070 	pop	{r4, r5, r6, pc}
-    8b68:	e59f3084 	ldr	r3, [pc, #132]	; 8bf4 <ckalloc+0x178>
-    8b6c:	e58d3000 	str	r3, [sp]
-    8b70:	e3a030b5 	mov	r3, #181	; 0xb5
-    8b74:	e59f207c 	ldr	r2, [pc, #124]	; 8bf8 <ckalloc+0x17c>
-    8b78:	e59f107c 	ldr	r1, [pc, #124]	; 8bfc <ckalloc+0x180>
-    8b7c:	e59f007c 	ldr	r0, [pc, #124]	; 8c00 <ckalloc+0x184>
-    8b80:	eb000200 	bl	9388 <printk>
-    8b84:	eb000308 	bl	97ac <clean_reboot>
-    8b88:	e59f3074 	ldr	r3, [pc, #116]	; 8c04 <ckalloc+0x188>
-    8b8c:	e58d3000 	str	r3, [sp]
-    8b90:	e3a030ba 	mov	r3, #186	; 0xba
-    8b94:	e59f205c 	ldr	r2, [pc, #92]	; 8bf8 <ckalloc+0x17c>
-    8b98:	e59f105c 	ldr	r1, [pc, #92]	; 8bfc <ckalloc+0x180>
-    8b9c:	e59f005c 	ldr	r0, [pc, #92]	; 8c00 <ckalloc+0x184>
-    8ba0:	eb0001f8 	bl	9388 <printk>
-    8ba4:	eb000300 	bl	97ac <clean_reboot>
-    8ba8:	e59f3058 	ldr	r3, [pc, #88]	; 8c08 <ckalloc+0x18c>
-    8bac:	e58d3000 	str	r3, [sp]
-    8bb0:	e3a030bf 	mov	r3, #191	; 0xbf
-    8bb4:	e59f203c 	ldr	r2, [pc, #60]	; 8bf8 <ckalloc+0x17c>
-    8bb8:	e59f103c 	ldr	r1, [pc, #60]	; 8bfc <ckalloc+0x180>
-    8bbc:	e59f003c 	ldr	r0, [pc, #60]	; 8c00 <ckalloc+0x184>
-    8bc0:	eb0001f0 	bl	9388 <printk>
-    8bc4:	eb0002f8 	bl	97ac <clean_reboot>
-    8bc8:	e59d3014 	ldr	r3, [sp, #20]
-    8bcc:	e59d2010 	ldr	r2, [sp, #16]
-    8bd0:	e59d100c 	ldr	r1, [sp, #12]
-    8bd4:	e59f0030 	ldr	r0, [pc, #48]	; 8c0c <ckalloc+0x190>
-    8bd8:	eb0001ea 	bl	9388 <printk>
-    8bdc:	e1a01005 	mov	r1, r5
-    8be0:	e59f0028 	ldr	r0, [pc, #40]	; 8c10 <ckalloc+0x194>
-    8be4:	eb0001e7 	bl	9388 <printk>
-    8be8:	eaffffdb 	b	8b5c <ckalloc+0xe0>
-    8bec:	0000ac00 	.word	0x0000ac00
-    8bf0:	0000ac18 	.word	0x0000ac18
-    8bf4:	0000a458 	.word	0x0000a458
-    8bf8:	0000a4e0 	.word	0x0000a4e0
-    8bfc:	0000a1cc 	.word	0x0000a1cc
-    8c00:	0000a1d8 	.word	0x0000a1d8
-    8c04:	0000a43c 	.word	0x0000a43c
-    8c08:	0000a40c 	.word	0x0000a40c
-    8c0c:	0000a3f4 	.word	0x0000a3f4
-    8c10:	0000a470 	.word	0x0000a470
+00008ac4 <ckalloc>:
+    8ac4:	e92d4070 	push	{r4, r5, r6, lr}
+    8ac8:	e24dd020 	sub	sp, sp, #32
+    8acc:	e1a06000 	mov	r6, r0
+    8ad0:	e28d500c 	add	r5, sp, #12
+    8ad4:	e885000e 	stm	r5, {r1, r2, r3}
+    8ad8:	e2800f4b 	add	r0, r0, #300	; 0x12c
+    8adc:	ebfffdc5 	bl	81f8 <kr_malloc>
+    8ae0:	e1a04000 	mov	r4, r0
+    8ae4:	e3a020ac 	mov	r2, #172	; 0xac
+    8ae8:	e3a01000 	mov	r1, #0
+    8aec:	eb00022c 	bl	93a4 <memset>
+    8af0:	e5846004 	str	r6, [r4, #4]
+    8af4:	e3a0300b 	mov	r3, #11
+    8af8:	e5843008 	str	r3, [r4, #8]
+    8afc:	e2843010 	add	r3, r4, #16
+    8b00:	e8950007 	ldm	r5, {r0, r1, r2}
+    8b04:	e8830007 	stm	r3, {r0, r1, r2}
+    8b08:	e59f2144 	ldr	r2, [pc, #324]	; 8c54 <ckalloc+0x190>
+    8b0c:	e5923000 	ldr	r3, [r2]
+    8b10:	e2831001 	add	r1, r3, #1
+    8b14:	e5821000 	str	r1, [r2]
+    8b18:	e584300c 	str	r3, [r4, #12]
+    8b1c:	e3a02080 	mov	r2, #128	; 0x80
+    8b20:	e3a010fe 	mov	r1, #254	; 0xfe
+    8b24:	e284002c 	add	r0, r4, #44	; 0x2c
+    8b28:	eb00021d 	bl	93a4 <memset>
+    8b2c:	e5940004 	ldr	r0, [r4, #4]
+    8b30:	e28000ac 	add	r0, r0, #172	; 0xac
+    8b34:	e3a02080 	mov	r2, #128	; 0x80
+    8b38:	e3a010fe 	mov	r1, #254	; 0xfe
+    8b3c:	e0840000 	add	r0, r4, r0
+    8b40:	eb000217 	bl	93a4 <memset>
+    8b44:	e3a03000 	mov	r3, #0
+    8b48:	e58d301c 	str	r3, [sp, #28]
+    8b4c:	e3a01028 	mov	r1, #40	; 0x28
+    8b50:	e1a00004 	mov	r0, r4
+    8b54:	eb00020e 	bl	9394 <our_crc32>
+    8b58:	e5840028 	str	r0, [r4, #40]	; 0x28
+    8b5c:	e28d101c 	add	r1, sp, #28
+    8b60:	e1a00004 	mov	r0, r4
+    8b64:	ebfffe17 	bl	83c8 <mem_check>
+    8b68:	e3500000 	cmp	r0, #0
+    8b6c:	1a000017 	bne	8bd0 <ckalloc+0x10c>
+    8b70:	e28450ac 	add	r5, r4, #172	; 0xac
+    8b74:	e1a00005 	mov	r0, r5
+    8b78:	ebffff3f 	bl	887c <ck_ptr_is_alloced>
+    8b7c:	e3500000 	cmp	r0, #0
+    8b80:	1a00001a 	bne	8bf0 <ckalloc+0x12c>
+    8b84:	ebffff1b 	bl	87f8 <ck_first_alloc>
+    8b88:	e5840000 	str	r0, [r4]
+    8b8c:	e59f30c4 	ldr	r3, [pc, #196]	; 8c58 <ckalloc+0x194>
+    8b90:	e5834000 	str	r4, [r3]
+    8b94:	e3a01028 	mov	r1, #40	; 0x28
+    8b98:	e1a00004 	mov	r0, r4
+    8b9c:	eb0001fc 	bl	9394 <our_crc32>
+    8ba0:	e5840028 	str	r0, [r4, #40]	; 0x28
+    8ba4:	e1a00005 	mov	r0, r5
+    8ba8:	ebffff33 	bl	887c <ck_ptr_is_alloced>
+    8bac:	e3500000 	cmp	r0, #0
+    8bb0:	0a000016 	beq	8c10 <ckalloc+0x14c>
+    8bb4:	e59f309c 	ldr	r3, [pc, #156]	; 8c58 <ckalloc+0x194>
+    8bb8:	e5933008 	ldr	r3, [r3, #8]
+    8bbc:	e3530000 	cmp	r3, #0
+    8bc0:	1a00001a 	bne	8c30 <ckalloc+0x16c>
+    8bc4:	e1a00005 	mov	r0, r5
+    8bc8:	e28dd020 	add	sp, sp, #32
+    8bcc:	e8bd8070 	pop	{r4, r5, r6, pc}
+    8bd0:	e59f3084 	ldr	r3, [pc, #132]	; 8c5c <ckalloc+0x198>
+    8bd4:	e58d3000 	str	r3, [sp]
+    8bd8:	e3a030bb 	mov	r3, #187	; 0xbb
+    8bdc:	e59f207c 	ldr	r2, [pc, #124]	; 8c60 <ckalloc+0x19c>
+    8be0:	e59f107c 	ldr	r1, [pc, #124]	; 8c64 <ckalloc+0x1a0>
+    8be4:	e59f007c 	ldr	r0, [pc, #124]	; 8c68 <ckalloc+0x1a4>
+    8be8:	eb000213 	bl	943c <printk>
+    8bec:	eb00031b 	bl	9860 <clean_reboot>
+    8bf0:	e59f3074 	ldr	r3, [pc, #116]	; 8c6c <ckalloc+0x1a8>
+    8bf4:	e58d3000 	str	r3, [sp]
+    8bf8:	e3a030c0 	mov	r3, #192	; 0xc0
+    8bfc:	e59f205c 	ldr	r2, [pc, #92]	; 8c60 <ckalloc+0x19c>
+    8c00:	e59f105c 	ldr	r1, [pc, #92]	; 8c64 <ckalloc+0x1a0>
+    8c04:	e59f005c 	ldr	r0, [pc, #92]	; 8c68 <ckalloc+0x1a4>
+    8c08:	eb00020b 	bl	943c <printk>
+    8c0c:	eb000313 	bl	9860 <clean_reboot>
+    8c10:	e59f3058 	ldr	r3, [pc, #88]	; 8c70 <ckalloc+0x1ac>
+    8c14:	e58d3000 	str	r3, [sp]
+    8c18:	e3a030c7 	mov	r3, #199	; 0xc7
+    8c1c:	e59f203c 	ldr	r2, [pc, #60]	; 8c60 <ckalloc+0x19c>
+    8c20:	e59f103c 	ldr	r1, [pc, #60]	; 8c64 <ckalloc+0x1a0>
+    8c24:	e59f003c 	ldr	r0, [pc, #60]	; 8c68 <ckalloc+0x1a4>
+    8c28:	eb000203 	bl	943c <printk>
+    8c2c:	eb00030b 	bl	9860 <clean_reboot>
+    8c30:	e59d3014 	ldr	r3, [sp, #20]
+    8c34:	e59d2010 	ldr	r2, [sp, #16]
+    8c38:	e59d100c 	ldr	r1, [sp, #12]
+    8c3c:	e59f0030 	ldr	r0, [pc, #48]	; 8c74 <ckalloc+0x1b0>
+    8c40:	eb0001fd 	bl	943c <printk>
+    8c44:	e1a01005 	mov	r1, r5
+    8c48:	e59f0028 	ldr	r0, [pc, #40]	; 8c78 <ckalloc+0x1b4>
+    8c4c:	eb0001fa 	bl	943c <printk>
+    8c50:	eaffffdb 	b	8bc4 <ckalloc+0x100>
+    8c54:	0000b0e0 	.word	0x0000b0e0
+    8c58:	0000b0f8 	.word	0x0000b0f8
+    8c5c:	0000a538 	.word	0x0000a538
+    8c60:	0000a5c0 	.word	0x0000a5c0
+    8c64:	0000a27c 	.word	0x0000a27c
+    8c68:	0000a288 	.word	0x0000a288
+    8c6c:	0000a51c 	.word	0x0000a51c
+    8c70:	0000a4ec 	.word	0x0000a4ec
+    8c74:	0000a4d4 	.word	0x0000a4d4
+    8c78:	0000a550 	.word	0x0000a550
 
-00008c14 <in_heap>:
-    8c14:	e59f3030 	ldr	r3, [pc, #48]	; 8c4c <in_heap+0x38>
-    8c18:	e5933000 	ldr	r3, [r3]
-    8c1c:	e1530000 	cmp	r3, r0
-    8c20:	8a000005 	bhi	8c3c <in_heap+0x28>
-    8c24:	e59f3020 	ldr	r3, [pc, #32]	; 8c4c <in_heap+0x38>
-    8c28:	e5933004 	ldr	r3, [r3, #4]
-    8c2c:	e1530000 	cmp	r3, r0
-    8c30:	9a000003 	bls	8c44 <in_heap+0x30>
-    8c34:	e3a00001 	mov	r0, #1
-    8c38:	e12fff1e 	bx	lr
-    8c3c:	e3a00000 	mov	r0, #0
-    8c40:	e12fff1e 	bx	lr
-    8c44:	e3a00000 	mov	r0, #0
-    8c48:	e12fff1e 	bx	lr
-    8c4c:	0000ac24 	.word	0x0000ac24
+00008c7c <in_heap>:
+    8c7c:	e59f3030 	ldr	r3, [pc, #48]	; 8cb4 <in_heap+0x38>
+    8c80:	e5933000 	ldr	r3, [r3]
+    8c84:	e1530000 	cmp	r3, r0
+    8c88:	8a000005 	bhi	8ca4 <in_heap+0x28>
+    8c8c:	e59f3020 	ldr	r3, [pc, #32]	; 8cb4 <in_heap+0x38>
+    8c90:	e5933004 	ldr	r3, [r3, #4]
+    8c94:	e1530000 	cmp	r3, r0
+    8c98:	9a000003 	bls	8cac <in_heap+0x30>
+    8c9c:	e3a00001 	mov	r0, #1
+    8ca0:	e12fff1e 	bx	lr
+    8ca4:	e3a00000 	mov	r0, #0
+    8ca8:	e12fff1e 	bx	lr
+    8cac:	e3a00000 	mov	r0, #0
+    8cb0:	e12fff1e 	bx	lr
+    8cb4:	0000b104 	.word	0x0000b104
 
-00008c50 <is_ptr>:
-    8c50:	e92d4010 	push	{r4, lr}
-    8c54:	e1a04000 	mov	r4, r0
-    8c58:	ebffffed 	bl	8c14 <in_heap>
-    8c5c:	e3500000 	cmp	r0, #0
-    8c60:	0a000002 	beq	8c70 <is_ptr+0x20>
-    8c64:	e1a00004 	mov	r0, r4
-    8c68:	ebfffef5 	bl	8844 <ck_ptr_is_alloced>
-    8c6c:	e8bd8010 	pop	{r4, pc}
-    8c70:	e3a00000 	mov	r0, #0
-    8c74:	e8bd8010 	pop	{r4, pc}
+00008cb8 <is_ptr>:
+    8cb8:	e92d4010 	push	{r4, lr}
+    8cbc:	e1a04000 	mov	r4, r0
+    8cc0:	ebffffed 	bl	8c7c <in_heap>
+    8cc4:	e3500000 	cmp	r0, #0
+    8cc8:	0a000002 	beq	8cd8 <is_ptr+0x20>
+    8ccc:	e1a00004 	mov	r0, r4
+    8cd0:	ebfffee9 	bl	887c <ck_ptr_is_alloced>
+    8cd4:	e8bd8010 	pop	{r4, pc}
+    8cd8:	e3a00000 	mov	r0, #0
+    8cdc:	e8bd8010 	pop	{r4, pc}
 
-00008c78 <mark>:
-    8c78:	e92d4070 	push	{r4, r5, r6, lr}
-    8c7c:	e24dd008 	sub	sp, sp, #8
-    8c80:	e1510002 	cmp	r1, r2
-    8c84:	2a00000e 	bcs	8cc4 <mark+0x4c>
-    8c88:	e1a06000 	mov	r6, r0
-    8c8c:	e1a04001 	mov	r4, r1
-    8c90:	e1a05002 	mov	r5, r2
-    8c94:	e3110003 	tst	r1, #3
-    8c98:	1a000011 	bne	8ce4 <mark+0x6c>
-    8c9c:	e3120003 	tst	r2, #3
-    8ca0:	0a00001e 	beq	8d20 <mark+0xa8>
-    8ca4:	e59f30e0 	ldr	r3, [pc, #224]	; 8d8c <mark+0x114>
-    8ca8:	e58d3000 	str	r3, [sp]
-    8cac:	e3a03095 	mov	r3, #149	; 0x95
-    8cb0:	e59f20d8 	ldr	r2, [pc, #216]	; 8d90 <mark+0x118>
-    8cb4:	e59f10d8 	ldr	r1, [pc, #216]	; 8d94 <mark+0x11c>
-    8cb8:	e59f00d8 	ldr	r0, [pc, #216]	; 8d98 <mark+0x120>
-    8cbc:	eb0001b1 	bl	9388 <printk>
-    8cc0:	eb0002b9 	bl	97ac <clean_reboot>
-    8cc4:	e59f30d0 	ldr	r3, [pc, #208]	; 8d9c <mark+0x124>
-    8cc8:	e58d3000 	str	r3, [sp]
-    8ccc:	e3a03093 	mov	r3, #147	; 0x93
-    8cd0:	e59f20b8 	ldr	r2, [pc, #184]	; 8d90 <mark+0x118>
-    8cd4:	e59f10b8 	ldr	r1, [pc, #184]	; 8d94 <mark+0x11c>
-    8cd8:	e59f00b8 	ldr	r0, [pc, #184]	; 8d98 <mark+0x120>
-    8cdc:	eb0001a9 	bl	9388 <printk>
-    8ce0:	eb0002b1 	bl	97ac <clean_reboot>
-    8ce4:	e59f30b4 	ldr	r3, [pc, #180]	; 8da0 <mark+0x128>
-    8ce8:	e58d3000 	str	r3, [sp]
-    8cec:	e3a03094 	mov	r3, #148	; 0x94
-    8cf0:	e59f2098 	ldr	r2, [pc, #152]	; 8d90 <mark+0x118>
-    8cf4:	e59f1098 	ldr	r1, [pc, #152]	; 8d94 <mark+0x11c>
-    8cf8:	e59f0098 	ldr	r0, [pc, #152]	; 8d98 <mark+0x120>
-    8cfc:	eb0001a1 	bl	9388 <printk>
-    8d00:	eb0002a9 	bl	97ac <clean_reboot>
-    8d04:	e590301c 	ldr	r3, [r0, #28]
-    8d08:	e2833001 	add	r3, r3, #1
-    8d0c:	e580301c 	str	r3, [r0, #28]
-    8d10:	e1d032b4 	ldrh	r3, [r0, #36]	; 0x24
-    8d14:	e3530000 	cmp	r3, #0
-    8d18:	0a000011 	beq	8d64 <mark+0xec>
-    8d1c:	e2844004 	add	r4, r4, #4
-    8d20:	e1540005 	cmp	r4, r5
-    8d24:	2a000016 	bcs	8d84 <mark+0x10c>
-    8d28:	e5940000 	ldr	r0, [r4]
-    8d2c:	ebffffc7 	bl	8c50 <is_ptr>
-    8d30:	e3500000 	cmp	r0, #0
-    8d34:	0afffff8 	beq	8d1c <mark+0xa4>
-    8d38:	e5903008 	ldr	r3, [r0, #8]
-    8d3c:	e353000b 	cmp	r3, #11
-    8d40:	1afffff5 	bne	8d1c <mark+0xa4>
-    8d44:	e5943000 	ldr	r3, [r4]
-    8d48:	e28010a8 	add	r1, r0, #168	; 0xa8
-    8d4c:	e1530001 	cmp	r3, r1
-    8d50:	0affffeb 	beq	8d04 <mark+0x8c>
-    8d54:	e5903020 	ldr	r3, [r0, #32]
-    8d58:	e2833001 	add	r3, r3, #1
-    8d5c:	e5803020 	str	r3, [r0, #32]
-    8d60:	eaffffea 	b	8d10 <mark+0x98>
-    8d64:	e3a03001 	mov	r3, #1
-    8d68:	e1c032b4 	strh	r3, [r0, #36]	; 0x24
-    8d6c:	e5902004 	ldr	r2, [r0, #4]
-    8d70:	e28220a8 	add	r2, r2, #168	; 0xa8
-    8d74:	e0802002 	add	r2, r0, r2
-    8d78:	e1a00006 	mov	r0, r6
-    8d7c:	ebffffbd 	bl	8c78 <mark>
-    8d80:	eaffffe5 	b	8d1c <mark+0xa4>
-    8d84:	e28dd008 	add	sp, sp, #8
-    8d88:	e8bd8070 	pop	{r4, r5, r6, pc}
-    8d8c:	0000a504 	.word	0x0000a504
-    8d90:	0000a7a4 	.word	0x0000a7a4
-    8d94:	0000a4e8 	.word	0x0000a4e8
-    8d98:	0000a1d8 	.word	0x0000a1d8
-    8d9c:	0000a4f0 	.word	0x0000a4f0
-    8da0:	0000a4f4 	.word	0x0000a4f4
+00008ce0 <mark>:
+    8ce0:	e92d4070 	push	{r4, r5, r6, lr}
+    8ce4:	e24dd008 	sub	sp, sp, #8
+    8ce8:	e1510002 	cmp	r1, r2
+    8cec:	2a00000e 	bcs	8d2c <mark+0x4c>
+    8cf0:	e1a06000 	mov	r6, r0
+    8cf4:	e1a04001 	mov	r4, r1
+    8cf8:	e1a05002 	mov	r5, r2
+    8cfc:	e3110003 	tst	r1, #3
+    8d00:	1a000011 	bne	8d4c <mark+0x6c>
+    8d04:	e3120003 	tst	r2, #3
+    8d08:	0a00001e 	beq	8d88 <mark+0xa8>
+    8d0c:	e59f30e0 	ldr	r3, [pc, #224]	; 8df4 <mark+0x114>
+    8d10:	e58d3000 	str	r3, [sp]
+    8d14:	e3a03095 	mov	r3, #149	; 0x95
+    8d18:	e59f20d8 	ldr	r2, [pc, #216]	; 8df8 <mark+0x118>
+    8d1c:	e59f10d8 	ldr	r1, [pc, #216]	; 8dfc <mark+0x11c>
+    8d20:	e59f00d8 	ldr	r0, [pc, #216]	; 8e00 <mark+0x120>
+    8d24:	eb0001c4 	bl	943c <printk>
+    8d28:	eb0002cc 	bl	9860 <clean_reboot>
+    8d2c:	e59f30d0 	ldr	r3, [pc, #208]	; 8e04 <mark+0x124>
+    8d30:	e58d3000 	str	r3, [sp]
+    8d34:	e3a03093 	mov	r3, #147	; 0x93
+    8d38:	e59f20b8 	ldr	r2, [pc, #184]	; 8df8 <mark+0x118>
+    8d3c:	e59f10b8 	ldr	r1, [pc, #184]	; 8dfc <mark+0x11c>
+    8d40:	e59f00b8 	ldr	r0, [pc, #184]	; 8e00 <mark+0x120>
+    8d44:	eb0001bc 	bl	943c <printk>
+    8d48:	eb0002c4 	bl	9860 <clean_reboot>
+    8d4c:	e59f30b4 	ldr	r3, [pc, #180]	; 8e08 <mark+0x128>
+    8d50:	e58d3000 	str	r3, [sp]
+    8d54:	e3a03094 	mov	r3, #148	; 0x94
+    8d58:	e59f2098 	ldr	r2, [pc, #152]	; 8df8 <mark+0x118>
+    8d5c:	e59f1098 	ldr	r1, [pc, #152]	; 8dfc <mark+0x11c>
+    8d60:	e59f0098 	ldr	r0, [pc, #152]	; 8e00 <mark+0x120>
+    8d64:	eb0001b4 	bl	943c <printk>
+    8d68:	eb0002bc 	bl	9860 <clean_reboot>
+    8d6c:	e590301c 	ldr	r3, [r0, #28]
+    8d70:	e2833001 	add	r3, r3, #1
+    8d74:	e580301c 	str	r3, [r0, #28]
+    8d78:	e1d032b4 	ldrh	r3, [r0, #36]	; 0x24
+    8d7c:	e3530000 	cmp	r3, #0
+    8d80:	0a000011 	beq	8dcc <mark+0xec>
+    8d84:	e2844004 	add	r4, r4, #4
+    8d88:	e1540005 	cmp	r4, r5
+    8d8c:	2a000016 	bcs	8dec <mark+0x10c>
+    8d90:	e5940000 	ldr	r0, [r4]
+    8d94:	ebffffc7 	bl	8cb8 <is_ptr>
+    8d98:	e3500000 	cmp	r0, #0
+    8d9c:	0afffff8 	beq	8d84 <mark+0xa4>
+    8da0:	e5903008 	ldr	r3, [r0, #8]
+    8da4:	e353000b 	cmp	r3, #11
+    8da8:	1afffff5 	bne	8d84 <mark+0xa4>
+    8dac:	e5943000 	ldr	r3, [r4]
+    8db0:	e28010ac 	add	r1, r0, #172	; 0xac
+    8db4:	e1530001 	cmp	r3, r1
+    8db8:	0affffeb 	beq	8d6c <mark+0x8c>
+    8dbc:	e5903020 	ldr	r3, [r0, #32]
+    8dc0:	e2833001 	add	r3, r3, #1
+    8dc4:	e5803020 	str	r3, [r0, #32]
+    8dc8:	eaffffea 	b	8d78 <mark+0x98>
+    8dcc:	e3a03001 	mov	r3, #1
+    8dd0:	e1c032b4 	strh	r3, [r0, #36]	; 0x24
+    8dd4:	e5902004 	ldr	r2, [r0, #4]
+    8dd8:	e28220ac 	add	r2, r2, #172	; 0xac
+    8ddc:	e0802002 	add	r2, r0, r2
+    8de0:	e1a00006 	mov	r0, r6
+    8de4:	ebffffbd 	bl	8ce0 <mark>
+    8de8:	eaffffe5 	b	8d84 <mark+0xa4>
+    8dec:	e28dd008 	add	sp, sp, #8
+    8df0:	e8bd8070 	pop	{r4, r5, r6, pc}
+    8df4:	0000a5e4 	.word	0x0000a5e4
+    8df8:	0000a884 	.word	0x0000a884
+    8dfc:	0000a5c8 	.word	0x0000a5c8
+    8e00:	0000a288 	.word	0x0000a288
+    8e04:	0000a5d0 	.word	0x0000a5d0
+    8e08:	0000a5d4 	.word	0x0000a5d4
 
-00008da4 <mark_all>:
-    8da4:	e92d4010 	push	{r4, lr}
-    8da8:	e24dd008 	sub	sp, sp, #8
-    8dac:	e1a04000 	mov	r4, r0
-    8db0:	ebfffe82 	bl	87c0 <ck_first_alloc>
-    8db4:	ea000004 	b	8dcc <mark_all+0x28>
-    8db8:	e3a03000 	mov	r3, #0
-    8dbc:	e5803020 	str	r3, [r0, #32]
-    8dc0:	e580301c 	str	r3, [r0, #28]
-    8dc4:	e1c032b4 	strh	r3, [r0, #36]	; 0x24
-    8dc8:	e5900000 	ldr	r0, [r0]
-    8dcc:	e3500000 	cmp	r0, #0
-    8dd0:	1afffff8 	bne	8db8 <mark_all+0x14>
-    8dd4:	e59f3064 	ldr	r3, [pc, #100]	; 8e40 <mark_all+0x9c>
-    8dd8:	e5933000 	ldr	r3, [r3]
-    8ddc:	e3530000 	cmp	r3, #0
-    8de0:	1a00000d 	bne	8e1c <mark_all+0x78>
-    8de4:	e3a02302 	mov	r2, #134217728	; 0x8000000
-    8de8:	e1a01004 	mov	r1, r4
-    8dec:	e59f0050 	ldr	r0, [pc, #80]	; 8e44 <mark_all+0xa0>
-    8df0:	ebffffa0 	bl	8c78 <mark>
-    8df4:	e59f204c 	ldr	r2, [pc, #76]	; 8e48 <mark_all+0xa4>
-    8df8:	e59f104c 	ldr	r1, [pc, #76]	; 8e4c <mark_all+0xa8>
-    8dfc:	e59f004c 	ldr	r0, [pc, #76]	; 8e50 <mark_all+0xac>
-    8e00:	ebffff9c 	bl	8c78 <mark>
-    8e04:	e59f2048 	ldr	r2, [pc, #72]	; 8e54 <mark_all+0xb0>
-    8e08:	e59f1048 	ldr	r1, [pc, #72]	; 8e58 <mark_all+0xb4>
-    8e0c:	e59f0048 	ldr	r0, [pc, #72]	; 8e5c <mark_all+0xb8>
-    8e10:	ebffff98 	bl	8c78 <mark>
-    8e14:	e28dd008 	add	sp, sp, #8
-    8e18:	e8bd8010 	pop	{r4, pc}
-    8e1c:	e2643302 	rsb	r3, r4, #134217728	; 0x8000000
-    8e20:	e1a03143 	asr	r3, r3, #2
-    8e24:	e58d3000 	str	r3, [sp]
-    8e28:	e3a030df 	mov	r3, #223	; 0xdf
-    8e2c:	e59f202c 	ldr	r2, [pc, #44]	; 8e60 <mark_all+0xbc>
-    8e30:	e59f102c 	ldr	r1, [pc, #44]	; 8e64 <mark_all+0xc0>
-    8e34:	e59f002c 	ldr	r0, [pc, #44]	; 8e68 <mark_all+0xc4>
-    8e38:	eb000152 	bl	9388 <printk>
-    8e3c:	eaffffe8 	b	8de4 <mark_all+0x40>
-    8e40:	0000ac20 	.word	0x0000ac20
-    8e44:	0000a538 	.word	0x0000a538
-    8e48:	0000ac40 	.word	0x0000ac40
-    8e4c:	0000ac08 	.word	0x0000ac08
-    8e50:	0000a540 	.word	0x0000a540
-    8e54:	0000ac08 	.word	0x0000ac08
-    8e58:	0000ac00 	.word	0x0000ac00
-    8e5c:	0000a544 	.word	0x0000a544
-    8e60:	0000a7ac 	.word	0x0000a7ac
-    8e64:	0000a4e8 	.word	0x0000a4e8
-    8e68:	0000a514 	.word	0x0000a514
+00008e0c <mark_all>:
+    8e0c:	e92d4010 	push	{r4, lr}
+    8e10:	e24dd008 	sub	sp, sp, #8
+    8e14:	e1a04000 	mov	r4, r0
+    8e18:	ebfffe76 	bl	87f8 <ck_first_alloc>
+    8e1c:	ea000004 	b	8e34 <mark_all+0x28>
+    8e20:	e3a03000 	mov	r3, #0
+    8e24:	e5803020 	str	r3, [r0, #32]
+    8e28:	e580301c 	str	r3, [r0, #28]
+    8e2c:	e1c032b4 	strh	r3, [r0, #36]	; 0x24
+    8e30:	e5900000 	ldr	r0, [r0]
+    8e34:	e3500000 	cmp	r0, #0
+    8e38:	1afffff8 	bne	8e20 <mark_all+0x14>
+    8e3c:	e59f3064 	ldr	r3, [pc, #100]	; 8ea8 <mark_all+0x9c>
+    8e40:	e5933000 	ldr	r3, [r3]
+    8e44:	e3530000 	cmp	r3, #0
+    8e48:	1a00000d 	bne	8e84 <mark_all+0x78>
+    8e4c:	e3a02302 	mov	r2, #134217728	; 0x8000000
+    8e50:	e1a01004 	mov	r1, r4
+    8e54:	e59f0050 	ldr	r0, [pc, #80]	; 8eac <mark_all+0xa0>
+    8e58:	ebffffa0 	bl	8ce0 <mark>
+    8e5c:	e59f204c 	ldr	r2, [pc, #76]	; 8eb0 <mark_all+0xa4>
+    8e60:	e59f104c 	ldr	r1, [pc, #76]	; 8eb4 <mark_all+0xa8>
+    8e64:	e59f004c 	ldr	r0, [pc, #76]	; 8eb8 <mark_all+0xac>
+    8e68:	ebffff9c 	bl	8ce0 <mark>
+    8e6c:	e59f2048 	ldr	r2, [pc, #72]	; 8ebc <mark_all+0xb0>
+    8e70:	e59f1048 	ldr	r1, [pc, #72]	; 8ec0 <mark_all+0xb4>
+    8e74:	e59f0048 	ldr	r0, [pc, #72]	; 8ec4 <mark_all+0xb8>
+    8e78:	ebffff98 	bl	8ce0 <mark>
+    8e7c:	e28dd008 	add	sp, sp, #8
+    8e80:	e8bd8010 	pop	{r4, pc}
+    8e84:	e2643302 	rsb	r3, r4, #134217728	; 0x8000000
+    8e88:	e1a03143 	asr	r3, r3, #2
+    8e8c:	e58d3000 	str	r3, [sp]
+    8e90:	e3a030df 	mov	r3, #223	; 0xdf
+    8e94:	e59f202c 	ldr	r2, [pc, #44]	; 8ec8 <mark_all+0xbc>
+    8e98:	e59f102c 	ldr	r1, [pc, #44]	; 8ecc <mark_all+0xc0>
+    8e9c:	e59f002c 	ldr	r0, [pc, #44]	; 8ed0 <mark_all+0xc4>
+    8ea0:	eb000165 	bl	943c <printk>
+    8ea4:	eaffffe8 	b	8e4c <mark_all+0x40>
+    8ea8:	0000b100 	.word	0x0000b100
+    8eac:	0000a618 	.word	0x0000a618
+    8eb0:	0000b120 	.word	0x0000b120
+    8eb4:	0000b0e8 	.word	0x0000b0e8
+    8eb8:	0000a620 	.word	0x0000a620
+    8ebc:	0000b0e8 	.word	0x0000b0e8
+    8ec0:	0000b0e0 	.word	0x0000b0e0
+    8ec4:	0000a624 	.word	0x0000a624
+    8ec8:	0000a88c 	.word	0x0000a88c
+    8ecc:	0000a5c8 	.word	0x0000a5c8
+    8ed0:	0000a5f4 	.word	0x0000a5f4
 
-00008e6c <sweep_free>:
-    8e6c:	e92d43f0 	push	{r4, r5, r6, r7, r8, r9, lr}
-    8e70:	e24dd014 	sub	sp, sp, #20
-    8e74:	e59f00cc 	ldr	r0, [pc, #204]	; 8f48 <sweep_free+0xdc>
-    8e78:	eb000142 	bl	9388 <printk>
-    8e7c:	e59f00c8 	ldr	r0, [pc, #200]	; 8f4c <sweep_free+0xe0>
-    8e80:	eb000140 	bl	9388 <printk>
-    8e84:	ebfffe4d 	bl	87c0 <ck_first_alloc>
-    8e88:	e1a04000 	mov	r4, r0
-    8e8c:	e3a06000 	mov	r6, #0
-    8e90:	e1a08006 	mov	r8, r6
-    8e94:	e1a05006 	mov	r5, r6
-    8e98:	ea000001 	b	8ea4 <sweep_free+0x38>
-    8e9c:	e5944000 	ldr	r4, [r4]
-    8ea0:	e2855001 	add	r5, r5, #1
-    8ea4:	e3540000 	cmp	r4, #0
-    8ea8:	0a00001b 	beq	8f1c <sweep_free+0xb0>
-    8eac:	e1d432b4 	ldrh	r3, [r4, #36]	; 0x24
-    8eb0:	e3530000 	cmp	r3, #0
-    8eb4:	1afffff8 	bne	8e9c <sweep_free+0x30>
-    8eb8:	e5943008 	ldr	r3, [r4, #8]
-    8ebc:	e353000b 	cmp	r3, #11
-    8ec0:	1afffff5 	bne	8e9c <sweep_free+0x30>
-    8ec4:	e2888001 	add	r8, r8, #1
-    8ec8:	e5943004 	ldr	r3, [r4, #4]
-    8ecc:	e28470a8 	add	r7, r4, #168	; 0xa8
-    8ed0:	e0866003 	add	r6, r6, r3
-    8ed4:	e59f9074 	ldr	r9, [pc, #116]	; 8f50 <sweep_free+0xe4>
-    8ed8:	e1a01009 	mov	r1, r9
-    8edc:	e59f0070 	ldr	r0, [pc, #112]	; 8f54 <sweep_free+0xe8>
-    8ee0:	eb000128 	bl	9388 <printk>
-    8ee4:	e1a02007 	mov	r2, r7
-    8ee8:	e594100c 	ldr	r1, [r4, #12]
-    8eec:	e59f0064 	ldr	r0, [pc, #100]	; 8f58 <sweep_free+0xec>
-    8ef0:	eb000124 	bl	9388 <printk>
-    8ef4:	e59f3060 	ldr	r3, [pc, #96]	; 8f5c <sweep_free+0xf0>
-    8ef8:	e58d3004 	str	r3, [sp, #4]
-    8efc:	e58d9008 	str	r9, [sp, #8]
-    8f00:	e59f3058 	ldr	r3, [pc, #88]	; 8f60 <sweep_free+0xf4>
-    8f04:	e58d300c 	str	r3, [sp, #12]
-    8f08:	e28d3010 	add	r3, sp, #16
-    8f0c:	e913000e 	ldmdb	r3, {r1, r2, r3}
-    8f10:	e1a00007 	mov	r0, r7
-    8f14:	ebfffe59 	bl	8880 <ckfree>
-    8f18:	eaffffdf 	b	8e9c <sweep_free+0x30>
-    8f1c:	e59f102c 	ldr	r1, [pc, #44]	; 8f50 <sweep_free+0xe4>
-    8f20:	e59f002c 	ldr	r0, [pc, #44]	; 8f54 <sweep_free+0xe8>
-    8f24:	eb000117 	bl	9388 <printk>
-    8f28:	e1a03006 	mov	r3, r6
-    8f2c:	e1a02008 	mov	r2, r8
-    8f30:	e1a01005 	mov	r1, r5
-    8f34:	e59f0028 	ldr	r0, [pc, #40]	; 8f64 <sweep_free+0xf8>
-    8f38:	eb000112 	bl	9388 <printk>
-    8f3c:	e1a00006 	mov	r0, r6
-    8f40:	e28dd014 	add	sp, sp, #20
-    8f44:	e8bd83f0 	pop	{r4, r5, r6, r7, r8, r9, pc}
-    8f48:	0000a54c 	.word	0x0000a54c
-    8f4c:	0000a588 	.word	0x0000a588
-    8f50:	0000a7b8 	.word	0x0000a7b8
-    8f54:	0000a174 	.word	0x0000a174
-    8f58:	0000a598 	.word	0x0000a598
-    8f5c:	0000a4e8 	.word	0x0000a4e8
-    8f60:	00000102 	.word	0x00000102
-    8f64:	0000a5bc 	.word	0x0000a5bc
+00008ed4 <sweep_free>:
+    8ed4:	e92d43f0 	push	{r4, r5, r6, r7, r8, r9, lr}
+    8ed8:	e24dd014 	sub	sp, sp, #20
+    8edc:	e59f00cc 	ldr	r0, [pc, #204]	; 8fb0 <sweep_free+0xdc>
+    8ee0:	eb000155 	bl	943c <printk>
+    8ee4:	e59f00c8 	ldr	r0, [pc, #200]	; 8fb4 <sweep_free+0xe0>
+    8ee8:	eb000153 	bl	943c <printk>
+    8eec:	ebfffe41 	bl	87f8 <ck_first_alloc>
+    8ef0:	e1a04000 	mov	r4, r0
+    8ef4:	e3a06000 	mov	r6, #0
+    8ef8:	e1a08006 	mov	r8, r6
+    8efc:	e1a05006 	mov	r5, r6
+    8f00:	ea000001 	b	8f0c <sweep_free+0x38>
+    8f04:	e5944000 	ldr	r4, [r4]
+    8f08:	e2855001 	add	r5, r5, #1
+    8f0c:	e3540000 	cmp	r4, #0
+    8f10:	0a00001b 	beq	8f84 <sweep_free+0xb0>
+    8f14:	e1d432b4 	ldrh	r3, [r4, #36]	; 0x24
+    8f18:	e3530000 	cmp	r3, #0
+    8f1c:	1afffff8 	bne	8f04 <sweep_free+0x30>
+    8f20:	e5943008 	ldr	r3, [r4, #8]
+    8f24:	e353000b 	cmp	r3, #11
+    8f28:	1afffff5 	bne	8f04 <sweep_free+0x30>
+    8f2c:	e2888001 	add	r8, r8, #1
+    8f30:	e5943004 	ldr	r3, [r4, #4]
+    8f34:	e28470ac 	add	r7, r4, #172	; 0xac
+    8f38:	e0866003 	add	r6, r6, r3
+    8f3c:	e59f9074 	ldr	r9, [pc, #116]	; 8fb8 <sweep_free+0xe4>
+    8f40:	e1a01009 	mov	r1, r9
+    8f44:	e59f0070 	ldr	r0, [pc, #112]	; 8fbc <sweep_free+0xe8>
+    8f48:	eb00013b 	bl	943c <printk>
+    8f4c:	e1a02007 	mov	r2, r7
+    8f50:	e594100c 	ldr	r1, [r4, #12]
+    8f54:	e59f0064 	ldr	r0, [pc, #100]	; 8fc0 <sweep_free+0xec>
+    8f58:	eb000137 	bl	943c <printk>
+    8f5c:	e59f3060 	ldr	r3, [pc, #96]	; 8fc4 <sweep_free+0xf0>
+    8f60:	e58d3004 	str	r3, [sp, #4]
+    8f64:	e58d9008 	str	r9, [sp, #8]
+    8f68:	e59f3058 	ldr	r3, [pc, #88]	; 8fc8 <sweep_free+0xf4>
+    8f6c:	e58d300c 	str	r3, [sp, #12]
+    8f70:	e28d3010 	add	r3, sp, #16
+    8f74:	e913000e 	ldmdb	r3, {r1, r2, r3}
+    8f78:	e1a00007 	mov	r0, r7
+    8f7c:	ebfffe4d 	bl	88b8 <ckfree>
+    8f80:	eaffffdf 	b	8f04 <sweep_free+0x30>
+    8f84:	e59f102c 	ldr	r1, [pc, #44]	; 8fb8 <sweep_free+0xe4>
+    8f88:	e59f002c 	ldr	r0, [pc, #44]	; 8fbc <sweep_free+0xe8>
+    8f8c:	eb00012a 	bl	943c <printk>
+    8f90:	e1a03006 	mov	r3, r6
+    8f94:	e1a02008 	mov	r2, r8
+    8f98:	e1a01005 	mov	r1, r5
+    8f9c:	e59f0028 	ldr	r0, [pc, #40]	; 8fcc <sweep_free+0xf8>
+    8fa0:	eb000125 	bl	943c <printk>
+    8fa4:	e1a00006 	mov	r0, r6
+    8fa8:	e28dd014 	add	sp, sp, #20
+    8fac:	e8bd83f0 	pop	{r4, r5, r6, r7, r8, r9, pc}
+    8fb0:	0000a62c 	.word	0x0000a62c
+    8fb4:	0000a668 	.word	0x0000a668
+    8fb8:	0000a898 	.word	0x0000a898
+    8fbc:	0000a224 	.word	0x0000a224
+    8fc0:	0000a678 	.word	0x0000a678
+    8fc4:	0000a5c8 	.word	0x0000a5c8
+    8fc8:	00000102 	.word	0x00000102
+    8fcc:	0000a69c 	.word	0x0000a69c
 
-00008f68 <sweep_leak>:
-    8f68:	e92d4ff8 	push	{r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
-    8f6c:	e1a06000 	mov	r6, r0
-    8f70:	e59f01d0 	ldr	r0, [pc, #464]	; 9148 <sweep_leak+0x1e0>
-    8f74:	eb000103 	bl	9388 <printk>
-    8f78:	e59f01cc 	ldr	r0, [pc, #460]	; 914c <sweep_leak+0x1e4>
-    8f7c:	eb000101 	bl	9388 <printk>
-    8f80:	ebfffe0e 	bl	87c0 <ck_first_alloc>
-    8f84:	e1a04000 	mov	r4, r0
-    8f88:	e3a07000 	mov	r7, #0
-    8f8c:	e1a08007 	mov	r8, r7
-    8f90:	e1a05007 	mov	r5, r7
-    8f94:	ea000021 	b	9020 <sweep_leak+0xb8>
-    8f98:	e59fb1b0 	ldr	fp, [pc, #432]	; 9150 <sweep_leak+0x1e8>
-    8f9c:	e59fa1b0 	ldr	sl, [pc, #432]	; 9154 <sweep_leak+0x1ec>
-    8fa0:	e28b1020 	add	r1, fp, #32
-    8fa4:	e1a0000a 	mov	r0, sl
-    8fa8:	eb0000f6 	bl	9388 <printk>
-    8fac:	e59f01a4 	ldr	r0, [pc, #420]	; 9158 <sweep_leak+0x1f0>
-    8fb0:	eb0000f4 	bl	9388 <printk>
-    8fb4:	e28490a8 	add	r9, r4, #168	; 0xa8
-    8fb8:	e1a02009 	mov	r2, r9
-    8fbc:	e594100c 	ldr	r1, [r4, #12]
-    8fc0:	e59f0194 	ldr	r0, [pc, #404]	; 915c <sweep_leak+0x1f4>
-    8fc4:	eb0000ef 	bl	9388 <printk>
-    8fc8:	e28b102c 	add	r1, fp, #44	; 0x2c
-    8fcc:	e1a0000a 	mov	r0, sl
-    8fd0:	eb0000ec 	bl	9388 <printk>
-    8fd4:	e5943004 	ldr	r3, [r4, #4]
-    8fd8:	e1a02009 	mov	r2, r9
-    8fdc:	e594100c 	ldr	r1, [r4, #12]
-    8fe0:	e59f0178 	ldr	r0, [pc, #376]	; 9160 <sweep_leak+0x1f8>
-    8fe4:	eb0000e7 	bl	9388 <printk>
-    8fe8:	e5943010 	ldr	r3, [r4, #16]
-    8fec:	e3530000 	cmp	r3, #0
-    8ff0:	0a000007 	beq	9014 <sweep_leak+0xac>
-    8ff4:	e28b102c 	add	r1, fp, #44	; 0x2c
-    8ff8:	e1a0000a 	mov	r0, sl
-    8ffc:	eb0000e1 	bl	9388 <printk>
-    9000:	e5943018 	ldr	r3, [r4, #24]
-    9004:	e5942014 	ldr	r2, [r4, #20]
-    9008:	e5941010 	ldr	r1, [r4, #16]
-    900c:	e59f0150 	ldr	r0, [pc, #336]	; 9164 <sweep_leak+0x1fc>
-    9010:	eb0000dc 	bl	9388 <printk>
-    9014:	e2888001 	add	r8, r8, #1
-    9018:	e5944000 	ldr	r4, [r4]
-    901c:	e2855001 	add	r5, r5, #1
-    9020:	e3540000 	cmp	r4, #0
-    9024:	0a00002e 	beq	90e4 <sweep_leak+0x17c>
-    9028:	e1d432b4 	ldrh	r3, [r4, #36]	; 0x24
-    902c:	e3530000 	cmp	r3, #0
-    9030:	1a000002 	bne	9040 <sweep_leak+0xd8>
-    9034:	e5943008 	ldr	r3, [r4, #8]
-    9038:	e353000b 	cmp	r3, #11
-    903c:	0affffd5 	beq	8f98 <sweep_leak+0x30>
-    9040:	e594301c 	ldr	r3, [r4, #28]
-    9044:	e3530000 	cmp	r3, #0
-    9048:	1afffff2 	bne	9018 <sweep_leak+0xb0>
-    904c:	e3560000 	cmp	r6, #0
-    9050:	0afffff0 	beq	9018 <sweep_leak+0xb0>
-    9054:	e5943008 	ldr	r3, [r4, #8]
-    9058:	e353000b 	cmp	r3, #11
-    905c:	1affffed 	bne	9018 <sweep_leak+0xb0>
-    9060:	e59fb0e8 	ldr	fp, [pc, #232]	; 9150 <sweep_leak+0x1e8>
-    9064:	e59fa0e8 	ldr	sl, [pc, #232]	; 9154 <sweep_leak+0x1ec>
-    9068:	e28b1020 	add	r1, fp, #32
-    906c:	e1a0000a 	mov	r0, sl
-    9070:	eb0000c4 	bl	9388 <printk>
-    9074:	e59f00dc 	ldr	r0, [pc, #220]	; 9158 <sweep_leak+0x1f0>
-    9078:	eb0000c2 	bl	9388 <printk>
-    907c:	e28490a8 	add	r9, r4, #168	; 0xa8
-    9080:	e1a02009 	mov	r2, r9
-    9084:	e594100c 	ldr	r1, [r4, #12]
-    9088:	e59f00d8 	ldr	r0, [pc, #216]	; 9168 <sweep_leak+0x200>
-    908c:	eb0000bd 	bl	9388 <printk>
-    9090:	e28b102c 	add	r1, fp, #44	; 0x2c
-    9094:	e1a0000a 	mov	r0, sl
-    9098:	eb0000ba 	bl	9388 <printk>
-    909c:	e5943004 	ldr	r3, [r4, #4]
-    90a0:	e1a02009 	mov	r2, r9
-    90a4:	e594100c 	ldr	r1, [r4, #12]
-    90a8:	e59f00b0 	ldr	r0, [pc, #176]	; 9160 <sweep_leak+0x1f8>
-    90ac:	eb0000b5 	bl	9388 <printk>
-    90b0:	e5943010 	ldr	r3, [r4, #16]
-    90b4:	e3530000 	cmp	r3, #0
-    90b8:	0a000007 	beq	90dc <sweep_leak+0x174>
-    90bc:	e28b102c 	add	r1, fp, #44	; 0x2c
-    90c0:	e1a0000a 	mov	r0, sl
-    90c4:	eb0000af 	bl	9388 <printk>
-    90c8:	e5943018 	ldr	r3, [r4, #24]
-    90cc:	e5942014 	ldr	r2, [r4, #20]
-    90d0:	e5941010 	ldr	r1, [r4, #16]
-    90d4:	e59f0088 	ldr	r0, [pc, #136]	; 9164 <sweep_leak+0x1fc>
-    90d8:	eb0000aa 	bl	9388 <printk>
-    90dc:	e2877001 	add	r7, r7, #1
-    90e0:	eaffffcc 	b	9018 <sweep_leak+0xb0>
-    90e4:	e59f1080 	ldr	r1, [pc, #128]	; 916c <sweep_leak+0x204>
-    90e8:	e59f0064 	ldr	r0, [pc, #100]	; 9154 <sweep_leak+0x1ec>
-    90ec:	eb0000a5 	bl	9388 <printk>
-    90f0:	e1a01005 	mov	r1, r5
-    90f4:	e59f0074 	ldr	r0, [pc, #116]	; 9170 <sweep_leak+0x208>
-    90f8:	eb0000a2 	bl	9388 <printk>
-    90fc:	e1983007 	orrs	r3, r8, r7
-    9100:	1a000008 	bne	9128 <sweep_leak+0x1c0>
-    9104:	e59f1060 	ldr	r1, [pc, #96]	; 916c <sweep_leak+0x204>
-    9108:	e59f0044 	ldr	r0, [pc, #68]	; 9154 <sweep_leak+0x1ec>
-    910c:	eb00009d 	bl	9388 <printk>
-    9110:	e59f005c 	ldr	r0, [pc, #92]	; 9174 <sweep_leak+0x20c>
-    9114:	eb00009b 	bl	9388 <printk>
-    9118:	e59f0058 	ldr	r0, [pc, #88]	; 9178 <sweep_leak+0x210>
-    911c:	eb000099 	bl	9388 <printk>
-    9120:	e0880007 	add	r0, r8, r7
-    9124:	e8bd8ff8 	pop	{r3, r4, r5, r6, r7, r8, r9, sl, fp, pc}
-    9128:	e59f103c 	ldr	r1, [pc, #60]	; 916c <sweep_leak+0x204>
-    912c:	e59f0020 	ldr	r0, [pc, #32]	; 9154 <sweep_leak+0x1ec>
-    9130:	eb000094 	bl	9388 <printk>
-    9134:	e1a02007 	mov	r2, r7
-    9138:	e1a01008 	mov	r1, r8
-    913c:	e59f0038 	ldr	r0, [pc, #56]	; 917c <sweep_leak+0x214>
-    9140:	eb000090 	bl	9388 <printk>
-    9144:	eafffff3 	b	9118 <sweep_leak+0x1b0>
-    9148:	0000a54c 	.word	0x0000a54c
-    914c:	0000a5e8 	.word	0x0000a5e8
-    9150:	0000a7a4 	.word	0x0000a7a4
-    9154:	0000a174 	.word	0x0000a174
-    9158:	0000a24c 	.word	0x0000a24c
-    915c:	0000a600 	.word	0x0000a600
-    9160:	0000a180 	.word	0x0000a180
-    9164:	0000a1ac 	.word	0x0000a1ac
-    9168:	0000a628 	.word	0x0000a628
-    916c:	0000a7c4 	.word	0x0000a7c4
-    9170:	0000a668 	.word	0x0000a668
-    9174:	0000a680 	.word	0x0000a680
-    9178:	0000a6cc 	.word	0x0000a6cc
-    917c:	0000a6a0 	.word	0x0000a6a0
+00008fd0 <sweep_leak>:
+    8fd0:	e92d4ff8 	push	{r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
+    8fd4:	e1a06000 	mov	r6, r0
+    8fd8:	e59f01d0 	ldr	r0, [pc, #464]	; 91b0 <sweep_leak+0x1e0>
+    8fdc:	eb000116 	bl	943c <printk>
+    8fe0:	e59f01cc 	ldr	r0, [pc, #460]	; 91b4 <sweep_leak+0x1e4>
+    8fe4:	eb000114 	bl	943c <printk>
+    8fe8:	ebfffe02 	bl	87f8 <ck_first_alloc>
+    8fec:	e1a04000 	mov	r4, r0
+    8ff0:	e3a07000 	mov	r7, #0
+    8ff4:	e1a08007 	mov	r8, r7
+    8ff8:	e1a05007 	mov	r5, r7
+    8ffc:	ea000021 	b	9088 <sweep_leak+0xb8>
+    9000:	e59fb1b0 	ldr	fp, [pc, #432]	; 91b8 <sweep_leak+0x1e8>
+    9004:	e59fa1b0 	ldr	sl, [pc, #432]	; 91bc <sweep_leak+0x1ec>
+    9008:	e28b1020 	add	r1, fp, #32
+    900c:	e1a0000a 	mov	r0, sl
+    9010:	eb000109 	bl	943c <printk>
+    9014:	e59f01a4 	ldr	r0, [pc, #420]	; 91c0 <sweep_leak+0x1f0>
+    9018:	eb000107 	bl	943c <printk>
+    901c:	e28490ac 	add	r9, r4, #172	; 0xac
+    9020:	e1a02009 	mov	r2, r9
+    9024:	e594100c 	ldr	r1, [r4, #12]
+    9028:	e59f0194 	ldr	r0, [pc, #404]	; 91c4 <sweep_leak+0x1f4>
+    902c:	eb000102 	bl	943c <printk>
+    9030:	e28b102c 	add	r1, fp, #44	; 0x2c
+    9034:	e1a0000a 	mov	r0, sl
+    9038:	eb0000ff 	bl	943c <printk>
+    903c:	e5943004 	ldr	r3, [r4, #4]
+    9040:	e1a02009 	mov	r2, r9
+    9044:	e594100c 	ldr	r1, [r4, #12]
+    9048:	e59f0178 	ldr	r0, [pc, #376]	; 91c8 <sweep_leak+0x1f8>
+    904c:	eb0000fa 	bl	943c <printk>
+    9050:	e5943010 	ldr	r3, [r4, #16]
+    9054:	e3530000 	cmp	r3, #0
+    9058:	0a000007 	beq	907c <sweep_leak+0xac>
+    905c:	e28b102c 	add	r1, fp, #44	; 0x2c
+    9060:	e1a0000a 	mov	r0, sl
+    9064:	eb0000f4 	bl	943c <printk>
+    9068:	e5943018 	ldr	r3, [r4, #24]
+    906c:	e5942014 	ldr	r2, [r4, #20]
+    9070:	e5941010 	ldr	r1, [r4, #16]
+    9074:	e59f0150 	ldr	r0, [pc, #336]	; 91cc <sweep_leak+0x1fc>
+    9078:	eb0000ef 	bl	943c <printk>
+    907c:	e2888001 	add	r8, r8, #1
+    9080:	e5944000 	ldr	r4, [r4]
+    9084:	e2855001 	add	r5, r5, #1
+    9088:	e3540000 	cmp	r4, #0
+    908c:	0a00002e 	beq	914c <sweep_leak+0x17c>
+    9090:	e1d432b4 	ldrh	r3, [r4, #36]	; 0x24
+    9094:	e3530000 	cmp	r3, #0
+    9098:	1a000002 	bne	90a8 <sweep_leak+0xd8>
+    909c:	e5943008 	ldr	r3, [r4, #8]
+    90a0:	e353000b 	cmp	r3, #11
+    90a4:	0affffd5 	beq	9000 <sweep_leak+0x30>
+    90a8:	e594301c 	ldr	r3, [r4, #28]
+    90ac:	e3530000 	cmp	r3, #0
+    90b0:	1afffff2 	bne	9080 <sweep_leak+0xb0>
+    90b4:	e3560000 	cmp	r6, #0
+    90b8:	0afffff0 	beq	9080 <sweep_leak+0xb0>
+    90bc:	e5943008 	ldr	r3, [r4, #8]
+    90c0:	e353000b 	cmp	r3, #11
+    90c4:	1affffed 	bne	9080 <sweep_leak+0xb0>
+    90c8:	e59fb0e8 	ldr	fp, [pc, #232]	; 91b8 <sweep_leak+0x1e8>
+    90cc:	e59fa0e8 	ldr	sl, [pc, #232]	; 91bc <sweep_leak+0x1ec>
+    90d0:	e28b1020 	add	r1, fp, #32
+    90d4:	e1a0000a 	mov	r0, sl
+    90d8:	eb0000d7 	bl	943c <printk>
+    90dc:	e59f00dc 	ldr	r0, [pc, #220]	; 91c0 <sweep_leak+0x1f0>
+    90e0:	eb0000d5 	bl	943c <printk>
+    90e4:	e28490ac 	add	r9, r4, #172	; 0xac
+    90e8:	e1a02009 	mov	r2, r9
+    90ec:	e594100c 	ldr	r1, [r4, #12]
+    90f0:	e59f00d8 	ldr	r0, [pc, #216]	; 91d0 <sweep_leak+0x200>
+    90f4:	eb0000d0 	bl	943c <printk>
+    90f8:	e28b102c 	add	r1, fp, #44	; 0x2c
+    90fc:	e1a0000a 	mov	r0, sl
+    9100:	eb0000cd 	bl	943c <printk>
+    9104:	e5943004 	ldr	r3, [r4, #4]
+    9108:	e1a02009 	mov	r2, r9
+    910c:	e594100c 	ldr	r1, [r4, #12]
+    9110:	e59f00b0 	ldr	r0, [pc, #176]	; 91c8 <sweep_leak+0x1f8>
+    9114:	eb0000c8 	bl	943c <printk>
+    9118:	e5943010 	ldr	r3, [r4, #16]
+    911c:	e3530000 	cmp	r3, #0
+    9120:	0a000007 	beq	9144 <sweep_leak+0x174>
+    9124:	e28b102c 	add	r1, fp, #44	; 0x2c
+    9128:	e1a0000a 	mov	r0, sl
+    912c:	eb0000c2 	bl	943c <printk>
+    9130:	e5943018 	ldr	r3, [r4, #24]
+    9134:	e5942014 	ldr	r2, [r4, #20]
+    9138:	e5941010 	ldr	r1, [r4, #16]
+    913c:	e59f0088 	ldr	r0, [pc, #136]	; 91cc <sweep_leak+0x1fc>
+    9140:	eb0000bd 	bl	943c <printk>
+    9144:	e2877001 	add	r7, r7, #1
+    9148:	eaffffcc 	b	9080 <sweep_leak+0xb0>
+    914c:	e59f1080 	ldr	r1, [pc, #128]	; 91d4 <sweep_leak+0x204>
+    9150:	e59f0064 	ldr	r0, [pc, #100]	; 91bc <sweep_leak+0x1ec>
+    9154:	eb0000b8 	bl	943c <printk>
+    9158:	e1a01005 	mov	r1, r5
+    915c:	e59f0074 	ldr	r0, [pc, #116]	; 91d8 <sweep_leak+0x208>
+    9160:	eb0000b5 	bl	943c <printk>
+    9164:	e1983007 	orrs	r3, r8, r7
+    9168:	1a000008 	bne	9190 <sweep_leak+0x1c0>
+    916c:	e59f1060 	ldr	r1, [pc, #96]	; 91d4 <sweep_leak+0x204>
+    9170:	e59f0044 	ldr	r0, [pc, #68]	; 91bc <sweep_leak+0x1ec>
+    9174:	eb0000b0 	bl	943c <printk>
+    9178:	e59f005c 	ldr	r0, [pc, #92]	; 91dc <sweep_leak+0x20c>
+    917c:	eb0000ae 	bl	943c <printk>
+    9180:	e59f0058 	ldr	r0, [pc, #88]	; 91e0 <sweep_leak+0x210>
+    9184:	eb0000ac 	bl	943c <printk>
+    9188:	e0880007 	add	r0, r8, r7
+    918c:	e8bd8ff8 	pop	{r3, r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    9190:	e59f103c 	ldr	r1, [pc, #60]	; 91d4 <sweep_leak+0x204>
+    9194:	e59f0020 	ldr	r0, [pc, #32]	; 91bc <sweep_leak+0x1ec>
+    9198:	eb0000a7 	bl	943c <printk>
+    919c:	e1a02007 	mov	r2, r7
+    91a0:	e1a01008 	mov	r1, r8
+    91a4:	e59f0038 	ldr	r0, [pc, #56]	; 91e4 <sweep_leak+0x214>
+    91a8:	eb0000a3 	bl	943c <printk>
+    91ac:	eafffff3 	b	9180 <sweep_leak+0x1b0>
+    91b0:	0000a62c 	.word	0x0000a62c
+    91b4:	0000a6c8 	.word	0x0000a6c8
+    91b8:	0000a884 	.word	0x0000a884
+    91bc:	0000a224 	.word	0x0000a224
+    91c0:	0000a344 	.word	0x0000a344
+    91c4:	0000a6e0 	.word	0x0000a6e0
+    91c8:	0000a230 	.word	0x0000a230
+    91cc:	0000a25c 	.word	0x0000a25c
+    91d0:	0000a708 	.word	0x0000a708
+    91d4:	0000a8a4 	.word	0x0000a8a4
+    91d8:	0000a748 	.word	0x0000a748
+    91dc:	0000a760 	.word	0x0000a760
+    91e0:	0000a7ac 	.word	0x0000a7ac
+    91e4:	0000a780 	.word	0x0000a780
 
-00009180 <sbrk>:
-    9180:	e92d4030 	push	{r4, r5, lr}
-    9184:	e24dd00c 	sub	sp, sp, #12
-    9188:	e2504000 	subs	r4, r0, #0
-    918c:	da000007 	ble	91b0 <sbrk+0x30>
-    9190:	e59f3060 	ldr	r3, [pc, #96]	; 91f8 <sbrk+0x78>
-    9194:	e5933008 	ldr	r3, [r3, #8]
-    9198:	e3530000 	cmp	r3, #0
-    919c:	0a00000b 	beq	91d0 <sbrk+0x50>
-    91a0:	e1a00004 	mov	r0, r4
-    91a4:	eb0002fe 	bl	9da4 <kmalloc>
-    91a8:	e28dd00c 	add	sp, sp, #12
-    91ac:	e8bd8030 	pop	{r4, r5, pc}
-    91b0:	e59f3044 	ldr	r3, [pc, #68]	; 91fc <sbrk+0x7c>
-    91b4:	e58d3000 	str	r3, [sp]
-    91b8:	e3a03035 	mov	r3, #53	; 0x35
-    91bc:	e59f203c 	ldr	r2, [pc, #60]	; 9200 <sbrk+0x80>
-    91c0:	e59f103c 	ldr	r1, [pc, #60]	; 9204 <sbrk+0x84>
-    91c4:	e59f003c 	ldr	r0, [pc, #60]	; 9208 <sbrk+0x88>
-    91c8:	eb00006e 	bl	9388 <printk>
-    91cc:	eb000176 	bl	97ac <clean_reboot>
-    91d0:	e59f5020 	ldr	r5, [pc, #32]	; 91f8 <sbrk+0x78>
-    91d4:	e3a00601 	mov	r0, #1048576	; 0x100000
-    91d8:	e5850000 	str	r0, [r5]
-    91dc:	e3a03602 	mov	r3, #2097152	; 0x200000
-    91e0:	e5853004 	str	r3, [r5, #4]
-    91e4:	e1a01000 	mov	r1, r0
-    91e8:	eb000274 	bl	9bc0 <kmalloc_init_set_start>
-    91ec:	e3a03001 	mov	r3, #1
-    91f0:	e5853008 	str	r3, [r5, #8]
-    91f4:	eaffffe9 	b	91a0 <sbrk+0x20>
-    91f8:	0000ac24 	.word	0x0000ac24
-    91fc:	0000a708 	.word	0x0000a708
-    9200:	0000a7dc 	.word	0x0000a7dc
-    9204:	0000a4e8 	.word	0x0000a4e8
-    9208:	0000a1d8 	.word	0x0000a1d8
+000091e8 <sbrk>:
+    91e8:	e92d4030 	push	{r4, r5, lr}
+    91ec:	e24dd00c 	sub	sp, sp, #12
+    91f0:	e2504000 	subs	r4, r0, #0
+    91f4:	da000007 	ble	9218 <sbrk+0x30>
+    91f8:	e59f3060 	ldr	r3, [pc, #96]	; 9260 <sbrk+0x78>
+    91fc:	e5933008 	ldr	r3, [r3, #8]
+    9200:	e3530000 	cmp	r3, #0
+    9204:	0a00000b 	beq	9238 <sbrk+0x50>
+    9208:	e1a00004 	mov	r0, r4
+    920c:	eb000311 	bl	9e58 <kmalloc>
+    9210:	e28dd00c 	add	sp, sp, #12
+    9214:	e8bd8030 	pop	{r4, r5, pc}
+    9218:	e59f3044 	ldr	r3, [pc, #68]	; 9264 <sbrk+0x7c>
+    921c:	e58d3000 	str	r3, [sp]
+    9220:	e3a03035 	mov	r3, #53	; 0x35
+    9224:	e59f203c 	ldr	r2, [pc, #60]	; 9268 <sbrk+0x80>
+    9228:	e59f103c 	ldr	r1, [pc, #60]	; 926c <sbrk+0x84>
+    922c:	e59f003c 	ldr	r0, [pc, #60]	; 9270 <sbrk+0x88>
+    9230:	eb000081 	bl	943c <printk>
+    9234:	eb000189 	bl	9860 <clean_reboot>
+    9238:	e59f5020 	ldr	r5, [pc, #32]	; 9260 <sbrk+0x78>
+    923c:	e3a00601 	mov	r0, #1048576	; 0x100000
+    9240:	e5850000 	str	r0, [r5]
+    9244:	e3a03602 	mov	r3, #2097152	; 0x200000
+    9248:	e5853004 	str	r3, [r5, #4]
+    924c:	e1a01000 	mov	r1, r0
+    9250:	eb000287 	bl	9c74 <kmalloc_init_set_start>
+    9254:	e3a03001 	mov	r3, #1
+    9258:	e5853008 	str	r3, [r5, #8]
+    925c:	eaffffe9 	b	9208 <sbrk+0x20>
+    9260:	0000b104 	.word	0x0000b104
+    9264:	0000a7e8 	.word	0x0000a7e8
+    9268:	0000a8bc 	.word	0x0000a8bc
+    926c:	0000a5c8 	.word	0x0000a5c8
+    9270:	0000a288 	.word	0x0000a288
 
-0000920c <ck_find_leaks_fn>:
-    920c:	e92d4010 	push	{r4, lr}
-    9210:	e1a04000 	mov	r4, r0
-    9214:	e1a00001 	mov	r0, r1
-    9218:	ebfffee1 	bl	8da4 <mark_all>
-    921c:	e1a00004 	mov	r0, r4
-    9220:	ebffff50 	bl	8f68 <sweep_leak>
-    9224:	e8bd8010 	pop	{r4, pc}
+00009274 <ck_find_leaks_fn>:
+    9274:	e92d4010 	push	{r4, lr}
+    9278:	e1a04000 	mov	r4, r0
+    927c:	e1a00001 	mov	r0, r1
+    9280:	ebfffee1 	bl	8e0c <mark_all>
+    9284:	e1a00004 	mov	r0, r4
+    9288:	ebffff50 	bl	8fd0 <sweep_leak>
+    928c:	e8bd8010 	pop	{r4, pc}
 
-00009228 <check_no_leak>:
-    9228:	e92d4010 	push	{r4, lr}
-    922c:	e3a00001 	mov	r0, #1
-    9230:	ebfffbab 	bl	80e4 <ck_find_leaks>
-    9234:	e3500000 	cmp	r0, #0
-    9238:	1a000005 	bne	9254 <check_no_leak+0x2c>
-    923c:	e59f1028 	ldr	r1, [pc, #40]	; 926c <check_no_leak+0x44>
-    9240:	e59f0028 	ldr	r0, [pc, #40]	; 9270 <check_no_leak+0x48>
-    9244:	eb00004f 	bl	9388 <printk>
-    9248:	e59f0024 	ldr	r0, [pc, #36]	; 9274 <check_no_leak+0x4c>
-    924c:	eb00004d 	bl	9388 <printk>
-    9250:	e8bd8010 	pop	{r4, pc}
-    9254:	e3a0306c 	mov	r3, #108	; 0x6c
-    9258:	e59f200c 	ldr	r2, [pc, #12]	; 926c <check_no_leak+0x44>
-    925c:	e59f1014 	ldr	r1, [pc, #20]	; 9278 <check_no_leak+0x50>
-    9260:	e59f0014 	ldr	r0, [pc, #20]	; 927c <check_no_leak+0x54>
-    9264:	eb000047 	bl	9388 <printk>
-    9268:	eb00014f 	bl	97ac <clean_reboot>
-    926c:	0000a7e4 	.word	0x0000a7e4
-    9270:	0000a174 	.word	0x0000a174
-    9274:	0000a744 	.word	0x0000a744
-    9278:	0000a4e8 	.word	0x0000a4e8
-    927c:	0000a718 	.word	0x0000a718
+00009290 <check_no_leak>:
+    9290:	e92d4010 	push	{r4, lr}
+    9294:	e3a00001 	mov	r0, #1
+    9298:	ebfffb91 	bl	80e4 <ck_find_leaks>
+    929c:	e3500000 	cmp	r0, #0
+    92a0:	1a000005 	bne	92bc <check_no_leak+0x2c>
+    92a4:	e59f1028 	ldr	r1, [pc, #40]	; 92d4 <check_no_leak+0x44>
+    92a8:	e59f0028 	ldr	r0, [pc, #40]	; 92d8 <check_no_leak+0x48>
+    92ac:	eb000062 	bl	943c <printk>
+    92b0:	e59f0024 	ldr	r0, [pc, #36]	; 92dc <check_no_leak+0x4c>
+    92b4:	eb000060 	bl	943c <printk>
+    92b8:	e8bd8010 	pop	{r4, pc}
+    92bc:	e3a0306c 	mov	r3, #108	; 0x6c
+    92c0:	e59f200c 	ldr	r2, [pc, #12]	; 92d4 <check_no_leak+0x44>
+    92c4:	e59f1014 	ldr	r1, [pc, #20]	; 92e0 <check_no_leak+0x50>
+    92c8:	e59f0014 	ldr	r0, [pc, #20]	; 92e4 <check_no_leak+0x54>
+    92cc:	eb00005a 	bl	943c <printk>
+    92d0:	eb000162 	bl	9860 <clean_reboot>
+    92d4:	0000a8c4 	.word	0x0000a8c4
+    92d8:	0000a224 	.word	0x0000a224
+    92dc:	0000a824 	.word	0x0000a824
+    92e0:	0000a5c8 	.word	0x0000a5c8
+    92e4:	0000a7f8 	.word	0x0000a7f8
 
-00009280 <check_should_leak>:
-    9280:	e92d4010 	push	{r4, lr}
-    9284:	e3a00001 	mov	r0, #1
-    9288:	ebfffb95 	bl	80e4 <ck_find_leaks>
-    928c:	e2504000 	subs	r4, r0, #0
-    9290:	0a000007 	beq	92b4 <check_should_leak+0x34>
-    9294:	e59f1030 	ldr	r1, [pc, #48]	; 92cc <check_should_leak+0x4c>
-    9298:	e59f0030 	ldr	r0, [pc, #48]	; 92d0 <check_should_leak+0x50>
-    929c:	eb000039 	bl	9388 <printk>
-    92a0:	e1a01004 	mov	r1, r4
-    92a4:	e59f0028 	ldr	r0, [pc, #40]	; 92d4 <check_should_leak+0x54>
-    92a8:	eb000036 	bl	9388 <printk>
-    92ac:	e1a00004 	mov	r0, r4
-    92b0:	e8bd8010 	pop	{r4, pc}
-    92b4:	e3a0307a 	mov	r3, #122	; 0x7a
-    92b8:	e59f200c 	ldr	r2, [pc, #12]	; 92cc <check_should_leak+0x4c>
-    92bc:	e59f1014 	ldr	r1, [pc, #20]	; 92d8 <check_should_leak+0x58>
-    92c0:	e59f0014 	ldr	r0, [pc, #20]	; 92dc <check_should_leak+0x5c>
-    92c4:	eb00002f 	bl	9388 <printk>
-    92c8:	eb000137 	bl	97ac <clean_reboot>
-    92cc:	0000a7f4 	.word	0x0000a7f4
-    92d0:	0000a174 	.word	0x0000a174
-    92d4:	0000a784 	.word	0x0000a784
-    92d8:	0000a4e8 	.word	0x0000a4e8
-    92dc:	0000a75c 	.word	0x0000a75c
+000092e8 <check_should_leak>:
+    92e8:	e92d4010 	push	{r4, lr}
+    92ec:	e3a00001 	mov	r0, #1
+    92f0:	ebfffb7b 	bl	80e4 <ck_find_leaks>
+    92f4:	e2504000 	subs	r4, r0, #0
+    92f8:	0a000007 	beq	931c <check_should_leak+0x34>
+    92fc:	e59f1030 	ldr	r1, [pc, #48]	; 9334 <check_should_leak+0x4c>
+    9300:	e59f0030 	ldr	r0, [pc, #48]	; 9338 <check_should_leak+0x50>
+    9304:	eb00004c 	bl	943c <printk>
+    9308:	e1a01004 	mov	r1, r4
+    930c:	e59f0028 	ldr	r0, [pc, #40]	; 933c <check_should_leak+0x54>
+    9310:	eb000049 	bl	943c <printk>
+    9314:	e1a00004 	mov	r0, r4
+    9318:	e8bd8010 	pop	{r4, pc}
+    931c:	e3a0307a 	mov	r3, #122	; 0x7a
+    9320:	e59f200c 	ldr	r2, [pc, #12]	; 9334 <check_should_leak+0x4c>
+    9324:	e59f1014 	ldr	r1, [pc, #20]	; 9340 <check_should_leak+0x58>
+    9328:	e59f0014 	ldr	r0, [pc, #20]	; 9344 <check_should_leak+0x5c>
+    932c:	eb000042 	bl	943c <printk>
+    9330:	eb00014a 	bl	9860 <clean_reboot>
+    9334:	0000a8d4 	.word	0x0000a8d4
+    9338:	0000a224 	.word	0x0000a224
+    933c:	0000a864 	.word	0x0000a864
+    9340:	0000a5c8 	.word	0x0000a5c8
+    9344:	0000a83c 	.word	0x0000a83c
 
-000092e0 <ck_gc_fn>:
-    92e0:	e92d4010 	push	{r4, lr}
-    92e4:	ebfffeae 	bl	8da4 <mark_all>
-    92e8:	ebfffedf 	bl	8e6c <sweep_free>
-    92ec:	e8bd8010 	pop	{r4, pc}
+00009348 <ck_gc_fn>:
+    9348:	e92d4010 	push	{r4, lr}
+    934c:	ebfffeae 	bl	8e0c <mark_all>
+    9350:	ebfffedf 	bl	8ed4 <sweep_free>
+    9354:	e8bd8010 	pop	{r4, pc}
 
-000092f0 <memset>:
-    92f0:	e3520000 	cmp	r2, #0
-    92f4:	012fff1e 	bxeq	lr
-    92f8:	e3510000 	cmp	r1, #0
-    92fc:	1a000007 	bne	9320 <memset+0x30>
-    9300:	e3100007 	tst	r0, #7
-    9304:	1a000001 	bne	9310 <memset+0x20>
-    9308:	e3120007 	tst	r2, #7
-    930c:	0a000005 	beq	9328 <memset+0x38>
-    9310:	e3100003 	tst	r0, #3
-    9314:	1a000001 	bne	9320 <memset+0x30>
-    9318:	e3120003 	tst	r2, #3
-    931c:	0a00000d 	beq	9358 <memset+0x68>
-    9320:	e0802002 	add	r2, r0, r2
-    9324:	ea000014 	b	937c <memset+0x8c>
-    9328:	e1a021a2 	lsr	r2, r2, #3
-    932c:	ea000005 	b	9348 <memset+0x58>
-    9330:	e1a03000 	mov	r3, r0
-    9334:	e1a02fc1 	asr	r2, r1, #31
-    9338:	e4831008 	str	r1, [r3], #8
-    933c:	e5802004 	str	r2, [r0, #4]
-    9340:	e1a00003 	mov	r0, r3
-    9344:	e1a0200c 	mov	r2, ip
-    9348:	e242c001 	sub	ip, r2, #1
-    934c:	e3520000 	cmp	r2, #0
-    9350:	1afffff6 	bne	9330 <memset+0x40>
-    9354:	e12fff1e 	bx	lr
-    9358:	e1a02122 	lsr	r2, r2, #2
-    935c:	ea000001 	b	9368 <memset+0x78>
-    9360:	e4801004 	str	r1, [r0], #4
-    9364:	e1a02003 	mov	r2, r3
-    9368:	e2423001 	sub	r3, r2, #1
-    936c:	e3520000 	cmp	r2, #0
-    9370:	1afffffa 	bne	9360 <memset+0x70>
-    9374:	e12fff1e 	bx	lr
-    9378:	e4c01001 	strb	r1, [r0], #1
-    937c:	e1500002 	cmp	r0, r2
-    9380:	3afffffc 	bcc	9378 <memset+0x88>
-    9384:	e12fff1e 	bx	lr
+00009358 <our_crc32_inc>:
+    9358:	e1e02002 	mvn	r2, r2
+    935c:	ea000006 	b	937c <our_crc32_inc+0x24>
+    9360:	e4d03001 	ldrb	r3, [r0], #1
+    9364:	e0233002 	eor	r3, r3, r2
+    9368:	e6ef3073 	uxtb	r3, r3
+    936c:	e59f101c 	ldr	r1, [pc, #28]	; 9390 <our_crc32_inc+0x38>
+    9370:	e7913103 	ldr	r3, [r1, r3, lsl #2]
+    9374:	e0232422 	eor	r2, r3, r2, lsr #8
+    9378:	e1a0100c 	mov	r1, ip
+    937c:	e241c001 	sub	ip, r1, #1
+    9380:	e3510000 	cmp	r1, #0
+    9384:	1afffff5 	bne	9360 <our_crc32_inc+0x8>
+    9388:	e1e00002 	mvn	r0, r2
+    938c:	e12fff1e 	bx	lr
+    9390:	0000a8e8 	.word	0x0000a8e8
 
-00009388 <printk>:
-    9388:	e92d000f 	push	{r0, r1, r2, r3}
-    938c:	e52de004 	push	{lr}		; (str lr, [sp, #-4]!)
-    9390:	e24dd00c 	sub	sp, sp, #12
-    9394:	e28d1014 	add	r1, sp, #20
-    9398:	e58d1004 	str	r1, [sp, #4]
-    939c:	e59d0010 	ldr	r0, [sp, #16]
-    93a0:	eb000047 	bl	94c4 <vprintk>
-    93a4:	e28dd00c 	add	sp, sp, #12
-    93a8:	e49de004 	pop	{lr}		; (ldr lr, [sp], #4)
-    93ac:	e28dd010 	add	sp, sp, #16
-    93b0:	e12fff1e 	bx	lr
+00009394 <our_crc32>:
+    9394:	e92d4010 	push	{r4, lr}
+    9398:	e3a02000 	mov	r2, #0
+    939c:	ebffffed 	bl	9358 <our_crc32_inc>
+    93a0:	e8bd8010 	pop	{r4, pc}
 
-000093b4 <emit_val>:
-    93b4:	e92d4010 	push	{r4, lr}
-    93b8:	e24dd030 	sub	sp, sp, #48	; 0x30
-    93bc:	e350000a 	cmp	r0, #10
-    93c0:	0a000014 	beq	9418 <emit_val+0x64>
-    93c4:	e3500010 	cmp	r0, #16
-    93c8:	0a000022 	beq	9458 <emit_val+0xa4>
-    93cc:	e3500002 	cmp	r0, #2
-    93d0:	0a000006 	beq	93f0 <emit_val+0x3c>
-    93d4:	e58d0000 	str	r0, [sp]
-    93d8:	e3a0301b 	mov	r3, #27
-    93dc:	e59f20c0 	ldr	r2, [pc, #192]	; 94a4 <emit_val+0xf0>
-    93e0:	e59f10c0 	ldr	r1, [pc, #192]	; 94a8 <emit_val+0xf4>
-    93e4:	e59f00c0 	ldr	r0, [pc, #192]	; 94ac <emit_val+0xf8>
-    93e8:	ebffffe6 	bl	9388 <printk>
-    93ec:	eb0000ee 	bl	97ac <clean_reboot>
-    93f0:	e28d400c 	add	r4, sp, #12
-    93f4:	e2012001 	and	r2, r1, #1
-    93f8:	e59f00b0 	ldr	r0, [pc, #176]	; 94b0 <emit_val+0xfc>
-    93fc:	e7d02002 	ldrb	r2, [r0, r2]
-    9400:	e5c42000 	strb	r2, [r4]
-    9404:	e2844001 	add	r4, r4, #1
-    9408:	e3510001 	cmp	r1, #1
-    940c:	e1a010a1 	lsr	r1, r1, #1
-    9410:	8afffff7 	bhi	93f4 <emit_val+0x40>
-    9414:	ea00001d 	b	9490 <emit_val+0xdc>
-    9418:	e28d400c 	add	r4, sp, #12
-    941c:	e59f3090 	ldr	r3, [pc, #144]	; 94b4 <emit_val+0x100>
-    9420:	e0832193 	umull	r2, r3, r3, r1
-    9424:	e1a031a3 	lsr	r3, r3, #3
-    9428:	e1a00003 	mov	r0, r3
-    942c:	e0833103 	add	r3, r3, r3, lsl #2
-    9430:	e0413083 	sub	r3, r1, r3, lsl #1
-    9434:	e59fc07c 	ldr	ip, [pc, #124]	; 94b8 <emit_val+0x104>
-    9438:	e7dcc003 	ldrb	ip, [ip, r3]
-    943c:	e5c4c000 	strb	ip, [r4]
-    9440:	e2844001 	add	r4, r4, #1
-    9444:	e1a03001 	mov	r3, r1
-    9448:	e1a01000 	mov	r1, r0
-    944c:	e3530009 	cmp	r3, #9
-    9450:	8afffff1 	bhi	941c <emit_val+0x68>
-    9454:	ea00000d 	b	9490 <emit_val+0xdc>
-    9458:	e28d400c 	add	r4, sp, #12
-    945c:	e201200f 	and	r2, r1, #15
-    9460:	e59f0054 	ldr	r0, [pc, #84]	; 94bc <emit_val+0x108>
-    9464:	e7d02002 	ldrb	r2, [r0, r2]
-    9468:	e5c42000 	strb	r2, [r4]
-    946c:	e2844001 	add	r4, r4, #1
-    9470:	e351000f 	cmp	r1, #15
-    9474:	e1a01221 	lsr	r1, r1, #4
-    9478:	8afffff7 	bhi	945c <emit_val+0xa8>
-    947c:	ea000003 	b	9490 <emit_val+0xdc>
-    9480:	e59f3038 	ldr	r3, [pc, #56]	; 94c0 <emit_val+0x10c>
-    9484:	e5933000 	ldr	r3, [r3]
-    9488:	e5740001 	ldrb	r0, [r4, #-1]!
-    948c:	e12fff33 	blx	r3
-    9490:	e28d300c 	add	r3, sp, #12
-    9494:	e1540003 	cmp	r4, r3
-    9498:	8afffff8 	bhi	9480 <emit_val+0xcc>
-    949c:	e28dd030 	add	sp, sp, #48	; 0x30
-    94a0:	e8bd8010 	pop	{r4, pc}
-    94a4:	0000a8c0 	.word	0x0000a8c0
-    94a8:	0000a808 	.word	0x0000a808
-    94ac:	0000a818 	.word	0x0000a818
-    94b0:	0000a83c 	.word	0x0000a83c
-    94b4:	cccccccd 	.word	0xcccccccd
-    94b8:	0000a840 	.word	0x0000a840
-    94bc:	0000a84c 	.word	0x0000a84c
-    94c0:	0000ac04 	.word	0x0000ac04
+000093a4 <memset>:
+    93a4:	e3520000 	cmp	r2, #0
+    93a8:	012fff1e 	bxeq	lr
+    93ac:	e3510000 	cmp	r1, #0
+    93b0:	1a000007 	bne	93d4 <memset+0x30>
+    93b4:	e3100007 	tst	r0, #7
+    93b8:	1a000001 	bne	93c4 <memset+0x20>
+    93bc:	e3120007 	tst	r2, #7
+    93c0:	0a000005 	beq	93dc <memset+0x38>
+    93c4:	e3100003 	tst	r0, #3
+    93c8:	1a000001 	bne	93d4 <memset+0x30>
+    93cc:	e3120003 	tst	r2, #3
+    93d0:	0a00000d 	beq	940c <memset+0x68>
+    93d4:	e0802002 	add	r2, r0, r2
+    93d8:	ea000014 	b	9430 <memset+0x8c>
+    93dc:	e1a021a2 	lsr	r2, r2, #3
+    93e0:	ea000005 	b	93fc <memset+0x58>
+    93e4:	e1a03000 	mov	r3, r0
+    93e8:	e1a02fc1 	asr	r2, r1, #31
+    93ec:	e4831008 	str	r1, [r3], #8
+    93f0:	e5802004 	str	r2, [r0, #4]
+    93f4:	e1a00003 	mov	r0, r3
+    93f8:	e1a0200c 	mov	r2, ip
+    93fc:	e242c001 	sub	ip, r2, #1
+    9400:	e3520000 	cmp	r2, #0
+    9404:	1afffff6 	bne	93e4 <memset+0x40>
+    9408:	e12fff1e 	bx	lr
+    940c:	e1a02122 	lsr	r2, r2, #2
+    9410:	ea000001 	b	941c <memset+0x78>
+    9414:	e4801004 	str	r1, [r0], #4
+    9418:	e1a02003 	mov	r2, r3
+    941c:	e2423001 	sub	r3, r2, #1
+    9420:	e3520000 	cmp	r2, #0
+    9424:	1afffffa 	bne	9414 <memset+0x70>
+    9428:	e12fff1e 	bx	lr
+    942c:	e4c01001 	strb	r1, [r0], #1
+    9430:	e1500002 	cmp	r0, r2
+    9434:	3afffffc 	bcc	942c <memset+0x88>
+    9438:	e12fff1e 	bx	lr
 
-000094c4 <vprintk>:
-    94c4:	e92d4030 	push	{r4, r5, lr}
-    94c8:	e24dd014 	sub	sp, sp, #20
-    94cc:	e1a04000 	mov	r4, r0
-    94d0:	e58d100c 	str	r1, [sp, #12]
-    94d4:	ea000024 	b	956c <vprintk+0xa8>
-    94d8:	e2845001 	add	r5, r4, #1
-    94dc:	e5d42001 	ldrb	r2, [r4, #1]
-    94e0:	e2423062 	sub	r3, r2, #98	; 0x62
-    94e4:	e3530016 	cmp	r3, #22
-    94e8:	979ff103 	ldrls	pc, [pc, r3, lsl #2]
-    94ec:	ea000094 	b	9744 <vprintk+0x280>
-    94f0:	0000954c 	.word	0x0000954c
-    94f4:	000095b0 	.word	0x000095b0
-    94f8:	000096c8 	.word	0x000096c8
-    94fc:	00009744 	.word	0x00009744
-    9500:	00009744 	.word	0x00009744
-    9504:	00009744 	.word	0x00009744
-    9508:	00009744 	.word	0x00009744
-    950c:	00009744 	.word	0x00009744
-    9510:	00009744 	.word	0x00009744
-    9514:	00009744 	.word	0x00009744
-    9518:	000095d4 	.word	0x000095d4
-    951c:	00009744 	.word	0x00009744
-    9520:	00009744 	.word	0x00009744
-    9524:	00009744 	.word	0x00009744
-    9528:	0000968c 	.word	0x0000968c
-    952c:	00009744 	.word	0x00009744
-    9530:	00009744 	.word	0x00009744
-    9534:	0000970c 	.word	0x0000970c
-    9538:	00009744 	.word	0x00009744
-    953c:	00009590 	.word	0x00009590
-    9540:	00009744 	.word	0x00009744
-    9544:	00009744 	.word	0x00009744
-    9548:	0000968c 	.word	0x0000968c
-    954c:	e59d300c 	ldr	r3, [sp, #12]
-    9550:	e2832004 	add	r2, r3, #4
-    9554:	e58d200c 	str	r2, [sp, #12]
-    9558:	e5931000 	ldr	r1, [r3]
-    955c:	e3a00002 	mov	r0, #2
-    9560:	ebffff93 	bl	93b4 <emit_val>
-    9564:	e1a04005 	mov	r4, r5
-    9568:	e2844001 	add	r4, r4, #1
-    956c:	e5d40000 	ldrb	r0, [r4]
-    9570:	e3500000 	cmp	r0, #0
-    9574:	0a000079 	beq	9760 <vprintk+0x29c>
-    9578:	e3500025 	cmp	r0, #37	; 0x25
-    957c:	0affffd5 	beq	94d8 <vprintk+0x14>
-    9580:	e59f31e0 	ldr	r3, [pc, #480]	; 9768 <vprintk+0x2a4>
-    9584:	e5933000 	ldr	r3, [r3]
-    9588:	e12fff33 	blx	r3
-    958c:	eafffff5 	b	9568 <vprintk+0xa4>
-    9590:	e59d300c 	ldr	r3, [sp, #12]
-    9594:	e2832004 	add	r2, r3, #4
-    9598:	e58d200c 	str	r2, [sp, #12]
-    959c:	e5931000 	ldr	r1, [r3]
-    95a0:	e3a0000a 	mov	r0, #10
-    95a4:	ebffff82 	bl	93b4 <emit_val>
-    95a8:	e1a04005 	mov	r4, r5
-    95ac:	eaffffed 	b	9568 <vprintk+0xa4>
-    95b0:	e59f31b0 	ldr	r3, [pc, #432]	; 9768 <vprintk+0x2a4>
-    95b4:	e5932000 	ldr	r2, [r3]
-    95b8:	e59d300c 	ldr	r3, [sp, #12]
-    95bc:	e2831004 	add	r1, r3, #4
-    95c0:	e58d100c 	str	r1, [sp, #12]
-    95c4:	e5930000 	ldr	r0, [r3]
-    95c8:	e12fff32 	blx	r2
-    95cc:	e1a04005 	mov	r4, r5
-    95d0:	eaffffe4 	b	9568 <vprintk+0xa4>
-    95d4:	e2842002 	add	r2, r4, #2
-    95d8:	e5d43002 	ldrb	r3, [r4, #2]
-    95dc:	e353006c 	cmp	r3, #108	; 0x6c
-    95e0:	1a000018 	bne	9648 <vprintk+0x184>
-    95e4:	e2845003 	add	r5, r4, #3
-    95e8:	e5d43003 	ldrb	r3, [r4, #3]
-    95ec:	e3530078 	cmp	r3, #120	; 0x78
-    95f0:	1a00001b 	bne	9664 <vprintk+0x1a0>
-    95f4:	e59f416c 	ldr	r4, [pc, #364]	; 9768 <vprintk+0x2a4>
-    95f8:	e5943000 	ldr	r3, [r4]
-    95fc:	e3a00030 	mov	r0, #48	; 0x30
-    9600:	e12fff33 	blx	r3
-    9604:	e5943000 	ldr	r3, [r4]
-    9608:	e3a00078 	mov	r0, #120	; 0x78
-    960c:	e12fff33 	blx	r3
-    9610:	e59d300c 	ldr	r3, [sp, #12]
-    9614:	e2833007 	add	r3, r3, #7
-    9618:	e3c33007 	bic	r3, r3, #7
-    961c:	e2832008 	add	r2, r3, #8
-    9620:	e58d200c 	str	r2, [sp, #12]
-    9624:	e5934000 	ldr	r4, [r3]
-    9628:	e5931004 	ldr	r1, [r3, #4]
-    962c:	e3510000 	cmp	r1, #0
-    9630:	1a000012 	bne	9680 <vprintk+0x1bc>
-    9634:	e1a01004 	mov	r1, r4
-    9638:	e3a00010 	mov	r0, #16
-    963c:	ebffff5c 	bl	93b4 <emit_val>
-    9640:	e1a04005 	mov	r4, r5
-    9644:	eaffffc7 	b	9568 <vprintk+0xa4>
-    9648:	e58d2000 	str	r2, [sp]
-    964c:	e3a0303b 	mov	r3, #59	; 0x3b
-    9650:	e59f2114 	ldr	r2, [pc, #276]	; 976c <vprintk+0x2a8>
-    9654:	e59f1114 	ldr	r1, [pc, #276]	; 9770 <vprintk+0x2ac>
-    9658:	e59f0114 	ldr	r0, [pc, #276]	; 9774 <vprintk+0x2b0>
-    965c:	ebffff49 	bl	9388 <printk>
-    9660:	eb000051 	bl	97ac <clean_reboot>
-    9664:	e58d5000 	str	r5, [sp]
-    9668:	e3a0303e 	mov	r3, #62	; 0x3e
-    966c:	e59f20f8 	ldr	r2, [pc, #248]	; 976c <vprintk+0x2a8>
-    9670:	e59f10f8 	ldr	r1, [pc, #248]	; 9770 <vprintk+0x2ac>
-    9674:	e59f00f8 	ldr	r0, [pc, #248]	; 9774 <vprintk+0x2b0>
-    9678:	ebffff42 	bl	9388 <printk>
-    967c:	eb00004a 	bl	97ac <clean_reboot>
-    9680:	e3a00010 	mov	r0, #16
-    9684:	ebffff4a 	bl	93b4 <emit_val>
-    9688:	eaffffe9 	b	9634 <vprintk+0x170>
-    968c:	e59f40d4 	ldr	r4, [pc, #212]	; 9768 <vprintk+0x2a4>
-    9690:	e5943000 	ldr	r3, [r4]
-    9694:	e3a00030 	mov	r0, #48	; 0x30
-    9698:	e12fff33 	blx	r3
-    969c:	e5943000 	ldr	r3, [r4]
-    96a0:	e3a00078 	mov	r0, #120	; 0x78
-    96a4:	e12fff33 	blx	r3
-    96a8:	e59d300c 	ldr	r3, [sp, #12]
-    96ac:	e2832004 	add	r2, r3, #4
-    96b0:	e58d200c 	str	r2, [sp, #12]
-    96b4:	e5931000 	ldr	r1, [r3]
-    96b8:	e3a00010 	mov	r0, #16
-    96bc:	ebffff3c 	bl	93b4 <emit_val>
-    96c0:	e1a04005 	mov	r4, r5
-    96c4:	eaffffa7 	b	9568 <vprintk+0xa4>
-    96c8:	e59d300c 	ldr	r3, [sp, #12]
-    96cc:	e2832004 	add	r2, r3, #4
-    96d0:	e58d200c 	str	r2, [sp, #12]
-    96d4:	e5934000 	ldr	r4, [r3]
-    96d8:	e3540000 	cmp	r4, #0
-    96dc:	ba000004 	blt	96f4 <vprintk+0x230>
-    96e0:	e1a01004 	mov	r1, r4
-    96e4:	e3a0000a 	mov	r0, #10
-    96e8:	ebffff31 	bl	93b4 <emit_val>
-    96ec:	e1a04005 	mov	r4, r5
-    96f0:	eaffff9c 	b	9568 <vprintk+0xa4>
-    96f4:	e59f306c 	ldr	r3, [pc, #108]	; 9768 <vprintk+0x2a4>
-    96f8:	e5933000 	ldr	r3, [r3]
-    96fc:	e3a0002d 	mov	r0, #45	; 0x2d
-    9700:	e12fff33 	blx	r3
-    9704:	e2644000 	rsb	r4, r4, #0
-    9708:	eafffff4 	b	96e0 <vprintk+0x21c>
-    970c:	e59d300c 	ldr	r3, [sp, #12]
-    9710:	e2832004 	add	r2, r3, #4
-    9714:	e58d200c 	str	r2, [sp, #12]
-    9718:	e5934000 	ldr	r4, [r3]
-    971c:	e5d40000 	ldrb	r0, [r4]
-    9720:	e3500000 	cmp	r0, #0
-    9724:	0a000004 	beq	973c <vprintk+0x278>
-    9728:	e59f3038 	ldr	r3, [pc, #56]	; 9768 <vprintk+0x2a4>
-    972c:	e5933000 	ldr	r3, [r3]
-    9730:	e12fff33 	blx	r3
-    9734:	e2844001 	add	r4, r4, #1
-    9738:	eafffff7 	b	971c <vprintk+0x258>
-    973c:	e1a04005 	mov	r4, r5
-    9740:	eaffff88 	b	9568 <vprintk+0xa4>
-    9744:	e58d2000 	str	r2, [sp]
-    9748:	e3a03062 	mov	r3, #98	; 0x62
-    974c:	e59f2018 	ldr	r2, [pc, #24]	; 976c <vprintk+0x2a8>
-    9750:	e59f1018 	ldr	r1, [pc, #24]	; 9770 <vprintk+0x2ac>
-    9754:	e59f001c 	ldr	r0, [pc, #28]	; 9778 <vprintk+0x2b4>
-    9758:	ebffff0a 	bl	9388 <printk>
-    975c:	eb000012 	bl	97ac <clean_reboot>
-    9760:	e28dd014 	add	sp, sp, #20
-    9764:	e8bd8030 	pop	{r4, r5, pc}
-    9768:	0000ac04 	.word	0x0000ac04
-    976c:	0000a8cc 	.word	0x0000a8cc
-    9770:	0000a808 	.word	0x0000a808
-    9774:	0000a860 	.word	0x0000a860
-    9778:	0000a898 	.word	0x0000a898
+0000943c <printk>:
+    943c:	e92d000f 	push	{r0, r1, r2, r3}
+    9440:	e52de004 	push	{lr}		; (str lr, [sp, #-4]!)
+    9444:	e24dd00c 	sub	sp, sp, #12
+    9448:	e28d1014 	add	r1, sp, #20
+    944c:	e58d1004 	str	r1, [sp, #4]
+    9450:	e59d0010 	ldr	r0, [sp, #16]
+    9454:	eb000047 	bl	9578 <vprintk>
+    9458:	e28dd00c 	add	sp, sp, #12
+    945c:	e49de004 	pop	{lr}		; (ldr lr, [sp], #4)
+    9460:	e28dd010 	add	sp, sp, #16
+    9464:	e12fff1e 	bx	lr
 
-0000977c <default_putchar>:
-    977c:	e92d4010 	push	{r4, lr}
-    9780:	e1a04000 	mov	r4, r0
-    9784:	e6ef0070 	uxtb	r0, r0
-    9788:	eb0000d5 	bl	9ae4 <uart_put8>
-    978c:	e1a00004 	mov	r0, r4
-    9790:	e8bd8010 	pop	{r4, pc}
+00009468 <emit_val>:
+    9468:	e92d4010 	push	{r4, lr}
+    946c:	e24dd030 	sub	sp, sp, #48	; 0x30
+    9470:	e350000a 	cmp	r0, #10
+    9474:	0a000014 	beq	94cc <emit_val+0x64>
+    9478:	e3500010 	cmp	r0, #16
+    947c:	0a000022 	beq	950c <emit_val+0xa4>
+    9480:	e3500002 	cmp	r0, #2
+    9484:	0a000006 	beq	94a4 <emit_val+0x3c>
+    9488:	e58d0000 	str	r0, [sp]
+    948c:	e3a0301b 	mov	r3, #27
+    9490:	e59f20c0 	ldr	r2, [pc, #192]	; 9558 <emit_val+0xf0>
+    9494:	e59f10c0 	ldr	r1, [pc, #192]	; 955c <emit_val+0xf4>
+    9498:	e59f00c0 	ldr	r0, [pc, #192]	; 9560 <emit_val+0xf8>
+    949c:	ebffffe6 	bl	943c <printk>
+    94a0:	eb0000ee 	bl	9860 <clean_reboot>
+    94a4:	e28d400c 	add	r4, sp, #12
+    94a8:	e2012001 	and	r2, r1, #1
+    94ac:	e59f00b0 	ldr	r0, [pc, #176]	; 9564 <emit_val+0xfc>
+    94b0:	e7d02002 	ldrb	r2, [r0, r2]
+    94b4:	e5c42000 	strb	r2, [r4]
+    94b8:	e2844001 	add	r4, r4, #1
+    94bc:	e3510001 	cmp	r1, #1
+    94c0:	e1a010a1 	lsr	r1, r1, #1
+    94c4:	8afffff7 	bhi	94a8 <emit_val+0x40>
+    94c8:	ea00001d 	b	9544 <emit_val+0xdc>
+    94cc:	e28d400c 	add	r4, sp, #12
+    94d0:	e59f3090 	ldr	r3, [pc, #144]	; 9568 <emit_val+0x100>
+    94d4:	e0832193 	umull	r2, r3, r3, r1
+    94d8:	e1a031a3 	lsr	r3, r3, #3
+    94dc:	e1a00003 	mov	r0, r3
+    94e0:	e0833103 	add	r3, r3, r3, lsl #2
+    94e4:	e0413083 	sub	r3, r1, r3, lsl #1
+    94e8:	e59fc07c 	ldr	ip, [pc, #124]	; 956c <emit_val+0x104>
+    94ec:	e7dcc003 	ldrb	ip, [ip, r3]
+    94f0:	e5c4c000 	strb	ip, [r4]
+    94f4:	e2844001 	add	r4, r4, #1
+    94f8:	e1a03001 	mov	r3, r1
+    94fc:	e1a01000 	mov	r1, r0
+    9500:	e3530009 	cmp	r3, #9
+    9504:	8afffff1 	bhi	94d0 <emit_val+0x68>
+    9508:	ea00000d 	b	9544 <emit_val+0xdc>
+    950c:	e28d400c 	add	r4, sp, #12
+    9510:	e201200f 	and	r2, r1, #15
+    9514:	e59f0054 	ldr	r0, [pc, #84]	; 9570 <emit_val+0x108>
+    9518:	e7d02002 	ldrb	r2, [r0, r2]
+    951c:	e5c42000 	strb	r2, [r4]
+    9520:	e2844001 	add	r4, r4, #1
+    9524:	e351000f 	cmp	r1, #15
+    9528:	e1a01221 	lsr	r1, r1, #4
+    952c:	8afffff7 	bhi	9510 <emit_val+0xa8>
+    9530:	ea000003 	b	9544 <emit_val+0xdc>
+    9534:	e59f3038 	ldr	r3, [pc, #56]	; 9574 <emit_val+0x10c>
+    9538:	e5933000 	ldr	r3, [r3]
+    953c:	e5740001 	ldrb	r0, [r4, #-1]!
+    9540:	e12fff33 	blx	r3
+    9544:	e28d300c 	add	r3, sp, #12
+    9548:	e1540003 	cmp	r4, r3
+    954c:	8afffff8 	bhi	9534 <emit_val+0xcc>
+    9550:	e28dd030 	add	sp, sp, #48	; 0x30
+    9554:	e8bd8010 	pop	{r4, pc}
+    9558:	0000ada0 	.word	0x0000ada0
+    955c:	0000ace8 	.word	0x0000ace8
+    9560:	0000acf8 	.word	0x0000acf8
+    9564:	0000ad1c 	.word	0x0000ad1c
+    9568:	cccccccd 	.word	0xcccccccd
+    956c:	0000ad20 	.word	0x0000ad20
+    9570:	0000ad2c 	.word	0x0000ad2c
+    9574:	0000b0e4 	.word	0x0000b0e4
 
-00009794 <rpi_putchar_set>:
-    9794:	e59f300c 	ldr	r3, [pc, #12]	; 97a8 <rpi_putchar_set+0x14>
-    9798:	e5932000 	ldr	r2, [r3]
-    979c:	e5830000 	str	r0, [r3]
-    97a0:	e1a00002 	mov	r0, r2
-    97a4:	e12fff1e 	bx	lr
-    97a8:	0000ac04 	.word	0x0000ac04
+00009578 <vprintk>:
+    9578:	e92d4030 	push	{r4, r5, lr}
+    957c:	e24dd014 	sub	sp, sp, #20
+    9580:	e1a04000 	mov	r4, r0
+    9584:	e58d100c 	str	r1, [sp, #12]
+    9588:	ea000024 	b	9620 <vprintk+0xa8>
+    958c:	e2845001 	add	r5, r4, #1
+    9590:	e5d42001 	ldrb	r2, [r4, #1]
+    9594:	e2423062 	sub	r3, r2, #98	; 0x62
+    9598:	e3530016 	cmp	r3, #22
+    959c:	979ff103 	ldrls	pc, [pc, r3, lsl #2]
+    95a0:	ea000094 	b	97f8 <vprintk+0x280>
+    95a4:	00009600 	.word	0x00009600
+    95a8:	00009664 	.word	0x00009664
+    95ac:	0000977c 	.word	0x0000977c
+    95b0:	000097f8 	.word	0x000097f8
+    95b4:	000097f8 	.word	0x000097f8
+    95b8:	000097f8 	.word	0x000097f8
+    95bc:	000097f8 	.word	0x000097f8
+    95c0:	000097f8 	.word	0x000097f8
+    95c4:	000097f8 	.word	0x000097f8
+    95c8:	000097f8 	.word	0x000097f8
+    95cc:	00009688 	.word	0x00009688
+    95d0:	000097f8 	.word	0x000097f8
+    95d4:	000097f8 	.word	0x000097f8
+    95d8:	000097f8 	.word	0x000097f8
+    95dc:	00009740 	.word	0x00009740
+    95e0:	000097f8 	.word	0x000097f8
+    95e4:	000097f8 	.word	0x000097f8
+    95e8:	000097c0 	.word	0x000097c0
+    95ec:	000097f8 	.word	0x000097f8
+    95f0:	00009644 	.word	0x00009644
+    95f4:	000097f8 	.word	0x000097f8
+    95f8:	000097f8 	.word	0x000097f8
+    95fc:	00009740 	.word	0x00009740
+    9600:	e59d300c 	ldr	r3, [sp, #12]
+    9604:	e2832004 	add	r2, r3, #4
+    9608:	e58d200c 	str	r2, [sp, #12]
+    960c:	e5931000 	ldr	r1, [r3]
+    9610:	e3a00002 	mov	r0, #2
+    9614:	ebffff93 	bl	9468 <emit_val>
+    9618:	e1a04005 	mov	r4, r5
+    961c:	e2844001 	add	r4, r4, #1
+    9620:	e5d40000 	ldrb	r0, [r4]
+    9624:	e3500000 	cmp	r0, #0
+    9628:	0a000079 	beq	9814 <vprintk+0x29c>
+    962c:	e3500025 	cmp	r0, #37	; 0x25
+    9630:	0affffd5 	beq	958c <vprintk+0x14>
+    9634:	e59f31e0 	ldr	r3, [pc, #480]	; 981c <vprintk+0x2a4>
+    9638:	e5933000 	ldr	r3, [r3]
+    963c:	e12fff33 	blx	r3
+    9640:	eafffff5 	b	961c <vprintk+0xa4>
+    9644:	e59d300c 	ldr	r3, [sp, #12]
+    9648:	e2832004 	add	r2, r3, #4
+    964c:	e58d200c 	str	r2, [sp, #12]
+    9650:	e5931000 	ldr	r1, [r3]
+    9654:	e3a0000a 	mov	r0, #10
+    9658:	ebffff82 	bl	9468 <emit_val>
+    965c:	e1a04005 	mov	r4, r5
+    9660:	eaffffed 	b	961c <vprintk+0xa4>
+    9664:	e59f31b0 	ldr	r3, [pc, #432]	; 981c <vprintk+0x2a4>
+    9668:	e5932000 	ldr	r2, [r3]
+    966c:	e59d300c 	ldr	r3, [sp, #12]
+    9670:	e2831004 	add	r1, r3, #4
+    9674:	e58d100c 	str	r1, [sp, #12]
+    9678:	e5930000 	ldr	r0, [r3]
+    967c:	e12fff32 	blx	r2
+    9680:	e1a04005 	mov	r4, r5
+    9684:	eaffffe4 	b	961c <vprintk+0xa4>
+    9688:	e2842002 	add	r2, r4, #2
+    968c:	e5d43002 	ldrb	r3, [r4, #2]
+    9690:	e353006c 	cmp	r3, #108	; 0x6c
+    9694:	1a000018 	bne	96fc <vprintk+0x184>
+    9698:	e2845003 	add	r5, r4, #3
+    969c:	e5d43003 	ldrb	r3, [r4, #3]
+    96a0:	e3530078 	cmp	r3, #120	; 0x78
+    96a4:	1a00001b 	bne	9718 <vprintk+0x1a0>
+    96a8:	e59f416c 	ldr	r4, [pc, #364]	; 981c <vprintk+0x2a4>
+    96ac:	e5943000 	ldr	r3, [r4]
+    96b0:	e3a00030 	mov	r0, #48	; 0x30
+    96b4:	e12fff33 	blx	r3
+    96b8:	e5943000 	ldr	r3, [r4]
+    96bc:	e3a00078 	mov	r0, #120	; 0x78
+    96c0:	e12fff33 	blx	r3
+    96c4:	e59d300c 	ldr	r3, [sp, #12]
+    96c8:	e2833007 	add	r3, r3, #7
+    96cc:	e3c33007 	bic	r3, r3, #7
+    96d0:	e2832008 	add	r2, r3, #8
+    96d4:	e58d200c 	str	r2, [sp, #12]
+    96d8:	e5934000 	ldr	r4, [r3]
+    96dc:	e5931004 	ldr	r1, [r3, #4]
+    96e0:	e3510000 	cmp	r1, #0
+    96e4:	1a000012 	bne	9734 <vprintk+0x1bc>
+    96e8:	e1a01004 	mov	r1, r4
+    96ec:	e3a00010 	mov	r0, #16
+    96f0:	ebffff5c 	bl	9468 <emit_val>
+    96f4:	e1a04005 	mov	r4, r5
+    96f8:	eaffffc7 	b	961c <vprintk+0xa4>
+    96fc:	e58d2000 	str	r2, [sp]
+    9700:	e3a0303b 	mov	r3, #59	; 0x3b
+    9704:	e59f2114 	ldr	r2, [pc, #276]	; 9820 <vprintk+0x2a8>
+    9708:	e59f1114 	ldr	r1, [pc, #276]	; 9824 <vprintk+0x2ac>
+    970c:	e59f0114 	ldr	r0, [pc, #276]	; 9828 <vprintk+0x2b0>
+    9710:	ebffff49 	bl	943c <printk>
+    9714:	eb000051 	bl	9860 <clean_reboot>
+    9718:	e58d5000 	str	r5, [sp]
+    971c:	e3a0303e 	mov	r3, #62	; 0x3e
+    9720:	e59f20f8 	ldr	r2, [pc, #248]	; 9820 <vprintk+0x2a8>
+    9724:	e59f10f8 	ldr	r1, [pc, #248]	; 9824 <vprintk+0x2ac>
+    9728:	e59f00f8 	ldr	r0, [pc, #248]	; 9828 <vprintk+0x2b0>
+    972c:	ebffff42 	bl	943c <printk>
+    9730:	eb00004a 	bl	9860 <clean_reboot>
+    9734:	e3a00010 	mov	r0, #16
+    9738:	ebffff4a 	bl	9468 <emit_val>
+    973c:	eaffffe9 	b	96e8 <vprintk+0x170>
+    9740:	e59f40d4 	ldr	r4, [pc, #212]	; 981c <vprintk+0x2a4>
+    9744:	e5943000 	ldr	r3, [r4]
+    9748:	e3a00030 	mov	r0, #48	; 0x30
+    974c:	e12fff33 	blx	r3
+    9750:	e5943000 	ldr	r3, [r4]
+    9754:	e3a00078 	mov	r0, #120	; 0x78
+    9758:	e12fff33 	blx	r3
+    975c:	e59d300c 	ldr	r3, [sp, #12]
+    9760:	e2832004 	add	r2, r3, #4
+    9764:	e58d200c 	str	r2, [sp, #12]
+    9768:	e5931000 	ldr	r1, [r3]
+    976c:	e3a00010 	mov	r0, #16
+    9770:	ebffff3c 	bl	9468 <emit_val>
+    9774:	e1a04005 	mov	r4, r5
+    9778:	eaffffa7 	b	961c <vprintk+0xa4>
+    977c:	e59d300c 	ldr	r3, [sp, #12]
+    9780:	e2832004 	add	r2, r3, #4
+    9784:	e58d200c 	str	r2, [sp, #12]
+    9788:	e5934000 	ldr	r4, [r3]
+    978c:	e3540000 	cmp	r4, #0
+    9790:	ba000004 	blt	97a8 <vprintk+0x230>
+    9794:	e1a01004 	mov	r1, r4
+    9798:	e3a0000a 	mov	r0, #10
+    979c:	ebffff31 	bl	9468 <emit_val>
+    97a0:	e1a04005 	mov	r4, r5
+    97a4:	eaffff9c 	b	961c <vprintk+0xa4>
+    97a8:	e59f306c 	ldr	r3, [pc, #108]	; 981c <vprintk+0x2a4>
+    97ac:	e5933000 	ldr	r3, [r3]
+    97b0:	e3a0002d 	mov	r0, #45	; 0x2d
+    97b4:	e12fff33 	blx	r3
+    97b8:	e2644000 	rsb	r4, r4, #0
+    97bc:	eafffff4 	b	9794 <vprintk+0x21c>
+    97c0:	e59d300c 	ldr	r3, [sp, #12]
+    97c4:	e2832004 	add	r2, r3, #4
+    97c8:	e58d200c 	str	r2, [sp, #12]
+    97cc:	e5934000 	ldr	r4, [r3]
+    97d0:	e5d40000 	ldrb	r0, [r4]
+    97d4:	e3500000 	cmp	r0, #0
+    97d8:	0a000004 	beq	97f0 <vprintk+0x278>
+    97dc:	e59f3038 	ldr	r3, [pc, #56]	; 981c <vprintk+0x2a4>
+    97e0:	e5933000 	ldr	r3, [r3]
+    97e4:	e12fff33 	blx	r3
+    97e8:	e2844001 	add	r4, r4, #1
+    97ec:	eafffff7 	b	97d0 <vprintk+0x258>
+    97f0:	e1a04005 	mov	r4, r5
+    97f4:	eaffff88 	b	961c <vprintk+0xa4>
+    97f8:	e58d2000 	str	r2, [sp]
+    97fc:	e3a03062 	mov	r3, #98	; 0x62
+    9800:	e59f2018 	ldr	r2, [pc, #24]	; 9820 <vprintk+0x2a8>
+    9804:	e59f1018 	ldr	r1, [pc, #24]	; 9824 <vprintk+0x2ac>
+    9808:	e59f001c 	ldr	r0, [pc, #28]	; 982c <vprintk+0x2b4>
+    980c:	ebffff0a 	bl	943c <printk>
+    9810:	eb000012 	bl	9860 <clean_reboot>
+    9814:	e28dd014 	add	sp, sp, #20
+    9818:	e8bd8030 	pop	{r4, r5, pc}
+    981c:	0000b0e4 	.word	0x0000b0e4
+    9820:	0000adac 	.word	0x0000adac
+    9824:	0000ace8 	.word	0x0000ace8
+    9828:	0000ad40 	.word	0x0000ad40
+    982c:	0000ad78 	.word	0x0000ad78
 
-000097ac <clean_reboot>:
-    97ac:	e92d4010 	push	{r4, lr}
-    97b0:	e59f0010 	ldr	r0, [pc, #16]	; 97c8 <clean_reboot+0x1c>
-    97b4:	eb000236 	bl	a094 <putk>
-    97b8:	eb0000e4 	bl	9b50 <uart_flush_tx>
-    97bc:	e3a0000a 	mov	r0, #10
-    97c0:	eb00005f 	bl	9944 <delay_ms>
-    97c4:	eb000039 	bl	98b0 <rpi_reboot>
-    97c8:	0000a8d4 	.word	0x0000a8d4
+00009830 <default_putchar>:
+    9830:	e92d4010 	push	{r4, lr}
+    9834:	e1a04000 	mov	r4, r0
+    9838:	e6ef0070 	uxtb	r0, r0
+    983c:	eb0000d5 	bl	9b98 <uart_put8>
+    9840:	e1a00004 	mov	r0, r4
+    9844:	e8bd8010 	pop	{r4, pc}
 
-000097cc <program_end>:
-    97cc:	e59f0000 	ldr	r0, [pc]	; 97d4 <program_end+0x8>
-    97d0:	e12fff1e 	bx	lr
-    97d4:	0000ac40 	.word	0x0000ac40
+00009848 <rpi_putchar_set>:
+    9848:	e59f300c 	ldr	r3, [pc, #12]	; 985c <rpi_putchar_set+0x14>
+    984c:	e5932000 	ldr	r2, [r3]
+    9850:	e5830000 	str	r0, [r3]
+    9854:	e1a00002 	mov	r0, r2
+    9858:	e12fff1e 	bx	lr
+    985c:	0000b0e4 	.word	0x0000b0e4
 
-000097d8 <_cstart>:
-    97d8:	e92d4030 	push	{r4, r5, lr}
-    97dc:	e24dd00c 	sub	sp, sp, #12
-    97e0:	e59f30a8 	ldr	r3, [pc, #168]	; 9890 <_cstart+0xb8>
-    97e4:	ea000001 	b	97f0 <_cstart+0x18>
-    97e8:	e3a02000 	mov	r2, #0
-    97ec:	e4c32001 	strb	r2, [r3], #1
-    97f0:	e59f209c 	ldr	r2, [pc, #156]	; 9894 <_cstart+0xbc>
-    97f4:	e1530002 	cmp	r3, r2
-    97f8:	3afffffa 	bcc	97e8 <_cstart+0x10>
-    97fc:	eb00006c 	bl	99b4 <uart_init>
-    9800:	e3a03001 	mov	r3, #1
-    9804:	ee0f3f1c 	mcr	15, 0, r3, cr15, cr12, {0}
-    9808:	e3a02a01 	mov	r2, #4096	; 0x1000
-    980c:	e3a01000 	mov	r1, #0
-    9810:	e1a00001 	mov	r0, r1
-    9814:	ebfffeb5 	bl	92f0 <memset>
-    9818:	e59f1078 	ldr	r1, [pc, #120]	; 9898 <_cstart+0xc0>
-    981c:	e59f0078 	ldr	r0, [pc, #120]	; 989c <_cstart+0xc4>
-    9820:	ebfffed8 	bl	9388 <printk>
-    9824:	e3a04000 	mov	r4, #0
-    9828:	e1a05004 	mov	r5, r4
-    982c:	ea000000 	b	9834 <_cstart+0x5c>
-    9830:	e2844001 	add	r4, r4, #1
-    9834:	e3540b01 	cmp	r4, #1024	; 0x400
-    9838:	2a000009 	bcs	9864 <_cstart+0x8c>
-    983c:	e1a01104 	lsl	r1, r4, #2
-    9840:	e5913000 	ldr	r3, [r1]
-    9844:	e3530000 	cmp	r3, #0
-    9848:	0afffff8 	beq	9830 <_cstart+0x58>
-    984c:	e2855001 	add	r5, r5, #1
-    9850:	e5912000 	ldr	r2, [r1]
-    9854:	e1a03005 	mov	r3, r5
-    9858:	e59f0040 	ldr	r0, [pc, #64]	; 98a0 <_cstart+0xc8>
-    985c:	ebfffec9 	bl	9388 <printk>
-    9860:	eafffff2 	b	9830 <_cstart+0x58>
-    9864:	e3550000 	cmp	r5, #0
-    9868:	1a000001 	bne	9874 <_cstart+0x9c>
-    986c:	ebfff9f1 	bl	8038 <notmain>
-    9870:	ebffffcd 	bl	97ac <clean_reboot>
-    9874:	e58d5000 	str	r5, [sp]
-    9878:	e3a03023 	mov	r3, #35	; 0x23
-    987c:	e59f2020 	ldr	r2, [pc, #32]	; 98a4 <_cstart+0xcc>
-    9880:	e59f1020 	ldr	r1, [pc, #32]	; 98a8 <_cstart+0xd0>
-    9884:	e59f0020 	ldr	r0, [pc, #32]	; 98ac <_cstart+0xd4>
-    9888:	ebfffebe 	bl	9388 <printk>
-    988c:	ebffffc6 	bl	97ac <clean_reboot>
-    9890:	0000ac08 	.word	0x0000ac08
-    9894:	0000ac40 	.word	0x0000ac40
-    9898:	0000a8e0 	.word	0x0000a8e0
-    989c:	0000a8e8 	.word	0x0000a8e8
-    98a0:	0000a900 	.word	0x0000a900
-    98a4:	0000a998 	.word	0x0000a998
-    98a8:	0000a92c 	.word	0x0000a92c
-    98ac:	0000a968 	.word	0x0000a968
+00009860 <clean_reboot>:
+    9860:	e92d4010 	push	{r4, lr}
+    9864:	e59f0010 	ldr	r0, [pc, #16]	; 987c <clean_reboot+0x1c>
+    9868:	eb000236 	bl	a148 <putk>
+    986c:	eb0000e4 	bl	9c04 <uart_flush_tx>
+    9870:	e3a0000a 	mov	r0, #10
+    9874:	eb00005f 	bl	99f8 <delay_ms>
+    9878:	eb000039 	bl	9964 <rpi_reboot>
+    987c:	0000adb4 	.word	0x0000adb4
 
-000098b0 <rpi_reboot>:
-    98b0:	e92d4010 	push	{r4, lr}
-    98b4:	e3a0000a 	mov	r0, #10
-    98b8:	eb000021 	bl	9944 <delay_ms>
-    98bc:	e59f1014 	ldr	r1, [pc, #20]	; 98d8 <rpi_reboot+0x28>
-    98c0:	e59f0014 	ldr	r0, [pc, #20]	; 98dc <rpi_reboot+0x2c>
-    98c4:	ebfff9d6 	bl	8024 <PUT32>
-    98c8:	e59f1010 	ldr	r1, [pc, #16]	; 98e0 <rpi_reboot+0x30>
-    98cc:	e59f0010 	ldr	r0, [pc, #16]	; 98e4 <rpi_reboot+0x34>
-    98d0:	ebfff9d3 	bl	8024 <PUT32>
-    98d4:	eafffffe 	b	98d4 <rpi_reboot+0x24>
-    98d8:	5a000001 	.word	0x5a000001
-    98dc:	20100024 	.word	0x20100024
-    98e0:	5a000020 	.word	0x5a000020
-    98e4:	2010001c 	.word	0x2010001c
+00009880 <program_end>:
+    9880:	e59f0000 	ldr	r0, [pc]	; 9888 <program_end+0x8>
+    9884:	e12fff1e 	bx	lr
+    9888:	0000b120 	.word	0x0000b120
 
-000098e8 <timer_get_usec_raw>:
-    98e8:	e92d4010 	push	{r4, lr}
-    98ec:	e59f0004 	ldr	r0, [pc, #4]	; 98f8 <timer_get_usec_raw+0x10>
-    98f0:	ebfff9cd 	bl	802c <GET32>
-    98f4:	e8bd8010 	pop	{r4, pc}
-    98f8:	20003004 	.word	0x20003004
+0000988c <_cstart>:
+    988c:	e92d4030 	push	{r4, r5, lr}
+    9890:	e24dd00c 	sub	sp, sp, #12
+    9894:	e59f30a8 	ldr	r3, [pc, #168]	; 9944 <_cstart+0xb8>
+    9898:	ea000001 	b	98a4 <_cstart+0x18>
+    989c:	e3a02000 	mov	r2, #0
+    98a0:	e4c32001 	strb	r2, [r3], #1
+    98a4:	e59f209c 	ldr	r2, [pc, #156]	; 9948 <_cstart+0xbc>
+    98a8:	e1530002 	cmp	r3, r2
+    98ac:	3afffffa 	bcc	989c <_cstart+0x10>
+    98b0:	eb00006c 	bl	9a68 <uart_init>
+    98b4:	e3a03001 	mov	r3, #1
+    98b8:	ee0f3f1c 	mcr	15, 0, r3, cr15, cr12, {0}
+    98bc:	e3a02a01 	mov	r2, #4096	; 0x1000
+    98c0:	e3a01000 	mov	r1, #0
+    98c4:	e1a00001 	mov	r0, r1
+    98c8:	ebfffeb5 	bl	93a4 <memset>
+    98cc:	e59f1078 	ldr	r1, [pc, #120]	; 994c <_cstart+0xc0>
+    98d0:	e59f0078 	ldr	r0, [pc, #120]	; 9950 <_cstart+0xc4>
+    98d4:	ebfffed8 	bl	943c <printk>
+    98d8:	e3a04000 	mov	r4, #0
+    98dc:	e1a05004 	mov	r5, r4
+    98e0:	ea000000 	b	98e8 <_cstart+0x5c>
+    98e4:	e2844001 	add	r4, r4, #1
+    98e8:	e3540b01 	cmp	r4, #1024	; 0x400
+    98ec:	2a000009 	bcs	9918 <_cstart+0x8c>
+    98f0:	e1a01104 	lsl	r1, r4, #2
+    98f4:	e5913000 	ldr	r3, [r1]
+    98f8:	e3530000 	cmp	r3, #0
+    98fc:	0afffff8 	beq	98e4 <_cstart+0x58>
+    9900:	e2855001 	add	r5, r5, #1
+    9904:	e5912000 	ldr	r2, [r1]
+    9908:	e1a03005 	mov	r3, r5
+    990c:	e59f0040 	ldr	r0, [pc, #64]	; 9954 <_cstart+0xc8>
+    9910:	ebfffec9 	bl	943c <printk>
+    9914:	eafffff2 	b	98e4 <_cstart+0x58>
+    9918:	e3550000 	cmp	r5, #0
+    991c:	1a000001 	bne	9928 <_cstart+0x9c>
+    9920:	ebfff9c4 	bl	8038 <notmain>
+    9924:	ebffffcd 	bl	9860 <clean_reboot>
+    9928:	e58d5000 	str	r5, [sp]
+    992c:	e3a03023 	mov	r3, #35	; 0x23
+    9930:	e59f2020 	ldr	r2, [pc, #32]	; 9958 <_cstart+0xcc>
+    9934:	e59f1020 	ldr	r1, [pc, #32]	; 995c <_cstart+0xd0>
+    9938:	e59f0020 	ldr	r0, [pc, #32]	; 9960 <_cstart+0xd4>
+    993c:	ebfffebe 	bl	943c <printk>
+    9940:	ebffffc6 	bl	9860 <clean_reboot>
+    9944:	0000b0e8 	.word	0x0000b0e8
+    9948:	0000b120 	.word	0x0000b120
+    994c:	0000adc0 	.word	0x0000adc0
+    9950:	0000adc8 	.word	0x0000adc8
+    9954:	0000ade0 	.word	0x0000ade0
+    9958:	0000ae78 	.word	0x0000ae78
+    995c:	0000ae0c 	.word	0x0000ae0c
+    9960:	0000ae48 	.word	0x0000ae48
 
-000098fc <timer_get_usec>:
-    98fc:	e92d4010 	push	{r4, lr}
-    9900:	eb0001f0 	bl	a0c8 <dev_barrier>
-    9904:	ebfffff7 	bl	98e8 <timer_get_usec_raw>
-    9908:	e1a04000 	mov	r4, r0
-    990c:	eb0001ed 	bl	a0c8 <dev_barrier>
-    9910:	e1a00004 	mov	r0, r4
-    9914:	e8bd8010 	pop	{r4, pc}
+00009964 <rpi_reboot>:
+    9964:	e92d4010 	push	{r4, lr}
+    9968:	e3a0000a 	mov	r0, #10
+    996c:	eb000021 	bl	99f8 <delay_ms>
+    9970:	e59f1014 	ldr	r1, [pc, #20]	; 998c <rpi_reboot+0x28>
+    9974:	e59f0014 	ldr	r0, [pc, #20]	; 9990 <rpi_reboot+0x2c>
+    9978:	ebfff9a9 	bl	8024 <PUT32>
+    997c:	e59f1010 	ldr	r1, [pc, #16]	; 9994 <rpi_reboot+0x30>
+    9980:	e59f0010 	ldr	r0, [pc, #16]	; 9998 <rpi_reboot+0x34>
+    9984:	ebfff9a6 	bl	8024 <PUT32>
+    9988:	eafffffe 	b	9988 <rpi_reboot+0x24>
+    998c:	5a000001 	.word	0x5a000001
+    9990:	20100024 	.word	0x20100024
+    9994:	5a000020 	.word	0x5a000020
+    9998:	2010001c 	.word	0x2010001c
 
-00009918 <delay_us>:
-    9918:	e92d4070 	push	{r4, r5, r6, lr}
-    991c:	e1a05000 	mov	r5, r0
-    9920:	ebfffff5 	bl	98fc <timer_get_usec>
-    9924:	e1a04000 	mov	r4, r0
-    9928:	ea000000 	b	9930 <delay_us+0x18>
-    992c:	eb0001eb 	bl	a0e0 <rpi_wait>
-    9930:	ebfffff1 	bl	98fc <timer_get_usec>
-    9934:	e0400004 	sub	r0, r0, r4
-    9938:	e1500005 	cmp	r0, r5
-    993c:	3afffffa 	bcc	992c <delay_us+0x14>
-    9940:	e8bd8070 	pop	{r4, r5, r6, pc}
+0000999c <timer_get_usec_raw>:
+    999c:	e92d4010 	push	{r4, lr}
+    99a0:	e59f0004 	ldr	r0, [pc, #4]	; 99ac <timer_get_usec_raw+0x10>
+    99a4:	ebfff9a0 	bl	802c <GET32>
+    99a8:	e8bd8010 	pop	{r4, pc}
+    99ac:	20003004 	.word	0x20003004
 
-00009944 <delay_ms>:
-    9944:	e92d4010 	push	{r4, lr}
-    9948:	e0603280 	rsb	r3, r0, r0, lsl #5
-    994c:	e0800103 	add	r0, r0, r3, lsl #2
-    9950:	e1a00180 	lsl	r0, r0, #3
-    9954:	ebffffef 	bl	9918 <delay_us>
-    9958:	e8bd8010 	pop	{r4, pc}
+000099b0 <timer_get_usec>:
+    99b0:	e92d4010 	push	{r4, lr}
+    99b4:	eb0001f0 	bl	a17c <dev_barrier>
+    99b8:	ebfffff7 	bl	999c <timer_get_usec_raw>
+    99bc:	e1a04000 	mov	r4, r0
+    99c0:	eb0001ed 	bl	a17c <dev_barrier>
+    99c4:	e1a00004 	mov	r0, r4
+    99c8:	e8bd8010 	pop	{r4, pc}
 
-0000995c <delay_sec>:
-    995c:	e92d4010 	push	{r4, lr}
-    9960:	e0603280 	rsb	r3, r0, r0, lsl #5
-    9964:	e0800103 	add	r0, r0, r3, lsl #2
-    9968:	e1a00180 	lsl	r0, r0, #3
-    996c:	ebfffff4 	bl	9944 <delay_ms>
-    9970:	e8bd8010 	pop	{r4, pc}
+000099cc <delay_us>:
+    99cc:	e92d4070 	push	{r4, r5, r6, lr}
+    99d0:	e1a05000 	mov	r5, r0
+    99d4:	ebfffff5 	bl	99b0 <timer_get_usec>
+    99d8:	e1a04000 	mov	r4, r0
+    99dc:	ea000000 	b	99e4 <delay_us+0x18>
+    99e0:	eb0001eb 	bl	a194 <rpi_wait>
+    99e4:	ebfffff1 	bl	99b0 <timer_get_usec>
+    99e8:	e0400004 	sub	r0, r0, r4
+    99ec:	e1500005 	cmp	r0, r5
+    99f0:	3afffffa 	bcc	99e0 <delay_us+0x14>
+    99f4:	e8bd8070 	pop	{r4, r5, r6, pc}
 
-00009974 <and_in32>:
-    9974:	e92d4070 	push	{r4, r5, r6, lr}
-    9978:	e1a04000 	mov	r4, r0
-    997c:	e1a05001 	mov	r5, r1
-    9980:	ebfff9a9 	bl	802c <GET32>
-    9984:	e0001005 	and	r1, r0, r5
-    9988:	e1a00004 	mov	r0, r4
-    998c:	ebfff9a4 	bl	8024 <PUT32>
-    9990:	e8bd8070 	pop	{r4, r5, r6, pc}
+000099f8 <delay_ms>:
+    99f8:	e92d4010 	push	{r4, lr}
+    99fc:	e0603280 	rsb	r3, r0, r0, lsl #5
+    9a00:	e0800103 	add	r0, r0, r3, lsl #2
+    9a04:	e1a00180 	lsl	r0, r0, #3
+    9a08:	ebffffef 	bl	99cc <delay_us>
+    9a0c:	e8bd8010 	pop	{r4, pc}
 
-00009994 <or_in32>:
-    9994:	e92d4070 	push	{r4, r5, r6, lr}
-    9998:	e1a04000 	mov	r4, r0
-    999c:	e1a05001 	mov	r5, r1
-    99a0:	ebfff9a1 	bl	802c <GET32>
-    99a4:	e1801005 	orr	r1, r0, r5
-    99a8:	e1a00004 	mov	r0, r4
-    99ac:	ebfff99c 	bl	8024 <PUT32>
-    99b0:	e8bd8070 	pop	{r4, r5, r6, pc}
+00009a10 <delay_sec>:
+    9a10:	e92d4010 	push	{r4, lr}
+    9a14:	e0603280 	rsb	r3, r0, r0, lsl #5
+    9a18:	e0800103 	add	r0, r0, r3, lsl #2
+    9a1c:	e1a00180 	lsl	r0, r0, #3
+    9a20:	ebfffff4 	bl	99f8 <delay_ms>
+    9a24:	e8bd8010 	pop	{r4, pc}
 
-000099b4 <uart_init>:
-    99b4:	e92d4010 	push	{r4, lr}
-    99b8:	eb0001c2 	bl	a0c8 <dev_barrier>
-    99bc:	e3a01002 	mov	r1, #2
-    99c0:	e3a0000e 	mov	r0, #14
-    99c4:	eb000158 	bl	9f2c <gpio_set_function>
-    99c8:	e3a01002 	mov	r1, #2
-    99cc:	e3a0000f 	mov	r0, #15
-    99d0:	eb000155 	bl	9f2c <gpio_set_function>
-    99d4:	eb0001bb 	bl	a0c8 <dev_barrier>
-    99d8:	e3a01001 	mov	r1, #1
-    99dc:	e59f0064 	ldr	r0, [pc, #100]	; 9a48 <uart_init+0x94>
-    99e0:	ebffffeb 	bl	9994 <or_in32>
-    99e4:	eb0001b7 	bl	a0c8 <dev_barrier>
-    99e8:	e59f405c 	ldr	r4, [pc, #92]	; 9a4c <uart_init+0x98>
-    99ec:	e3a01000 	mov	r1, #0
-    99f0:	e1a00004 	mov	r0, r4
-    99f4:	ebfff98a 	bl	8024 <PUT32>
-    99f8:	e3a01000 	mov	r1, #0
-    99fc:	e59f004c 	ldr	r0, [pc, #76]	; 9a50 <uart_init+0x9c>
-    9a00:	ebfff987 	bl	8024 <PUT32>
-    9a04:	e3a01003 	mov	r1, #3
-    9a08:	e59f0044 	ldr	r0, [pc, #68]	; 9a54 <uart_init+0xa0>
-    9a0c:	ebfff984 	bl	8024 <PUT32>
-    9a10:	e3a01000 	mov	r1, #0
-    9a14:	e59f003c 	ldr	r0, [pc, #60]	; 9a58 <uart_init+0xa4>
-    9a18:	ebfff981 	bl	8024 <PUT32>
-    9a1c:	e3a01006 	mov	r1, #6
-    9a20:	e59f0034 	ldr	r0, [pc, #52]	; 9a5c <uart_init+0xa8>
-    9a24:	ebfff97e 	bl	8024 <PUT32>
-    9a28:	e59f1030 	ldr	r1, [pc, #48]	; 9a60 <uart_init+0xac>
-    9a2c:	e59f0030 	ldr	r0, [pc, #48]	; 9a64 <uart_init+0xb0>
-    9a30:	ebfff97b 	bl	8024 <PUT32>
-    9a34:	e3a01003 	mov	r1, #3
-    9a38:	e1a00004 	mov	r0, r4
-    9a3c:	ebfff978 	bl	8024 <PUT32>
-    9a40:	eb0001a0 	bl	a0c8 <dev_barrier>
-    9a44:	e8bd8010 	pop	{r4, pc}
-    9a48:	20215004 	.word	0x20215004
-    9a4c:	20215060 	.word	0x20215060
-    9a50:	20215044 	.word	0x20215044
-    9a54:	2021504c 	.word	0x2021504c
-    9a58:	20215050 	.word	0x20215050
-    9a5c:	20215048 	.word	0x20215048
-    9a60:	0000010e 	.word	0x0000010e
-    9a64:	20215068 	.word	0x20215068
+00009a28 <and_in32>:
+    9a28:	e92d4070 	push	{r4, r5, r6, lr}
+    9a2c:	e1a04000 	mov	r4, r0
+    9a30:	e1a05001 	mov	r5, r1
+    9a34:	ebfff97c 	bl	802c <GET32>
+    9a38:	e0001005 	and	r1, r0, r5
+    9a3c:	e1a00004 	mov	r0, r4
+    9a40:	ebfff977 	bl	8024 <PUT32>
+    9a44:	e8bd8070 	pop	{r4, r5, r6, pc}
 
-00009a68 <uart_can_getc>:
+00009a48 <or_in32>:
+    9a48:	e92d4070 	push	{r4, r5, r6, lr}
+    9a4c:	e1a04000 	mov	r4, r0
+    9a50:	e1a05001 	mov	r5, r1
+    9a54:	ebfff974 	bl	802c <GET32>
+    9a58:	e1801005 	orr	r1, r0, r5
+    9a5c:	e1a00004 	mov	r0, r4
+    9a60:	ebfff96f 	bl	8024 <PUT32>
+    9a64:	e8bd8070 	pop	{r4, r5, r6, pc}
+
+00009a68 <uart_init>:
     9a68:	e92d4010 	push	{r4, lr}
-    9a6c:	e59f0008 	ldr	r0, [pc, #8]	; 9a7c <uart_can_getc+0x14>
-    9a70:	ebfff96d 	bl	802c <GET32>
-    9a74:	e2000001 	and	r0, r0, #1
-    9a78:	e8bd8010 	pop	{r4, pc}
-    9a7c:	20215054 	.word	0x20215054
+    9a6c:	eb0001c2 	bl	a17c <dev_barrier>
+    9a70:	e3a01002 	mov	r1, #2
+    9a74:	e3a0000e 	mov	r0, #14
+    9a78:	eb000158 	bl	9fe0 <gpio_set_function>
+    9a7c:	e3a01002 	mov	r1, #2
+    9a80:	e3a0000f 	mov	r0, #15
+    9a84:	eb000155 	bl	9fe0 <gpio_set_function>
+    9a88:	eb0001bb 	bl	a17c <dev_barrier>
+    9a8c:	e3a01001 	mov	r1, #1
+    9a90:	e59f0064 	ldr	r0, [pc, #100]	; 9afc <uart_init+0x94>
+    9a94:	ebffffeb 	bl	9a48 <or_in32>
+    9a98:	eb0001b7 	bl	a17c <dev_barrier>
+    9a9c:	e59f405c 	ldr	r4, [pc, #92]	; 9b00 <uart_init+0x98>
+    9aa0:	e3a01000 	mov	r1, #0
+    9aa4:	e1a00004 	mov	r0, r4
+    9aa8:	ebfff95d 	bl	8024 <PUT32>
+    9aac:	e3a01000 	mov	r1, #0
+    9ab0:	e59f004c 	ldr	r0, [pc, #76]	; 9b04 <uart_init+0x9c>
+    9ab4:	ebfff95a 	bl	8024 <PUT32>
+    9ab8:	e3a01003 	mov	r1, #3
+    9abc:	e59f0044 	ldr	r0, [pc, #68]	; 9b08 <uart_init+0xa0>
+    9ac0:	ebfff957 	bl	8024 <PUT32>
+    9ac4:	e3a01000 	mov	r1, #0
+    9ac8:	e59f003c 	ldr	r0, [pc, #60]	; 9b0c <uart_init+0xa4>
+    9acc:	ebfff954 	bl	8024 <PUT32>
+    9ad0:	e3a01006 	mov	r1, #6
+    9ad4:	e59f0034 	ldr	r0, [pc, #52]	; 9b10 <uart_init+0xa8>
+    9ad8:	ebfff951 	bl	8024 <PUT32>
+    9adc:	e59f1030 	ldr	r1, [pc, #48]	; 9b14 <uart_init+0xac>
+    9ae0:	e59f0030 	ldr	r0, [pc, #48]	; 9b18 <uart_init+0xb0>
+    9ae4:	ebfff94e 	bl	8024 <PUT32>
+    9ae8:	e3a01003 	mov	r1, #3
+    9aec:	e1a00004 	mov	r0, r4
+    9af0:	ebfff94b 	bl	8024 <PUT32>
+    9af4:	eb0001a0 	bl	a17c <dev_barrier>
+    9af8:	e8bd8010 	pop	{r4, pc}
+    9afc:	20215004 	.word	0x20215004
+    9b00:	20215060 	.word	0x20215060
+    9b04:	20215044 	.word	0x20215044
+    9b08:	2021504c 	.word	0x2021504c
+    9b0c:	20215050 	.word	0x20215050
+    9b10:	20215048 	.word	0x20215048
+    9b14:	0000010e 	.word	0x0000010e
+    9b18:	20215068 	.word	0x20215068
 
-00009a80 <uart_can_putc>:
-    9a80:	e92d4010 	push	{r4, lr}
-    9a84:	e59f0010 	ldr	r0, [pc, #16]	; 9a9c <uart_can_putc+0x1c>
-    9a88:	ebfff967 	bl	802c <GET32>
-    9a8c:	e3100020 	tst	r0, #32
-    9a90:	13a00001 	movne	r0, #1
-    9a94:	03a00000 	moveq	r0, #0
-    9a98:	e8bd8010 	pop	{r4, pc}
-    9a9c:	20215054 	.word	0x20215054
-
-00009aa0 <uart_can_put8>:
-    9aa0:	e92d4010 	push	{r4, lr}
-    9aa4:	ebfffff5 	bl	9a80 <uart_can_putc>
-    9aa8:	e8bd8010 	pop	{r4, pc}
-
-00009aac <uart_get8>:
-    9aac:	e92d4010 	push	{r4, lr}
-    9ab0:	eb000184 	bl	a0c8 <dev_barrier>
-    9ab4:	ebffffeb 	bl	9a68 <uart_can_getc>
-    9ab8:	e3500000 	cmp	r0, #0
-    9abc:	1a000001 	bne	9ac8 <uart_get8+0x1c>
-    9ac0:	eb000186 	bl	a0e0 <rpi_wait>
-    9ac4:	eafffffa 	b	9ab4 <uart_get8+0x8>
-    9ac8:	e59f0010 	ldr	r0, [pc, #16]	; 9ae0 <uart_get8+0x34>
-    9acc:	ebfff956 	bl	802c <GET32>
-    9ad0:	e6ef4070 	uxtb	r4, r0
-    9ad4:	eb00017b 	bl	a0c8 <dev_barrier>
-    9ad8:	e1a00004 	mov	r0, r4
-    9adc:	e8bd8010 	pop	{r4, pc}
-    9ae0:	20215040 	.word	0x20215040
-
-00009ae4 <uart_put8>:
-    9ae4:	e92d4010 	push	{r4, lr}
-    9ae8:	e1a04000 	mov	r4, r0
-    9aec:	eb000175 	bl	a0c8 <dev_barrier>
-    9af0:	ebffffe2 	bl	9a80 <uart_can_putc>
-    9af4:	e3500000 	cmp	r0, #0
-    9af8:	1a000001 	bne	9b04 <uart_put8+0x20>
-    9afc:	eb000177 	bl	a0e0 <rpi_wait>
-    9b00:	eafffffa 	b	9af0 <uart_put8+0xc>
-    9b04:	e1a01004 	mov	r1, r4
-    9b08:	e59f000c 	ldr	r0, [pc, #12]	; 9b1c <uart_put8+0x38>
-    9b0c:	ebfff944 	bl	8024 <PUT32>
-    9b10:	eb00016c 	bl	a0c8 <dev_barrier>
-    9b14:	e3a00001 	mov	r0, #1
-    9b18:	e8bd8010 	pop	{r4, pc}
-    9b1c:	20215040 	.word	0x20215040
-
-00009b20 <uart_has_data>:
-    9b20:	e92d4010 	push	{r4, lr}
-    9b24:	eb000167 	bl	a0c8 <dev_barrier>
-    9b28:	ebffffce 	bl	9a68 <uart_can_getc>
+00009b1c <uart_can_getc>:
+    9b1c:	e92d4010 	push	{r4, lr}
+    9b20:	e59f0008 	ldr	r0, [pc, #8]	; 9b30 <uart_can_getc+0x14>
+    9b24:	ebfff940 	bl	802c <GET32>
+    9b28:	e2000001 	and	r0, r0, #1
     9b2c:	e8bd8010 	pop	{r4, pc}
+    9b30:	20215054 	.word	0x20215054
 
-00009b30 <uart_tx_is_empty>:
-    9b30:	e92d4010 	push	{r4, lr}
-    9b34:	eb000163 	bl	a0c8 <dev_barrier>
-    9b38:	e59f000c 	ldr	r0, [pc, #12]	; 9b4c <uart_tx_is_empty+0x1c>
+00009b34 <uart_can_putc>:
+    9b34:	e92d4010 	push	{r4, lr}
+    9b38:	e59f0010 	ldr	r0, [pc, #16]	; 9b50 <uart_can_putc+0x1c>
     9b3c:	ebfff93a 	bl	802c <GET32>
-    9b40:	e1a004a0 	lsr	r0, r0, #9
-    9b44:	e2000001 	and	r0, r0, #1
-    9b48:	e8bd8010 	pop	{r4, pc}
-    9b4c:	20215064 	.word	0x20215064
+    9b40:	e3100020 	tst	r0, #32
+    9b44:	13a00001 	movne	r0, #1
+    9b48:	03a00000 	moveq	r0, #0
+    9b4c:	e8bd8010 	pop	{r4, pc}
+    9b50:	20215054 	.word	0x20215054
 
-00009b50 <uart_flush_tx>:
-    9b50:	e92d4010 	push	{r4, lr}
-    9b54:	ebfffff5 	bl	9b30 <uart_tx_is_empty>
-    9b58:	e3500000 	cmp	r0, #0
-    9b5c:	18bd8010 	popne	{r4, pc}
-    9b60:	eb00015e 	bl	a0e0 <rpi_wait>
-    9b64:	eafffffa 	b	9b54 <uart_flush_tx+0x4>
+00009b54 <uart_can_put8>:
+    9b54:	e92d4010 	push	{r4, lr}
+    9b58:	ebfffff5 	bl	9b34 <uart_can_putc>
+    9b5c:	e8bd8010 	pop	{r4, pc}
 
-00009b68 <uart_disable>:
-    9b68:	e92d4010 	push	{r4, lr}
-    9b6c:	ebfffff7 	bl	9b50 <uart_flush_tx>
-    9b70:	eb000154 	bl	a0c8 <dev_barrier>
-    9b74:	e3e01001 	mvn	r1, #1
-    9b78:	e59f0008 	ldr	r0, [pc, #8]	; 9b88 <uart_disable+0x20>
-    9b7c:	ebffff7c 	bl	9974 <and_in32>
-    9b80:	eb000150 	bl	a0c8 <dev_barrier>
-    9b84:	e8bd8010 	pop	{r4, pc}
-    9b88:	20215004 	.word	0x20215004
+00009b60 <uart_get8>:
+    9b60:	e92d4010 	push	{r4, lr}
+    9b64:	eb000184 	bl	a17c <dev_barrier>
+    9b68:	ebffffeb 	bl	9b1c <uart_can_getc>
+    9b6c:	e3500000 	cmp	r0, #0
+    9b70:	1a000001 	bne	9b7c <uart_get8+0x1c>
+    9b74:	eb000186 	bl	a194 <rpi_wait>
+    9b78:	eafffffa 	b	9b68 <uart_get8+0x8>
+    9b7c:	e59f0010 	ldr	r0, [pc, #16]	; 9b94 <uart_get8+0x34>
+    9b80:	ebfff929 	bl	802c <GET32>
+    9b84:	e6ef4070 	uxtb	r4, r0
+    9b88:	eb00017b 	bl	a17c <dev_barrier>
+    9b8c:	e1a00004 	mov	r0, r4
+    9b90:	e8bd8010 	pop	{r4, pc}
+    9b94:	20215040 	.word	0x20215040
 
-00009b8c <using_staff_uart>:
-    9b8c:	e12fff1e 	bx	lr
+00009b98 <uart_put8>:
+    9b98:	e92d4010 	push	{r4, lr}
+    9b9c:	e1a04000 	mov	r4, r0
+    9ba0:	eb000175 	bl	a17c <dev_barrier>
+    9ba4:	ebffffe2 	bl	9b34 <uart_can_putc>
+    9ba8:	e3500000 	cmp	r0, #0
+    9bac:	1a000001 	bne	9bb8 <uart_put8+0x20>
+    9bb0:	eb000177 	bl	a194 <rpi_wait>
+    9bb4:	eafffffa 	b	9ba4 <uart_put8+0xc>
+    9bb8:	e1a01004 	mov	r1, r4
+    9bbc:	e59f000c 	ldr	r0, [pc, #12]	; 9bd0 <uart_put8+0x38>
+    9bc0:	ebfff917 	bl	8024 <PUT32>
+    9bc4:	eb00016c 	bl	a17c <dev_barrier>
+    9bc8:	e3a00001 	mov	r0, #1
+    9bcc:	e8bd8010 	pop	{r4, pc}
+    9bd0:	20215040 	.word	0x20215040
 
-00009b90 <kmalloc_heap_end>:
-    9b90:	e59f3004 	ldr	r3, [pc, #4]	; 9b9c <kmalloc_heap_end+0xc>
-    9b94:	e5930000 	ldr	r0, [r3]
-    9b98:	e12fff1e 	bx	lr
-    9b9c:	0000ac30 	.word	0x0000ac30
+00009bd4 <uart_has_data>:
+    9bd4:	e92d4010 	push	{r4, lr}
+    9bd8:	eb000167 	bl	a17c <dev_barrier>
+    9bdc:	ebffffce 	bl	9b1c <uart_can_getc>
+    9be0:	e8bd8010 	pop	{r4, pc}
 
-00009ba0 <kmalloc_heap_start>:
-    9ba0:	e59f3004 	ldr	r3, [pc, #4]	; 9bac <kmalloc_heap_start+0xc>
-    9ba4:	e5930004 	ldr	r0, [r3, #4]
-    9ba8:	e12fff1e 	bx	lr
-    9bac:	0000ac30 	.word	0x0000ac30
+00009be4 <uart_tx_is_empty>:
+    9be4:	e92d4010 	push	{r4, lr}
+    9be8:	eb000163 	bl	a17c <dev_barrier>
+    9bec:	e59f000c 	ldr	r0, [pc, #12]	; 9c00 <uart_tx_is_empty+0x1c>
+    9bf0:	ebfff90d 	bl	802c <GET32>
+    9bf4:	e1a004a0 	lsr	r0, r0, #9
+    9bf8:	e2000001 	and	r0, r0, #1
+    9bfc:	e8bd8010 	pop	{r4, pc}
+    9c00:	20215064 	.word	0x20215064
 
-00009bb0 <kmalloc_heap_ptr>:
-    9bb0:	e59f3004 	ldr	r3, [pc, #4]	; 9bbc <kmalloc_heap_ptr+0xc>
-    9bb4:	e5930008 	ldr	r0, [r3, #8]
-    9bb8:	e12fff1e 	bx	lr
-    9bbc:	0000ac30 	.word	0x0000ac30
+00009c04 <uart_flush_tx>:
+    9c04:	e92d4010 	push	{r4, lr}
+    9c08:	ebfffff5 	bl	9be4 <uart_tx_is_empty>
+    9c0c:	e3500000 	cmp	r0, #0
+    9c10:	18bd8010 	popne	{r4, pc}
+    9c14:	eb00015e 	bl	a194 <rpi_wait>
+    9c18:	eafffffa 	b	9c08 <uart_flush_tx+0x4>
 
-00009bc0 <kmalloc_init_set_start>:
-    9bc0:	e92d4030 	push	{r4, r5, lr}
-    9bc4:	e24dd00c 	sub	sp, sp, #12
-    9bc8:	e1a04000 	mov	r4, r0
-    9bcc:	e1a05001 	mov	r5, r1
-    9bd0:	ebfffefd 	bl	97cc <program_end>
-    9bd4:	e1540000 	cmp	r4, r0
-    9bd8:	3a000010 	bcc	9c20 <kmalloc_init_set_start+0x60>
-    9bdc:	e3550000 	cmp	r5, #0
-    9be0:	0a000014 	beq	9c38 <kmalloc_init_set_start+0x78>
-    9be4:	e59f30ac 	ldr	r3, [pc, #172]	; 9c98 <kmalloc_init_set_start+0xd8>
-    9be8:	e5933004 	ldr	r3, [r3, #4]
-    9bec:	e1530004 	cmp	r3, r4
-    9bf0:	8a000018 	bhi	9c58 <kmalloc_init_set_start+0x98>
-    9bf4:	e59f309c 	ldr	r3, [pc, #156]	; 9c98 <kmalloc_init_set_start+0xd8>
-    9bf8:	e5933008 	ldr	r3, [r3, #8]
-    9bfc:	e1530004 	cmp	r3, r4
-    9c00:	8a00001a 	bhi	9c70 <kmalloc_init_set_start+0xb0>
-    9c04:	e59f308c 	ldr	r3, [pc, #140]	; 9c98 <kmalloc_init_set_start+0xd8>
-    9c08:	e5834008 	str	r4, [r3, #8]
-    9c0c:	e5834004 	str	r4, [r3, #4]
-    9c10:	e0844005 	add	r4, r4, r5
-    9c14:	e5834000 	str	r4, [r3]
-    9c18:	e28dd00c 	add	sp, sp, #12
-    9c1c:	e8bd8030 	pop	{r4, r5, pc}
-    9c20:	e3a03030 	mov	r3, #48	; 0x30
-    9c24:	e59f2070 	ldr	r2, [pc, #112]	; 9c9c <kmalloc_init_set_start+0xdc>
-    9c28:	e59f1070 	ldr	r1, [pc, #112]	; 9ca0 <kmalloc_init_set_start+0xe0>
-    9c2c:	e59f0070 	ldr	r0, [pc, #112]	; 9ca4 <kmalloc_init_set_start+0xe4>
-    9c30:	ebfffdd4 	bl	9388 <printk>
-    9c34:	ebfffedc 	bl	97ac <clean_reboot>
-    9c38:	e59f3068 	ldr	r3, [pc, #104]	; 9ca8 <kmalloc_init_set_start+0xe8>
-    9c3c:	e58d3000 	str	r3, [sp]
-    9c40:	e3a03032 	mov	r3, #50	; 0x32
-    9c44:	e59f2050 	ldr	r2, [pc, #80]	; 9c9c <kmalloc_init_set_start+0xdc>
-    9c48:	e59f1050 	ldr	r1, [pc, #80]	; 9ca0 <kmalloc_init_set_start+0xe0>
-    9c4c:	e59f0058 	ldr	r0, [pc, #88]	; 9cac <kmalloc_init_set_start+0xec>
-    9c50:	ebfffdcc 	bl	9388 <printk>
-    9c54:	ebfffed4 	bl	97ac <clean_reboot>
-    9c58:	e3a03034 	mov	r3, #52	; 0x34
-    9c5c:	e59f2038 	ldr	r2, [pc, #56]	; 9c9c <kmalloc_init_set_start+0xdc>
-    9c60:	e59f1038 	ldr	r1, [pc, #56]	; 9ca0 <kmalloc_init_set_start+0xe0>
-    9c64:	e59f0044 	ldr	r0, [pc, #68]	; 9cb0 <kmalloc_init_set_start+0xf0>
-    9c68:	ebfffdc6 	bl	9388 <printk>
-    9c6c:	ebfffece 	bl	97ac <clean_reboot>
-    9c70:	e59f3020 	ldr	r3, [pc, #32]	; 9c98 <kmalloc_init_set_start+0xd8>
-    9c74:	e5933000 	ldr	r3, [r3]
-    9c78:	e58d3004 	str	r3, [sp, #4]
-    9c7c:	e58d4000 	str	r4, [sp]
-    9c80:	e3a03038 	mov	r3, #56	; 0x38
-    9c84:	e59f2010 	ldr	r2, [pc, #16]	; 9c9c <kmalloc_init_set_start+0xdc>
-    9c88:	e59f1010 	ldr	r1, [pc, #16]	; 9ca0 <kmalloc_init_set_start+0xe0>
-    9c8c:	e59f0020 	ldr	r0, [pc, #32]	; 9cb4 <kmalloc_init_set_start+0xf4>
-    9c90:	ebfffdbc 	bl	9388 <printk>
-    9c94:	ebfffec4 	bl	97ac <clean_reboot>
-    9c98:	0000ac30 	.word	0x0000ac30
-    9c9c:	0000abb8 	.word	0x0000abb8
-    9ca0:	0000a9a8 	.word	0x0000a9a8
-    9ca4:	0000a9b4 	.word	0x0000a9b4
-    9ca8:	0000a9dc 	.word	0x0000a9dc
-    9cac:	0000a1d8 	.word	0x0000a1d8
-    9cb0:	0000a9e8 	.word	0x0000a9e8
-    9cb4:	0000aa34 	.word	0x0000aa34
+00009c1c <uart_disable>:
+    9c1c:	e92d4010 	push	{r4, lr}
+    9c20:	ebfffff7 	bl	9c04 <uart_flush_tx>
+    9c24:	eb000154 	bl	a17c <dev_barrier>
+    9c28:	e3e01001 	mvn	r1, #1
+    9c2c:	e59f0008 	ldr	r0, [pc, #8]	; 9c3c <uart_disable+0x20>
+    9c30:	ebffff7c 	bl	9a28 <and_in32>
+    9c34:	eb000150 	bl	a17c <dev_barrier>
+    9c38:	e8bd8010 	pop	{r4, pc}
+    9c3c:	20215004 	.word	0x20215004
 
-00009cb8 <kmalloc_notzero>:
-    9cb8:	e52de004 	push	{lr}		; (str lr, [sp, #-4]!)
-    9cbc:	e24dd00c 	sub	sp, sp, #12
-    9cc0:	e3500000 	cmp	r0, #0
-    9cc4:	0a00000f 	beq	9d08 <kmalloc_notzero+0x50>
-    9cc8:	e2800007 	add	r0, r0, #7
-    9ccc:	e3c03007 	bic	r3, r0, #7
-    9cd0:	e59f20ac 	ldr	r2, [pc, #172]	; 9d84 <kmalloc_notzero+0xcc>
-    9cd4:	e5920008 	ldr	r0, [r2, #8]
-    9cd8:	e3100007 	tst	r0, #7
-    9cdc:	1a000011 	bne	9d28 <kmalloc_notzero+0x70>
-    9ce0:	e3500000 	cmp	r0, #0
-    9ce4:	0a000017 	beq	9d48 <kmalloc_notzero+0x90>
-    9ce8:	e0802003 	add	r2, r0, r3
-    9cec:	e59f1090 	ldr	r1, [pc, #144]	; 9d84 <kmalloc_notzero+0xcc>
-    9cf0:	e5812008 	str	r2, [r1, #8]
-    9cf4:	e5911000 	ldr	r1, [r1]
-    9cf8:	e1520001 	cmp	r2, r1
-    9cfc:	8a000017 	bhi	9d60 <kmalloc_notzero+0xa8>
-    9d00:	e28dd00c 	add	sp, sp, #12
-    9d04:	e49df004 	pop	{pc}		; (ldr pc, [sp], #4)
-    9d08:	e59f3078 	ldr	r3, [pc, #120]	; 9d88 <kmalloc_notzero+0xd0>
-    9d0c:	e58d3000 	str	r3, [sp]
-    9d10:	e3a03041 	mov	r3, #65	; 0x41
-    9d14:	e59f2070 	ldr	r2, [pc, #112]	; 9d8c <kmalloc_notzero+0xd4>
-    9d18:	e59f1070 	ldr	r1, [pc, #112]	; 9d90 <kmalloc_notzero+0xd8>
-    9d1c:	e59f0070 	ldr	r0, [pc, #112]	; 9d94 <kmalloc_notzero+0xdc>
-    9d20:	ebfffd98 	bl	9388 <printk>
-    9d24:	ebfffea0 	bl	97ac <clean_reboot>
-    9d28:	e59f3068 	ldr	r3, [pc, #104]	; 9d98 <kmalloc_notzero+0xe0>
-    9d2c:	e58d3000 	str	r3, [sp]
-    9d30:	e3a03044 	mov	r3, #68	; 0x44
-    9d34:	e59f2050 	ldr	r2, [pc, #80]	; 9d8c <kmalloc_notzero+0xd4>
-    9d38:	e59f1050 	ldr	r1, [pc, #80]	; 9d90 <kmalloc_notzero+0xd8>
-    9d3c:	e59f0050 	ldr	r0, [pc, #80]	; 9d94 <kmalloc_notzero+0xdc>
-    9d40:	ebfffd90 	bl	9388 <printk>
-    9d44:	ebfffe98 	bl	97ac <clean_reboot>
-    9d48:	e3a03048 	mov	r3, #72	; 0x48
-    9d4c:	e59f2038 	ldr	r2, [pc, #56]	; 9d8c <kmalloc_notzero+0xd4>
-    9d50:	e59f1038 	ldr	r1, [pc, #56]	; 9d90 <kmalloc_notzero+0xd8>
-    9d54:	e59f0040 	ldr	r0, [pc, #64]	; 9d9c <kmalloc_notzero+0xe4>
-    9d58:	ebfffd8a 	bl	9388 <printk>
-    9d5c:	ebfffe92 	bl	97ac <clean_reboot>
-    9d60:	e0422001 	sub	r2, r2, r1
-    9d64:	e58d2004 	str	r2, [sp, #4]
-    9d68:	e58d3000 	str	r3, [sp]
-    9d6c:	e3a0304c 	mov	r3, #76	; 0x4c
-    9d70:	e59f2014 	ldr	r2, [pc, #20]	; 9d8c <kmalloc_notzero+0xd4>
-    9d74:	e59f1014 	ldr	r1, [pc, #20]	; 9d90 <kmalloc_notzero+0xd8>
-    9d78:	e59f0020 	ldr	r0, [pc, #32]	; 9da0 <kmalloc_notzero+0xe8>
-    9d7c:	ebfffd81 	bl	9388 <printk>
-    9d80:	ebfffe89 	bl	97ac <clean_reboot>
-    9d84:	0000ac30 	.word	0x0000ac30
-    9d88:	0000a9e0 	.word	0x0000a9e0
-    9d8c:	0000abd0 	.word	0x0000abd0
-    9d90:	0000a9a8 	.word	0x0000a9a8
-    9d94:	0000a1d8 	.word	0x0000a1d8
-    9d98:	0000aa78 	.word	0x0000aa78
-    9d9c:	0000aa90 	.word	0x0000aa90
-    9da0:	0000aabc 	.word	0x0000aabc
+00009c40 <using_staff_uart>:
+    9c40:	e12fff1e 	bx	lr
 
-00009da4 <kmalloc>:
-    9da4:	e92d4030 	push	{r4, r5, lr}
-    9da8:	e24dd00c 	sub	sp, sp, #12
-    9dac:	e2504000 	subs	r4, r0, #0
-    9db0:	0a000008 	beq	9dd8 <kmalloc+0x34>
-    9db4:	e1a00004 	mov	r0, r4
-    9db8:	ebffffbe 	bl	9cb8 <kmalloc_notzero>
-    9dbc:	e1a05000 	mov	r5, r0
-    9dc0:	e1a02004 	mov	r2, r4
-    9dc4:	e3a01000 	mov	r1, #0
-    9dc8:	ebfffd48 	bl	92f0 <memset>
-    9dcc:	e1a00005 	mov	r0, r5
-    9dd0:	e28dd00c 	add	sp, sp, #12
-    9dd4:	e8bd8030 	pop	{r4, r5, pc}
-    9dd8:	e59f3018 	ldr	r3, [pc, #24]	; 9df8 <kmalloc+0x54>
-    9ddc:	e58d3000 	str	r3, [sp]
-    9de0:	e3a03054 	mov	r3, #84	; 0x54
-    9de4:	e59f2010 	ldr	r2, [pc, #16]	; 9dfc <kmalloc+0x58>
-    9de8:	e59f1010 	ldr	r1, [pc, #16]	; 9e00 <kmalloc+0x5c>
-    9dec:	e59f0010 	ldr	r0, [pc, #16]	; 9e04 <kmalloc+0x60>
-    9df0:	ebfffd64 	bl	9388 <printk>
-    9df4:	ebfffe6c 	bl	97ac <clean_reboot>
-    9df8:	0000a9e0 	.word	0x0000a9e0
-    9dfc:	0000abe0 	.word	0x0000abe0
-    9e00:	0000a9a8 	.word	0x0000a9a8
-    9e04:	0000a1d8 	.word	0x0000a1d8
+00009c44 <kmalloc_heap_end>:
+    9c44:	e59f3004 	ldr	r3, [pc, #4]	; 9c50 <kmalloc_heap_end+0xc>
+    9c48:	e5930000 	ldr	r0, [r3]
+    9c4c:	e12fff1e 	bx	lr
+    9c50:	0000b110 	.word	0x0000b110
 
-00009e08 <kmalloc_aligned>:
-    9e08:	e52de004 	push	{lr}		; (str lr, [sp, #-4]!)
-    9e0c:	e24dd00c 	sub	sp, sp, #12
-    9e10:	e3500000 	cmp	r0, #0
-    9e14:	0a000014 	beq	9e6c <kmalloc_aligned+0x64>
-    9e18:	e2613000 	rsb	r3, r1, #0
-    9e1c:	e1d13003 	bics	r3, r1, r3
-    9e20:	1a000019 	bne	9e8c <kmalloc_aligned+0x84>
-    9e24:	e3510008 	cmp	r1, #8
-    9e28:	33a01008 	movcc	r1, #8
-    9e2c:	e59f30b8 	ldr	r3, [pc, #184]	; 9eec <kmalloc_aligned+0xe4>
-    9e30:	e5932008 	ldr	r2, [r3, #8]
-    9e34:	e2613000 	rsb	r3, r1, #0
-    9e38:	e1d1c003 	bics	ip, r1, r3
-    9e3c:	1a00001a 	bne	9eac <kmalloc_aligned+0xa4>
-    9e40:	e0822001 	add	r2, r2, r1
-    9e44:	e2422001 	sub	r2, r2, #1
-    9e48:	e0033002 	and	r3, r3, r2
-    9e4c:	e2411001 	sub	r1, r1, #1
-    9e50:	e1110003 	tst	r1, r3
-    9e54:	1a00001c 	bne	9ecc <kmalloc_aligned+0xc4>
-    9e58:	e59f208c 	ldr	r2, [pc, #140]	; 9eec <kmalloc_aligned+0xe4>
-    9e5c:	e5823008 	str	r3, [r2, #8]
-    9e60:	ebffffcf 	bl	9da4 <kmalloc>
-    9e64:	e28dd00c 	add	sp, sp, #12
-    9e68:	e49df004 	pop	{pc}		; (ldr pc, [sp], #4)
-    9e6c:	e59f307c 	ldr	r3, [pc, #124]	; 9ef0 <kmalloc_aligned+0xe8>
-    9e70:	e58d3000 	str	r3, [sp]
-    9e74:	e3a0305e 	mov	r3, #94	; 0x5e
-    9e78:	e59f2074 	ldr	r2, [pc, #116]	; 9ef4 <kmalloc_aligned+0xec>
-    9e7c:	e59f1074 	ldr	r1, [pc, #116]	; 9ef8 <kmalloc_aligned+0xf0>
-    9e80:	e59f0074 	ldr	r0, [pc, #116]	; 9efc <kmalloc_aligned+0xf4>
-    9e84:	ebfffd3f 	bl	9388 <printk>
-    9e88:	ebfffe47 	bl	97ac <clean_reboot>
-    9e8c:	e59f306c 	ldr	r3, [pc, #108]	; 9f00 <kmalloc_aligned+0xf8>
+00009c54 <kmalloc_heap_start>:
+    9c54:	e59f3004 	ldr	r3, [pc, #4]	; 9c60 <kmalloc_heap_start+0xc>
+    9c58:	e5930004 	ldr	r0, [r3, #4]
+    9c5c:	e12fff1e 	bx	lr
+    9c60:	0000b110 	.word	0x0000b110
+
+00009c64 <kmalloc_heap_ptr>:
+    9c64:	e59f3004 	ldr	r3, [pc, #4]	; 9c70 <kmalloc_heap_ptr+0xc>
+    9c68:	e5930008 	ldr	r0, [r3, #8]
+    9c6c:	e12fff1e 	bx	lr
+    9c70:	0000b110 	.word	0x0000b110
+
+00009c74 <kmalloc_init_set_start>:
+    9c74:	e92d4030 	push	{r4, r5, lr}
+    9c78:	e24dd00c 	sub	sp, sp, #12
+    9c7c:	e1a04000 	mov	r4, r0
+    9c80:	e1a05001 	mov	r5, r1
+    9c84:	ebfffefd 	bl	9880 <program_end>
+    9c88:	e1540000 	cmp	r4, r0
+    9c8c:	3a000010 	bcc	9cd4 <kmalloc_init_set_start+0x60>
+    9c90:	e3550000 	cmp	r5, #0
+    9c94:	0a000014 	beq	9cec <kmalloc_init_set_start+0x78>
+    9c98:	e59f30ac 	ldr	r3, [pc, #172]	; 9d4c <kmalloc_init_set_start+0xd8>
+    9c9c:	e5933004 	ldr	r3, [r3, #4]
+    9ca0:	e1530004 	cmp	r3, r4
+    9ca4:	8a000018 	bhi	9d0c <kmalloc_init_set_start+0x98>
+    9ca8:	e59f309c 	ldr	r3, [pc, #156]	; 9d4c <kmalloc_init_set_start+0xd8>
+    9cac:	e5933008 	ldr	r3, [r3, #8]
+    9cb0:	e1530004 	cmp	r3, r4
+    9cb4:	8a00001a 	bhi	9d24 <kmalloc_init_set_start+0xb0>
+    9cb8:	e59f308c 	ldr	r3, [pc, #140]	; 9d4c <kmalloc_init_set_start+0xd8>
+    9cbc:	e5834008 	str	r4, [r3, #8]
+    9cc0:	e5834004 	str	r4, [r3, #4]
+    9cc4:	e0844005 	add	r4, r4, r5
+    9cc8:	e5834000 	str	r4, [r3]
+    9ccc:	e28dd00c 	add	sp, sp, #12
+    9cd0:	e8bd8030 	pop	{r4, r5, pc}
+    9cd4:	e3a03030 	mov	r3, #48	; 0x30
+    9cd8:	e59f2070 	ldr	r2, [pc, #112]	; 9d50 <kmalloc_init_set_start+0xdc>
+    9cdc:	e59f1070 	ldr	r1, [pc, #112]	; 9d54 <kmalloc_init_set_start+0xe0>
+    9ce0:	e59f0070 	ldr	r0, [pc, #112]	; 9d58 <kmalloc_init_set_start+0xe4>
+    9ce4:	ebfffdd4 	bl	943c <printk>
+    9ce8:	ebfffedc 	bl	9860 <clean_reboot>
+    9cec:	e59f3068 	ldr	r3, [pc, #104]	; 9d5c <kmalloc_init_set_start+0xe8>
+    9cf0:	e58d3000 	str	r3, [sp]
+    9cf4:	e3a03032 	mov	r3, #50	; 0x32
+    9cf8:	e59f2050 	ldr	r2, [pc, #80]	; 9d50 <kmalloc_init_set_start+0xdc>
+    9cfc:	e59f1050 	ldr	r1, [pc, #80]	; 9d54 <kmalloc_init_set_start+0xe0>
+    9d00:	e59f0058 	ldr	r0, [pc, #88]	; 9d60 <kmalloc_init_set_start+0xec>
+    9d04:	ebfffdcc 	bl	943c <printk>
+    9d08:	ebfffed4 	bl	9860 <clean_reboot>
+    9d0c:	e3a03034 	mov	r3, #52	; 0x34
+    9d10:	e59f2038 	ldr	r2, [pc, #56]	; 9d50 <kmalloc_init_set_start+0xdc>
+    9d14:	e59f1038 	ldr	r1, [pc, #56]	; 9d54 <kmalloc_init_set_start+0xe0>
+    9d18:	e59f0044 	ldr	r0, [pc, #68]	; 9d64 <kmalloc_init_set_start+0xf0>
+    9d1c:	ebfffdc6 	bl	943c <printk>
+    9d20:	ebfffece 	bl	9860 <clean_reboot>
+    9d24:	e59f3020 	ldr	r3, [pc, #32]	; 9d4c <kmalloc_init_set_start+0xd8>
+    9d28:	e5933000 	ldr	r3, [r3]
+    9d2c:	e58d3004 	str	r3, [sp, #4]
+    9d30:	e58d4000 	str	r4, [sp]
+    9d34:	e3a03038 	mov	r3, #56	; 0x38
+    9d38:	e59f2010 	ldr	r2, [pc, #16]	; 9d50 <kmalloc_init_set_start+0xdc>
+    9d3c:	e59f1010 	ldr	r1, [pc, #16]	; 9d54 <kmalloc_init_set_start+0xe0>
+    9d40:	e59f0020 	ldr	r0, [pc, #32]	; 9d68 <kmalloc_init_set_start+0xf4>
+    9d44:	ebfffdbc 	bl	943c <printk>
+    9d48:	ebfffec4 	bl	9860 <clean_reboot>
+    9d4c:	0000b110 	.word	0x0000b110
+    9d50:	0000b098 	.word	0x0000b098
+    9d54:	0000ae88 	.word	0x0000ae88
+    9d58:	0000ae94 	.word	0x0000ae94
+    9d5c:	0000aebc 	.word	0x0000aebc
+    9d60:	0000a288 	.word	0x0000a288
+    9d64:	0000aec8 	.word	0x0000aec8
+    9d68:	0000af14 	.word	0x0000af14
+
+00009d6c <kmalloc_notzero>:
+    9d6c:	e52de004 	push	{lr}		; (str lr, [sp, #-4]!)
+    9d70:	e24dd00c 	sub	sp, sp, #12
+    9d74:	e3500000 	cmp	r0, #0
+    9d78:	0a00000f 	beq	9dbc <kmalloc_notzero+0x50>
+    9d7c:	e2800007 	add	r0, r0, #7
+    9d80:	e3c03007 	bic	r3, r0, #7
+    9d84:	e59f20ac 	ldr	r2, [pc, #172]	; 9e38 <kmalloc_notzero+0xcc>
+    9d88:	e5920008 	ldr	r0, [r2, #8]
+    9d8c:	e3100007 	tst	r0, #7
+    9d90:	1a000011 	bne	9ddc <kmalloc_notzero+0x70>
+    9d94:	e3500000 	cmp	r0, #0
+    9d98:	0a000017 	beq	9dfc <kmalloc_notzero+0x90>
+    9d9c:	e0802003 	add	r2, r0, r3
+    9da0:	e59f1090 	ldr	r1, [pc, #144]	; 9e38 <kmalloc_notzero+0xcc>
+    9da4:	e5812008 	str	r2, [r1, #8]
+    9da8:	e5911000 	ldr	r1, [r1]
+    9dac:	e1520001 	cmp	r2, r1
+    9db0:	8a000017 	bhi	9e14 <kmalloc_notzero+0xa8>
+    9db4:	e28dd00c 	add	sp, sp, #12
+    9db8:	e49df004 	pop	{pc}		; (ldr pc, [sp], #4)
+    9dbc:	e59f3078 	ldr	r3, [pc, #120]	; 9e3c <kmalloc_notzero+0xd0>
+    9dc0:	e58d3000 	str	r3, [sp]
+    9dc4:	e3a03041 	mov	r3, #65	; 0x41
+    9dc8:	e59f2070 	ldr	r2, [pc, #112]	; 9e40 <kmalloc_notzero+0xd4>
+    9dcc:	e59f1070 	ldr	r1, [pc, #112]	; 9e44 <kmalloc_notzero+0xd8>
+    9dd0:	e59f0070 	ldr	r0, [pc, #112]	; 9e48 <kmalloc_notzero+0xdc>
+    9dd4:	ebfffd98 	bl	943c <printk>
+    9dd8:	ebfffea0 	bl	9860 <clean_reboot>
+    9ddc:	e59f3068 	ldr	r3, [pc, #104]	; 9e4c <kmalloc_notzero+0xe0>
+    9de0:	e58d3000 	str	r3, [sp]
+    9de4:	e3a03044 	mov	r3, #68	; 0x44
+    9de8:	e59f2050 	ldr	r2, [pc, #80]	; 9e40 <kmalloc_notzero+0xd4>
+    9dec:	e59f1050 	ldr	r1, [pc, #80]	; 9e44 <kmalloc_notzero+0xd8>
+    9df0:	e59f0050 	ldr	r0, [pc, #80]	; 9e48 <kmalloc_notzero+0xdc>
+    9df4:	ebfffd90 	bl	943c <printk>
+    9df8:	ebfffe98 	bl	9860 <clean_reboot>
+    9dfc:	e3a03048 	mov	r3, #72	; 0x48
+    9e00:	e59f2038 	ldr	r2, [pc, #56]	; 9e40 <kmalloc_notzero+0xd4>
+    9e04:	e59f1038 	ldr	r1, [pc, #56]	; 9e44 <kmalloc_notzero+0xd8>
+    9e08:	e59f0040 	ldr	r0, [pc, #64]	; 9e50 <kmalloc_notzero+0xe4>
+    9e0c:	ebfffd8a 	bl	943c <printk>
+    9e10:	ebfffe92 	bl	9860 <clean_reboot>
+    9e14:	e0422001 	sub	r2, r2, r1
+    9e18:	e58d2004 	str	r2, [sp, #4]
+    9e1c:	e58d3000 	str	r3, [sp]
+    9e20:	e3a0304c 	mov	r3, #76	; 0x4c
+    9e24:	e59f2014 	ldr	r2, [pc, #20]	; 9e40 <kmalloc_notzero+0xd4>
+    9e28:	e59f1014 	ldr	r1, [pc, #20]	; 9e44 <kmalloc_notzero+0xd8>
+    9e2c:	e59f0020 	ldr	r0, [pc, #32]	; 9e54 <kmalloc_notzero+0xe8>
+    9e30:	ebfffd81 	bl	943c <printk>
+    9e34:	ebfffe89 	bl	9860 <clean_reboot>
+    9e38:	0000b110 	.word	0x0000b110
+    9e3c:	0000aec0 	.word	0x0000aec0
+    9e40:	0000b0b0 	.word	0x0000b0b0
+    9e44:	0000ae88 	.word	0x0000ae88
+    9e48:	0000a288 	.word	0x0000a288
+    9e4c:	0000af58 	.word	0x0000af58
+    9e50:	0000af70 	.word	0x0000af70
+    9e54:	0000af9c 	.word	0x0000af9c
+
+00009e58 <kmalloc>:
+    9e58:	e92d4030 	push	{r4, r5, lr}
+    9e5c:	e24dd00c 	sub	sp, sp, #12
+    9e60:	e2504000 	subs	r4, r0, #0
+    9e64:	0a000008 	beq	9e8c <kmalloc+0x34>
+    9e68:	e1a00004 	mov	r0, r4
+    9e6c:	ebffffbe 	bl	9d6c <kmalloc_notzero>
+    9e70:	e1a05000 	mov	r5, r0
+    9e74:	e1a02004 	mov	r2, r4
+    9e78:	e3a01000 	mov	r1, #0
+    9e7c:	ebfffd48 	bl	93a4 <memset>
+    9e80:	e1a00005 	mov	r0, r5
+    9e84:	e28dd00c 	add	sp, sp, #12
+    9e88:	e8bd8030 	pop	{r4, r5, pc}
+    9e8c:	e59f3018 	ldr	r3, [pc, #24]	; 9eac <kmalloc+0x54>
     9e90:	e58d3000 	str	r3, [sp]
-    9e94:	e3a0305f 	mov	r3, #95	; 0x5f
-    9e98:	e59f2054 	ldr	r2, [pc, #84]	; 9ef4 <kmalloc_aligned+0xec>
-    9e9c:	e59f1054 	ldr	r1, [pc, #84]	; 9ef8 <kmalloc_aligned+0xf0>
-    9ea0:	e59f005c 	ldr	r0, [pc, #92]	; 9f04 <kmalloc_aligned+0xfc>
-    9ea4:	ebfffd37 	bl	9388 <printk>
-    9ea8:	ebfffe3f 	bl	97ac <clean_reboot>
-    9eac:	e59f3054 	ldr	r3, [pc, #84]	; 9f08 <kmalloc_aligned+0x100>
-    9eb0:	e58d3000 	str	r3, [sp]
-    9eb4:	e3a03011 	mov	r3, #17
-    9eb8:	e59f204c 	ldr	r2, [pc, #76]	; 9f0c <kmalloc_aligned+0x104>
-    9ebc:	e59f1034 	ldr	r1, [pc, #52]	; 9ef8 <kmalloc_aligned+0xf0>
-    9ec0:	e59f0034 	ldr	r0, [pc, #52]	; 9efc <kmalloc_aligned+0xf4>
-    9ec4:	ebfffd2f 	bl	9388 <printk>
-    9ec8:	ebfffe37 	bl	97ac <clean_reboot>
-    9ecc:	e59f303c 	ldr	r3, [pc, #60]	; 9f10 <kmalloc_aligned+0x108>
-    9ed0:	e58d3000 	str	r3, [sp]
-    9ed4:	e3a03066 	mov	r3, #102	; 0x66
-    9ed8:	e59f2014 	ldr	r2, [pc, #20]	; 9ef4 <kmalloc_aligned+0xec>
-    9edc:	e59f1014 	ldr	r1, [pc, #20]	; 9ef8 <kmalloc_aligned+0xf0>
-    9ee0:	e59f002c 	ldr	r0, [pc, #44]	; 9f14 <kmalloc_aligned+0x10c>
-    9ee4:	ebfffd27 	bl	9388 <printk>
-    9ee8:	ebfffe2f 	bl	97ac <clean_reboot>
-    9eec:	0000ac30 	.word	0x0000ac30
-    9ef0:	0000a9e0 	.word	0x0000a9e0
-    9ef4:	0000abe8 	.word	0x0000abe8
-    9ef8:	0000a9a8 	.word	0x0000a9a8
-    9efc:	0000a1d8 	.word	0x0000a1d8
-    9f00:	0000ab44 	.word	0x0000ab44
-    9f04:	0000ab04 	.word	0x0000ab04
-    9f08:	0000ab58 	.word	0x0000ab58
-    9f0c:	0000abf8 	.word	0x0000abf8
-    9f10:	0000ab9c 	.word	0x0000ab9c
-    9f14:	0000ab64 	.word	0x0000ab64
+    9e94:	e3a03054 	mov	r3, #84	; 0x54
+    9e98:	e59f2010 	ldr	r2, [pc, #16]	; 9eb0 <kmalloc+0x58>
+    9e9c:	e59f1010 	ldr	r1, [pc, #16]	; 9eb4 <kmalloc+0x5c>
+    9ea0:	e59f0010 	ldr	r0, [pc, #16]	; 9eb8 <kmalloc+0x60>
+    9ea4:	ebfffd64 	bl	943c <printk>
+    9ea8:	ebfffe6c 	bl	9860 <clean_reboot>
+    9eac:	0000aec0 	.word	0x0000aec0
+    9eb0:	0000b0c0 	.word	0x0000b0c0
+    9eb4:	0000ae88 	.word	0x0000ae88
+    9eb8:	0000a288 	.word	0x0000a288
 
-00009f18 <kfree_all>:
-    9f18:	e59f3008 	ldr	r3, [pc, #8]	; 9f28 <kfree_all+0x10>
-    9f1c:	e5932004 	ldr	r2, [r3, #4]
-    9f20:	e5832008 	str	r2, [r3, #8]
-    9f24:	e12fff1e 	bx	lr
-    9f28:	0000ac30 	.word	0x0000ac30
+00009ebc <kmalloc_aligned>:
+    9ebc:	e52de004 	push	{lr}		; (str lr, [sp, #-4]!)
+    9ec0:	e24dd00c 	sub	sp, sp, #12
+    9ec4:	e3500000 	cmp	r0, #0
+    9ec8:	0a000014 	beq	9f20 <kmalloc_aligned+0x64>
+    9ecc:	e2613000 	rsb	r3, r1, #0
+    9ed0:	e1d13003 	bics	r3, r1, r3
+    9ed4:	1a000019 	bne	9f40 <kmalloc_aligned+0x84>
+    9ed8:	e3510008 	cmp	r1, #8
+    9edc:	33a01008 	movcc	r1, #8
+    9ee0:	e59f30b8 	ldr	r3, [pc, #184]	; 9fa0 <kmalloc_aligned+0xe4>
+    9ee4:	e5932008 	ldr	r2, [r3, #8]
+    9ee8:	e2613000 	rsb	r3, r1, #0
+    9eec:	e1d1c003 	bics	ip, r1, r3
+    9ef0:	1a00001a 	bne	9f60 <kmalloc_aligned+0xa4>
+    9ef4:	e0822001 	add	r2, r2, r1
+    9ef8:	e2422001 	sub	r2, r2, #1
+    9efc:	e0033002 	and	r3, r3, r2
+    9f00:	e2411001 	sub	r1, r1, #1
+    9f04:	e1110003 	tst	r1, r3
+    9f08:	1a00001c 	bne	9f80 <kmalloc_aligned+0xc4>
+    9f0c:	e59f208c 	ldr	r2, [pc, #140]	; 9fa0 <kmalloc_aligned+0xe4>
+    9f10:	e5823008 	str	r3, [r2, #8]
+    9f14:	ebffffcf 	bl	9e58 <kmalloc>
+    9f18:	e28dd00c 	add	sp, sp, #12
+    9f1c:	e49df004 	pop	{pc}		; (ldr pc, [sp], #4)
+    9f20:	e59f307c 	ldr	r3, [pc, #124]	; 9fa4 <kmalloc_aligned+0xe8>
+    9f24:	e58d3000 	str	r3, [sp]
+    9f28:	e3a0305e 	mov	r3, #94	; 0x5e
+    9f2c:	e59f2074 	ldr	r2, [pc, #116]	; 9fa8 <kmalloc_aligned+0xec>
+    9f30:	e59f1074 	ldr	r1, [pc, #116]	; 9fac <kmalloc_aligned+0xf0>
+    9f34:	e59f0074 	ldr	r0, [pc, #116]	; 9fb0 <kmalloc_aligned+0xf4>
+    9f38:	ebfffd3f 	bl	943c <printk>
+    9f3c:	ebfffe47 	bl	9860 <clean_reboot>
+    9f40:	e59f306c 	ldr	r3, [pc, #108]	; 9fb4 <kmalloc_aligned+0xf8>
+    9f44:	e58d3000 	str	r3, [sp]
+    9f48:	e3a0305f 	mov	r3, #95	; 0x5f
+    9f4c:	e59f2054 	ldr	r2, [pc, #84]	; 9fa8 <kmalloc_aligned+0xec>
+    9f50:	e59f1054 	ldr	r1, [pc, #84]	; 9fac <kmalloc_aligned+0xf0>
+    9f54:	e59f005c 	ldr	r0, [pc, #92]	; 9fb8 <kmalloc_aligned+0xfc>
+    9f58:	ebfffd37 	bl	943c <printk>
+    9f5c:	ebfffe3f 	bl	9860 <clean_reboot>
+    9f60:	e59f3054 	ldr	r3, [pc, #84]	; 9fbc <kmalloc_aligned+0x100>
+    9f64:	e58d3000 	str	r3, [sp]
+    9f68:	e3a03011 	mov	r3, #17
+    9f6c:	e59f204c 	ldr	r2, [pc, #76]	; 9fc0 <kmalloc_aligned+0x104>
+    9f70:	e59f1034 	ldr	r1, [pc, #52]	; 9fac <kmalloc_aligned+0xf0>
+    9f74:	e59f0034 	ldr	r0, [pc, #52]	; 9fb0 <kmalloc_aligned+0xf4>
+    9f78:	ebfffd2f 	bl	943c <printk>
+    9f7c:	ebfffe37 	bl	9860 <clean_reboot>
+    9f80:	e59f303c 	ldr	r3, [pc, #60]	; 9fc4 <kmalloc_aligned+0x108>
+    9f84:	e58d3000 	str	r3, [sp]
+    9f88:	e3a03066 	mov	r3, #102	; 0x66
+    9f8c:	e59f2014 	ldr	r2, [pc, #20]	; 9fa8 <kmalloc_aligned+0xec>
+    9f90:	e59f1014 	ldr	r1, [pc, #20]	; 9fac <kmalloc_aligned+0xf0>
+    9f94:	e59f002c 	ldr	r0, [pc, #44]	; 9fc8 <kmalloc_aligned+0x10c>
+    9f98:	ebfffd27 	bl	943c <printk>
+    9f9c:	ebfffe2f 	bl	9860 <clean_reboot>
+    9fa0:	0000b110 	.word	0x0000b110
+    9fa4:	0000aec0 	.word	0x0000aec0
+    9fa8:	0000b0c8 	.word	0x0000b0c8
+    9fac:	0000ae88 	.word	0x0000ae88
+    9fb0:	0000a288 	.word	0x0000a288
+    9fb4:	0000b024 	.word	0x0000b024
+    9fb8:	0000afe4 	.word	0x0000afe4
+    9fbc:	0000b038 	.word	0x0000b038
+    9fc0:	0000b0d8 	.word	0x0000b0d8
+    9fc4:	0000b07c 	.word	0x0000b07c
+    9fc8:	0000b044 	.word	0x0000b044
 
-00009f2c <gpio_set_function>:
-    9f2c:	e350002f 	cmp	r0, #47	; 0x2f
-    9f30:	1350001f 	cmpne	r0, #31
-    9f34:	812fff1e 	bxhi	lr
-    9f38:	e92d4070 	push	{r4, r5, r6, lr}
-    9f3c:	e1a05001 	mov	r5, r1
-    9f40:	e3d13007 	bics	r3, r1, #7
-    9f44:	18bd8070 	popne	{r4, r5, r6, pc}
-    9f48:	e59f3040 	ldr	r3, [pc, #64]	; 9f90 <gpio_set_function+0x64>
-    9f4c:	e0832093 	umull	r2, r3, r3, r0
-    9f50:	e1a031a3 	lsr	r3, r3, #3
-    9f54:	e1a02003 	mov	r2, r3
-    9f58:	e0833103 	add	r3, r3, r3, lsl #2
-    9f5c:	e0403083 	sub	r3, r0, r3, lsl #1
-    9f60:	e0834083 	add	r4, r3, r3, lsl #1
-    9f64:	e2820302 	add	r0, r2, #134217728	; 0x8000000
-    9f68:	e2800702 	add	r0, r0, #524288	; 0x80000
-    9f6c:	e1a06100 	lsl	r6, r0, #2
-    9f70:	e1a00006 	mov	r0, r6
-    9f74:	ebfff82c 	bl	802c <GET32>
-    9f78:	e3a01007 	mov	r1, #7
-    9f7c:	e1c01411 	bic	r1, r0, r1, lsl r4
-    9f80:	e1811415 	orr	r1, r1, r5, lsl r4
-    9f84:	e1a00006 	mov	r0, r6
-    9f88:	ebfff825 	bl	8024 <PUT32>
-    9f8c:	e8bd8070 	pop	{r4, r5, r6, pc}
-    9f90:	cccccccd 	.word	0xcccccccd
+00009fcc <kfree_all>:
+    9fcc:	e59f3008 	ldr	r3, [pc, #8]	; 9fdc <kfree_all+0x10>
+    9fd0:	e5932004 	ldr	r2, [r3, #4]
+    9fd4:	e5832008 	str	r2, [r3, #8]
+    9fd8:	e12fff1e 	bx	lr
+    9fdc:	0000b110 	.word	0x0000b110
 
-00009f94 <gpio_set_output>:
-    9f94:	e92d4010 	push	{r4, lr}
-    9f98:	e3a01001 	mov	r1, #1
-    9f9c:	ebffffe2 	bl	9f2c <gpio_set_function>
-    9fa0:	e8bd8010 	pop	{r4, pc}
+00009fe0 <gpio_set_function>:
+    9fe0:	e350002f 	cmp	r0, #47	; 0x2f
+    9fe4:	1350001f 	cmpne	r0, #31
+    9fe8:	812fff1e 	bxhi	lr
+    9fec:	e92d4070 	push	{r4, r5, r6, lr}
+    9ff0:	e1a05001 	mov	r5, r1
+    9ff4:	e3d13007 	bics	r3, r1, #7
+    9ff8:	18bd8070 	popne	{r4, r5, r6, pc}
+    9ffc:	e59f3040 	ldr	r3, [pc, #64]	; a044 <gpio_set_function+0x64>
+    a000:	e0832093 	umull	r2, r3, r3, r0
+    a004:	e1a031a3 	lsr	r3, r3, #3
+    a008:	e1a02003 	mov	r2, r3
+    a00c:	e0833103 	add	r3, r3, r3, lsl #2
+    a010:	e0403083 	sub	r3, r0, r3, lsl #1
+    a014:	e0834083 	add	r4, r3, r3, lsl #1
+    a018:	e2820302 	add	r0, r2, #134217728	; 0x8000000
+    a01c:	e2800702 	add	r0, r0, #524288	; 0x80000
+    a020:	e1a06100 	lsl	r6, r0, #2
+    a024:	e1a00006 	mov	r0, r6
+    a028:	ebfff7ff 	bl	802c <GET32>
+    a02c:	e3a01007 	mov	r1, #7
+    a030:	e1c01411 	bic	r1, r0, r1, lsl r4
+    a034:	e1811415 	orr	r1, r1, r5, lsl r4
+    a038:	e1a00006 	mov	r0, r6
+    a03c:	ebfff7f8 	bl	8024 <PUT32>
+    a040:	e8bd8070 	pop	{r4, r5, r6, pc}
+    a044:	cccccccd 	.word	0xcccccccd
 
-00009fa4 <gpio_set_on>:
-    9fa4:	e92d4010 	push	{r4, lr}
-    9fa8:	e350002f 	cmp	r0, #47	; 0x2f
-    9fac:	0a000006 	beq	9fcc <gpio_set_on+0x28>
-    9fb0:	e350001f 	cmp	r0, #31
-    9fb4:	88bd8010 	pophi	{r4, pc}
-    9fb8:	e3a01001 	mov	r1, #1
-    9fbc:	e1a01011 	lsl	r1, r1, r0
-    9fc0:	e59f001c 	ldr	r0, [pc, #28]	; 9fe4 <gpio_set_on+0x40>
-    9fc4:	ebfff816 	bl	8024 <PUT32>
-    9fc8:	e8bd8010 	pop	{r4, pc}
-    9fcc:	e200001f 	and	r0, r0, #31
-    9fd0:	e3a01001 	mov	r1, #1
-    9fd4:	e1a01011 	lsl	r1, r1, r0
-    9fd8:	e59f0008 	ldr	r0, [pc, #8]	; 9fe8 <gpio_set_on+0x44>
-    9fdc:	ebfff810 	bl	8024 <PUT32>
-    9fe0:	e8bd8010 	pop	{r4, pc}
-    9fe4:	2020001c 	.word	0x2020001c
-    9fe8:	20200020 	.word	0x20200020
-
-00009fec <gpio_set_off>:
-    9fec:	e92d4010 	push	{r4, lr}
-    9ff0:	e350002f 	cmp	r0, #47	; 0x2f
-    9ff4:	0a000006 	beq	a014 <gpio_set_off+0x28>
-    9ff8:	e350001f 	cmp	r0, #31
-    9ffc:	88bd8010 	pophi	{r4, pc}
-    a000:	e3a01001 	mov	r1, #1
-    a004:	e1a01011 	lsl	r1, r1, r0
-    a008:	e59f001c 	ldr	r0, [pc, #28]	; a02c <gpio_set_off+0x40>
-    a00c:	ebfff804 	bl	8024 <PUT32>
-    a010:	e8bd8010 	pop	{r4, pc}
-    a014:	e200001f 	and	r0, r0, #31
-    a018:	e3a01001 	mov	r1, #1
-    a01c:	e1a01011 	lsl	r1, r1, r0
-    a020:	e59f0008 	ldr	r0, [pc, #8]	; a030 <gpio_set_off+0x44>
-    a024:	ebfff7fe 	bl	8024 <PUT32>
-    a028:	e8bd8010 	pop	{r4, pc}
-    a02c:	20200028 	.word	0x20200028
-    a030:	2020002c 	.word	0x2020002c
-
-0000a034 <gpio_set_input>:
-    a034:	e92d4010 	push	{r4, lr}
-    a038:	e3a01000 	mov	r1, #0
-    a03c:	ebffffba 	bl	9f2c <gpio_set_function>
-    a040:	e8bd8010 	pop	{r4, pc}
-
-0000a044 <gpio_write>:
-    a044:	e92d4010 	push	{r4, lr}
-    a048:	e3510000 	cmp	r1, #0
-    a04c:	0a000001 	beq	a058 <gpio_write+0x14>
-    a050:	ebffffd3 	bl	9fa4 <gpio_set_on>
+0000a048 <gpio_set_output>:
+    a048:	e92d4010 	push	{r4, lr}
+    a04c:	e3a01001 	mov	r1, #1
+    a050:	ebffffe2 	bl	9fe0 <gpio_set_function>
     a054:	e8bd8010 	pop	{r4, pc}
-    a058:	ebffffe3 	bl	9fec <gpio_set_off>
-    a05c:	e8bd8010 	pop	{r4, pc}
 
-0000a060 <gpio_read>:
-    a060:	e350001f 	cmp	r0, #31
-    a064:	8a000006 	bhi	a084 <gpio_read+0x24>
-    a068:	e92d4010 	push	{r4, lr}
-    a06c:	e1a04000 	mov	r4, r0
-    a070:	e59f0014 	ldr	r0, [pc, #20]	; a08c <gpio_read+0x2c>
-    a074:	ebfff7ec 	bl	802c <GET32>
-    a078:	e1a00430 	lsr	r0, r0, r4
-    a07c:	e2000001 	and	r0, r0, #1
-    a080:	e8bd8010 	pop	{r4, pc}
-    a084:	e3e00000 	mvn	r0, #0
-    a088:	e12fff1e 	bx	lr
-    a08c:	20200034 	.word	0x20200034
+0000a058 <gpio_set_on>:
+    a058:	e92d4010 	push	{r4, lr}
+    a05c:	e350002f 	cmp	r0, #47	; 0x2f
+    a060:	0a000006 	beq	a080 <gpio_set_on+0x28>
+    a064:	e350001f 	cmp	r0, #31
+    a068:	88bd8010 	pophi	{r4, pc}
+    a06c:	e3a01001 	mov	r1, #1
+    a070:	e1a01011 	lsl	r1, r1, r0
+    a074:	e59f001c 	ldr	r0, [pc, #28]	; a098 <gpio_set_on+0x40>
+    a078:	ebfff7e9 	bl	8024 <PUT32>
+    a07c:	e8bd8010 	pop	{r4, pc}
+    a080:	e200001f 	and	r0, r0, #31
+    a084:	e3a01001 	mov	r1, #1
+    a088:	e1a01011 	lsl	r1, r1, r0
+    a08c:	e59f0008 	ldr	r0, [pc, #8]	; a09c <gpio_set_on+0x44>
+    a090:	ebfff7e3 	bl	8024 <PUT32>
+    a094:	e8bd8010 	pop	{r4, pc}
+    a098:	2020001c 	.word	0x2020001c
+    a09c:	20200020 	.word	0x20200020
 
-0000a090 <using_staff_gpio>:
-    a090:	e12fff1e 	bx	lr
+0000a0a0 <gpio_set_off>:
+    a0a0:	e92d4010 	push	{r4, lr}
+    a0a4:	e350002f 	cmp	r0, #47	; 0x2f
+    a0a8:	0a000006 	beq	a0c8 <gpio_set_off+0x28>
+    a0ac:	e350001f 	cmp	r0, #31
+    a0b0:	88bd8010 	pophi	{r4, pc}
+    a0b4:	e3a01001 	mov	r1, #1
+    a0b8:	e1a01011 	lsl	r1, r1, r0
+    a0bc:	e59f001c 	ldr	r0, [pc, #28]	; a0e0 <gpio_set_off+0x40>
+    a0c0:	ebfff7d7 	bl	8024 <PUT32>
+    a0c4:	e8bd8010 	pop	{r4, pc}
+    a0c8:	e200001f 	and	r0, r0, #31
+    a0cc:	e3a01001 	mov	r1, #1
+    a0d0:	e1a01011 	lsl	r1, r1, r0
+    a0d4:	e59f0008 	ldr	r0, [pc, #8]	; a0e4 <gpio_set_off+0x44>
+    a0d8:	ebfff7d1 	bl	8024 <PUT32>
+    a0dc:	e8bd8010 	pop	{r4, pc}
+    a0e0:	20200028 	.word	0x20200028
+    a0e4:	2020002c 	.word	0x2020002c
 
-0000a094 <putk>:
-    a094:	e92d4010 	push	{r4, lr}
-    a098:	e1a04000 	mov	r4, r0
-    a09c:	ea000003 	b	a0b0 <putk+0x1c>
-    a0a0:	e59f301c 	ldr	r3, [pc, #28]	; a0c4 <putk+0x30>
-    a0a4:	e5933000 	ldr	r3, [r3]
-    a0a8:	e12fff33 	blx	r3
-    a0ac:	e2844001 	add	r4, r4, #1
-    a0b0:	e5d40000 	ldrb	r0, [r4]
-    a0b4:	e3500000 	cmp	r0, #0
-    a0b8:	1afffff8 	bne	a0a0 <putk+0xc>
-    a0bc:	e3a00001 	mov	r0, #1
-    a0c0:	e8bd8010 	pop	{r4, pc}
-    a0c4:	0000ac04 	.word	0x0000ac04
+0000a0e8 <gpio_set_input>:
+    a0e8:	e92d4010 	push	{r4, lr}
+    a0ec:	e3a01000 	mov	r1, #0
+    a0f0:	ebffffba 	bl	9fe0 <gpio_set_function>
+    a0f4:	e8bd8010 	pop	{r4, pc}
 
-0000a0c8 <dev_barrier>:
-    a0c8:	ea000002 	b	a0d8 <dsb>
+0000a0f8 <gpio_write>:
+    a0f8:	e92d4010 	push	{r4, lr}
+    a0fc:	e3510000 	cmp	r1, #0
+    a100:	0a000001 	beq	a10c <gpio_write+0x14>
+    a104:	ebffffd3 	bl	a058 <gpio_set_on>
+    a108:	e8bd8010 	pop	{r4, pc}
+    a10c:	ebffffe3 	bl	a0a0 <gpio_set_off>
+    a110:	e8bd8010 	pop	{r4, pc}
 
-0000a0cc <dmb>:
-    a0cc:	e3a00000 	mov	r0, #0
-    a0d0:	ee070fba 	mcr	15, 0, r0, cr7, cr10, {5}
-    a0d4:	e12fff1e 	bx	lr
+0000a114 <gpio_read>:
+    a114:	e350001f 	cmp	r0, #31
+    a118:	8a000006 	bhi	a138 <gpio_read+0x24>
+    a11c:	e92d4010 	push	{r4, lr}
+    a120:	e1a04000 	mov	r4, r0
+    a124:	e59f0014 	ldr	r0, [pc, #20]	; a140 <gpio_read+0x2c>
+    a128:	ebfff7bf 	bl	802c <GET32>
+    a12c:	e1a00430 	lsr	r0, r0, r4
+    a130:	e2000001 	and	r0, r0, #1
+    a134:	e8bd8010 	pop	{r4, pc}
+    a138:	e3e00000 	mvn	r0, #0
+    a13c:	e12fff1e 	bx	lr
+    a140:	20200034 	.word	0x20200034
 
-0000a0d8 <dsb>:
-    a0d8:	ee070f9a 	mcr	15, 0, r0, cr7, cr10, {4}
-    a0dc:	e12fff1e 	bx	lr
+0000a144 <using_staff_gpio>:
+    a144:	e12fff1e 	bx	lr
 
-0000a0e0 <rpi_wait>:
-    a0e0:	e12fff1e 	bx	lr
+0000a148 <putk>:
+    a148:	e92d4010 	push	{r4, lr}
+    a14c:	e1a04000 	mov	r4, r0
+    a150:	ea000003 	b	a164 <putk+0x1c>
+    a154:	e59f301c 	ldr	r3, [pc, #28]	; a178 <putk+0x30>
+    a158:	e5933000 	ldr	r3, [r3]
+    a15c:	e12fff33 	blx	r3
+    a160:	e2844001 	add	r4, r4, #1
+    a164:	e5d40000 	ldrb	r0, [r4]
+    a168:	e3500000 	cmp	r0, #0
+    a16c:	1afffff8 	bne	a154 <putk+0xc>
+    a170:	e3a00001 	mov	r0, #1
+    a174:	e8bd8010 	pop	{r4, pc}
+    a178:	0000b0e4 	.word	0x0000b0e4
 
-0000a0e4 <__code_end__>:
-    a0e4:	00000000 	andeq	r0, r0, r0
+0000a17c <dev_barrier>:
+    a17c:	ea000002 	b	a18c <dsb>
+
+0000a180 <dmb>:
+    a180:	e3a00000 	mov	r0, #0
+    a184:	ee070fba 	mcr	15, 0, r0, cr7, cr10, {5}
+    a188:	e12fff1e 	bx	lr
+
+0000a18c <dsb>:
+    a18c:	ee070f9a 	mcr	15, 0, r0, cr7, cr10, {4}
+    a190:	e12fff1e 	bx	lr
+
+0000a194 <rpi_wait>:
+    a194:	e12fff1e 	bx	lr

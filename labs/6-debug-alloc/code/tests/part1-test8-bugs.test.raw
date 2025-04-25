@@ -1,0 +1,17 @@
+DEBUG:FOUND: </dev/ttyUSB0>
+DEBUG:pi-install: tty-usb=</dev/ttyUSB0> program=<./tests/part1-test8-bugs.bin>: about to boot
+BOOT:simple_boot: sending 12596 bytes, crc32=9ec5b02e
+BOOT:waiting for a start
+BOOT:bootloader: Done.
+redzone checking: init
+test8: incorrectly allocated
+TRACE:notmain:corrupting [0x101f7c] at offset 1 [0x101f7d]
+TRACE:ck_heap_errors:going to check heap
+TRACE:mem_check:ERROR:Allocated block 1 [0x101f7c] corrupted at offset 1
+TRACE:hdr_print:	logical block id=1, [addr=0x101f7c] nbytes=1
+TRACE:hdr_print:	Block allocated at: tests/part1-test8-bugs.c:notmain:9
+TRACE:ck_heap_errors:checked 1 blocks, detected 1 errors
+TRACE:notmain:SUCCESS found error
+DONE!!!
+
+BOOT: bootloader: pi exited.  cleaning up

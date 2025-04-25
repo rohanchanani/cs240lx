@@ -3,16 +3,12 @@
 #include "ckalloc.h"
 
 void notmain(void) {
-    printk("test4: use after free\n");
+    printk("test8: incorrectly allocated\n");
 
     enum { N = 6 };
-    int *twelve = ckalloc(4*12);
-    for (int i=0; i<12; i++) {
-    	twelve[i] = i;
-	assert(!ck_heap_errors());
-    }
-    trace("corrupting [%p] at offset %d [%p]\n", twelve, -4, &twelve[-1]);
-    twelve[-1] = -1;
+    uint32_t *small_int = ckalloc(1);
+    trace("corrupting [%p] at offset %d [%p]\n", small_int, 1, ((char *)small_int) + 1);
+    *small_int = 0xdeadbeef;
     if(ck_heap_errors() != 1)
         panic("invalid error count!\n");
     else
