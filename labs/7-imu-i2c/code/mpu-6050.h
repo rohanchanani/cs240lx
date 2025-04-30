@@ -1,7 +1,7 @@
 #ifndef __MPU_6050_H__
 #define __MPU_6050_H__
 
-#include "i2c.h"
+#include "my_i2c.h"
 #include "bit-support.h"
 #include <limits.h>
 

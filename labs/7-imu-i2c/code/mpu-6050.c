@@ -76,6 +76,7 @@ int imu_rd_n(uint8_t addr, uint8_t base_reg, uint8_t *v, uint32_t n) {
 // IMU + accel register map
 enum {
     // p6, p14
+    ALL_CONFIG = 0x1a,
     accel_config_reg = 0x1c,
     accel_off = 3,
 
@@ -122,8 +123,7 @@ imu_xyz_t accel_scale(accel_t *h, imu_xyz_t xyz) {
 // pull the reading into a circular buffer
 // (similar to device lab).
 int accel_has_data(const accel_t *h) {
-    todo("check that have data");
-    return 1;
+    return imu_rd(h->addr, INT_STATUS) & 1;
 }
 
 
@@ -133,7 +133,7 @@ int accel_has_data(const accel_t *h) {
 // i'd suggest playing w/ gdb or small C programs to see that what
 // C does matches your intuition.
 static short mg_raw(uint8_t lo, uint8_t hi) {
-    todo("combine both bytes (make sure sign extended)");
+    return (short) ((hi << 8) | lo);
 }
 
 // sanity testing code.
@@ -170,10 +170,14 @@ accel_t mpu6050_accel_init(uint8_t addr, unsigned accel_g) {
     test_mg(-1000, 0xbf, 0xf7, 2);
 
     // initialized your accel to 2g (accel_confi_reg)
-    todo("setup accel with 2g");
+    uint8_t config = imu_rd(addr, accel_config_reg);
+    config = bits_set(config, 3, 4, accel_g);
+    imu_wr(addr, accel_config_reg, config);
+    imu_wr(addr, ALL_CONFIG, 0);
+
 
     output("accel_config_reg=%b\n", imu_rd(addr, accel_config_reg));
-    return (accel_t) { .addr = addr, .g = g, .hz = 20 };
+    return (accel_t) { .addr = addr, .g = g, .hz = 260 };
 }
 
 // hard reset: recall --- for all external devices connected to 3v or 
@@ -187,22 +191,30 @@ void mpu6050_reset(uint8_t addr) {
 
     // page 41: to reset device: set bit 7 = 1 in register
     // PWR_MGMT_1 (register 0x6b)
-    todo("reset device");
+    uint8_t pwr_mgmt = imu_rd(addr, PWR_MGMT_1);
+    pwr_mgmt = bit_set(pwr_mgmt, 7);
+    imu_wr(addr, PWR_MGMT_1, pwr_mgmt); 
 
     // XXX: we should read different registers and see that they
     // went back to startup.
-
+    
     // give time to shutdown, spin up.
     delay_ms(100);
+    assert(!(imu_rd(addr, PWR_MGMT_1) & (1<<7)));
+    assert(!(imu_rd(addr, USER_CTRL)));
 
     if(bit_is_on(imu_rd(addr, PWR_MGMT_1), 6))
         output("device booted up in sleep mode!\n");
 
     // clear sleep mode: (PWR_MGMT_1)
-    // if you do *NOT* do this, then the device we have does not work.
+    // if you do *NOT* do this, then thpoe device we have does not work.
     // according to my reading of the data sheet, the value of 0x6b should
     // be 0 after reset.  so i don't get this.
-    todo("clear sleep mode");
+    uint8_t sleep = imu_rd(addr, PWR_MGMT_1);
+    imu_wr(addr, PWR_MGMT_1, bits_set(sleep, 6, 6, 0));
+
+    if(bit_is_on(imu_rd(addr, PWR_MGMT_1), 6))
+        output("device still in sleep mode!\n");
 
     delay_ms(100);
 
@@ -212,7 +224,7 @@ void mpu6050_reset(uint8_t addr) {
     //   - fifo
     // not sure if redundant after device reset --- datasheet
     // unclear --- so we do to be sure.
-    todo("reset all these");
+    imu_wr(addr, USER_CTRL, 7);
 
     delay_ms(100);
 
@@ -220,7 +232,9 @@ void mpu6050_reset(uint8_t addr) {
     // (INT_ENABLE) after you config (p27):
     // - latch to be held high until cleared;
     // - read to clear it.
-    todo("enable IMU interrupts so you can tell that data is ready");
+    imu_wr(addr, INT_ENABLE, 1);
+    assert(imu_rd(addr, INT_ENABLE) & 1);
+    trace("RESET SUCCESSFULLY\n");
 }
 
 // block until there is data and then return it (raw)
@@ -260,7 +274,11 @@ imu_xyz_t accel_rd(const accel_t *h) {
     //  - if this doesn't work, read regs one at a time.
     //  - you'll have to comine the two 8-bit unsigned
     //    regs into a signed 16 bit number using <mg_raw>
-    todo("implement burst reads and return as unscaled x,y,z");
+    uint8_t outs[6];
+    imu_rd_n(addr, ACCEL_XOUT_H, outs, 6);
+    x = mg_raw(outs[1], outs[0]);
+    y = mg_raw(outs[3], outs[2]);
+    z = mg_raw(outs[5], outs[4]);
     
     return xyz_mk(x,y,z);
 }
@@ -360,14 +378,14 @@ gyro_t mpu6050_gyro_init(uint8_t addr, unsigned gyro_dps) {
     }
 
     // you'll need to set CONFIG (p13) and GYRO_CONFIG (p14)
-    todo("initialize the gyro");
-    return (gyro_t) { .addr = addr, .dps = dps,  };
+    imu_wr(addr, CONFIG, 0);
+    imu_wr(addr, GYRO_CONFIG, (gyro_dps << 3));
+    return (gyro_t) { .addr = addr, .dps = dps, .hz = 256 };
 }
 
 // use int or fifo to tell when data.
 int gyro_has_data(const gyro_t *h) {
-    todo("implement this");
-    return 1;
+    return imu_rd(h->addr, INT_STATUS) & 1;
 }
 
 // return a single raw gyro reading.
@@ -380,9 +398,14 @@ imu_xyz_t gyro_rd(const gyro_t *h) {
     while(!gyro_has_data(h))
         ;
 
-    int x=0,y=0,z=00;
+    int x=0,y=0,z=0;
 
     // you'll need to combine the 8-bit regs into a 16-bit using <mg_raw>
-    todo("implement this");
+    uint8_t outs[6];
+    imu_rd_n(addr, GYRO_XOUT_H, outs, 6);
+    x = mg_raw(outs[1], outs[0]);
+    y = mg_raw(outs[3], outs[2]);
+    z = mg_raw(outs[5], outs[4]);
+
     return xyz_mk(x,y,z);
 }

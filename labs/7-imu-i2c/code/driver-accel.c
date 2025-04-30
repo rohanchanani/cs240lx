@@ -60,8 +60,9 @@ void notmain(void) {
         WHO_AM_I_REG      = 0x75, 
         WHO_AM_I_VAL = 0x68,       
     };
-
+    trace("abotu to read\n");
     uint8_t v = imu_rd(dev_addr, WHO_AM_I_REG);
+    trace("READ DIDN'T HANG\n");
     if(v != WHO_AM_I_VAL)
         panic("Initial probe failed: expected %b (%x), have %b (%x)\n", 
             WHO_AM_I_VAL, WHO_AM_I_VAL, v, v);
