@@ -11,6 +11,14 @@
 
 #include "breakpoint.h"
 #include "cpsr-util.h"
+#include "memmap.h"
+#include "asm-helpers.h"
+
+cp_asm(scratch_2, p15, 0, c13, c0, 2)
+cp_asm(scratch_3, p15, 0, c13, c0, 3)
+
+static volatile uint32_t *counts;
+static uint32_t code_size;
 
 // counter of the number of instructions.
 static volatile unsigned n_inst = 0;
@@ -39,10 +47,13 @@ void pixie_verbose(int verbose_p) {
 // called on each single-step exception. see
 // <ss-pixie-asm.S>
 void prefetch_abort_vector(uint32_t pc) {
+    trace("DIFF: %d\n", scratch_2_get() - scratch_3_get());
     if(!brkpt_fault_p())
         panic("have a non-breakpoint fault\n");
 
     n_inst++;
+    uint32_t idx = (pc - ((uint32_t) __code_start__))/4;
+    counts[idx]++;
     pixout("%d: ss fault: pc=%x\n", n_inst, pc);
 
     // set a mismatch on the fault pc so that we can run it.
@@ -111,6 +122,14 @@ cp_asm_set(vector_base_asm, p15, 0, c12, c0, 0)
 void pixie_start(void) {
     // vector of exception handlers: see <ss-pixie-asm.S>
     // check alignment and then set the vector base to it.
+    //
+    kmalloc_init(1);
+    code_size = (uint32_t) __code_end__ - (uint32_t) __code_start__;
+    counts = kmalloc(code_size);
+    for (uint32_t i=0; i*4 < code_size; i++) {
+        counts[i] = 0;
+    }
+
     extern uint32_t pixie_exception_vec[];
     uint32_t vec = (uint32_t)pixie_exception_vec;
     unsigned rem = vec % 32;
@@ -165,5 +184,58 @@ unsigned pixie_stop(void) {
 }
 
 void pixie_dump(unsigned N) {
-    todo("build this");
+    // nothing to do if zero or no data
+    if (N == 0 || code_size == 0) return;
+
+    // clamp N to at most code_size
+    if (N > code_size) N = code_size;
+
+    // allocate our index buffer
+    uint32_t *results = kmalloc(N * sizeof *results);
+    if (!results) {
+        trace("pixie_dump: kmalloc(%u) failed\n", N);
+        return;
+    }
+
+    // 1) seed with the first N indices
+    for (unsigned i = 0; i < N; ++i) {
+        results[i] = i;
+    }
+
+    // 2) sort results[0…N-1] by counts[...] ascending
+    for (unsigned i = 0; i + 1 < N; ++i) {
+        for (unsigned j = i + 1; j < N; ++j) {
+            if (counts[results[j]] < counts[results[i]]) {
+                uint32_t tmp = results[i];
+                results[i] = results[j];
+                results[j] = tmp;
+            }
+        }
+    }
+
+    // 3) scan the rest of the array, replacing the current minimum
+    //    whenever we find a bigger count, then "bubble" it into place
+    for (unsigned i = N; i*4 < code_size; ++i) {
+        if (counts[i] <= counts[results[0]]) 
+            continue;
+        results[0] = i;
+        // bubble up: move new entry up until order is restored
+        unsigned k = 0;
+        while (k + 1 < N && counts[results[k]] > counts[results[k+1]]) {
+            uint32_t tmp = results[k];
+            results[k]    = results[k+1];
+            results[k+1]  = tmp;
+            ++k;
+        }
+    }
+
+    // 4) print them out in descending order (largest first)
+    for (unsigned i = 0; i < N; ++i) {
+        unsigned rank = N - i;  // 1 = largest, N = smallest of top‐N
+        uint32_t idx   = results[i];
+        trace("Rank %d: address=%x count=%d\n",
+              rank,
+              idx * sizeof *counts + (uint32_t) __code_start__,
+              counts[idx]);
+    }
 }

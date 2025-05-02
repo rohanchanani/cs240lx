@@ -4,6 +4,7 @@
 void nop_10(void);
 
 void notmain(void) {
+    caches_enable();
     pixie_verbose(1);
     pixie_start();
     nop_10();
