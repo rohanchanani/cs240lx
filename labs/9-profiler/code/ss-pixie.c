@@ -19,7 +19,7 @@ cp_asm(scratch_3, p15, 0, c13, c0, 3)
 
 static volatile uint32_t *counts;
 static uint32_t code_size;
-
+static int kmalloc_is_init = 0;
 // counter of the number of instructions.
 static volatile unsigned n_inst = 0;
 
@@ -123,7 +123,10 @@ void pixie_start(void) {
     // vector of exception handlers: see <ss-pixie-asm.S>
     // check alignment and then set the vector base to it.
     //
-    kmalloc_init(1);
+    if (!kmalloc_is_init) {
+	kmalloc_is_init = 1;
+    	kmalloc_init(1);
+    }
     code_size = (uint32_t) __code_end__ - (uint32_t) __code_start__;
     counts = kmalloc(code_size);
     for (uint32_t i=0; i*4 < code_size; i++) {

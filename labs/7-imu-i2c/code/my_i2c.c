@@ -118,7 +118,6 @@ int i2c_write(uint8_t addr, const uint8_t *buf, unsigned n)
 int i2c_read(uint8_t addr, uint8_t *buf, unsigned n)
 {
     bsc_clear_fifo_and_status();
-
     PUT32(BSC0_ADDRESS, addr & 0x7F);
     PUT32(BSC0_DLEN   , n);
 

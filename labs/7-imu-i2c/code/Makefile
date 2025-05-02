@@ -1,5 +1,5 @@
 PROGS = driver-gyro.c
-PROGS = driver-accel.c
+#PROGS = driver-accel.c
 #PROGS = tester.c
 
 # when you build yours swap this.
