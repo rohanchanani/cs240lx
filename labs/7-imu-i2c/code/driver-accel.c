@@ -68,6 +68,9 @@ void notmain(void) {
             WHO_AM_I_VAL, WHO_AM_I_VAL, v, v);
     printk("SUCCESS: mpu-6050 acknowledged our ping: WHO_AM_I=%b!!\n", v);
 
+    trace("Accel testing\n");
+    accel_test(dev_addr);
+    trace("done\n");
     // hard reset: the device won't magically reset when your pi reboots.
     mpu6050_reset(dev_addr);
 

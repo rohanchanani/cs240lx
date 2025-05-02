@@ -1,5 +1,5 @@
 PROGS = driver-gyro.c
-#PROGS = driver-accel.c
+PROGS = driver-accel.c
 #PROGS = tester.c
 
 # when you build yours swap this.
@@ -17,5 +17,7 @@ BOOTLOADER = my-install
 LGCC ?= $(CS240LX_2025_PATH)/lib/libgcc.a
 
 LIBS += $(LGCC)
+LIBS += $(LIBM)
+CFLAGS += $(LIBM_INC)
 LIB_POST := $(LGCC)
 include $(CS240LX_2025_PATH)/libpi/mk/Makefile.robust-v2

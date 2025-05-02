@@ -49,16 +49,14 @@ static inline void bsc_clear_fifo_and_status(void)
     PUT32(BSC0_STATUS, bit_set(0, 1) | bit_set(0, 8) | bit_set(0, 9));
 }
 
-void i2c_init(void)
-{
-    i2c_gpio_init();                 // <-- NEW
-
-    PUT32(BSC0_DIVIDER, 1500);       // 100 kHz for a 150 MHz core
+void i2c_init_clk_div(uint32_t divider) {
+    i2c_gpio_init();
+    PUT32(BSC0_DIVIDER, divider);
     bsc_clear_fifo_and_status();
-    // disable clock-stretch timeout while we bring the IMU up
-    //PUT32(BSC0_DELAY , 0);   // optional: keep default sampling delays
-    //PUT32(BSC0_CLKT  , 0);   // 0 = timeout disabled
+}
 
+void i2c_init(void) {
+    i2c_init_clk_div(0);
 }
 
 /*********************************************************************

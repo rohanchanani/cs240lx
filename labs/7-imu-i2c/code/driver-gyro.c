@@ -49,6 +49,7 @@ void notmain(void) {
             WHO_AM_I_VAL, WHO_AM_I_VAL, v, v);
     printk("SUCCESS: mpu-6050 acknowledged our ping: WHO_AM_I=%b!!\n", v);
 
+    gyro_test(dev_addr);
     // hard reset: it won't be when your pi reboots.
     mpu6050_reset(dev_addr);
 

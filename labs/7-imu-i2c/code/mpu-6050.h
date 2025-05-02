@@ -26,7 +26,7 @@ xyz_print(const char *msg, imu_xyz_t xyz) {
 // set before won't be preserved.
 void mpu6050_reset(uint8_t addr);
 
-
+int gyro_test(uint8_t addr);
 /************************************************************************
  * trivial accel interface: you may want to extend it w/ any i2c information
  * needed.
@@ -93,6 +93,7 @@ imu_xyz_t gyro_rd(const gyro_t *h);
 // scale reading by the initialized dps.
 imu_xyz_t gyro_scale(gyro_t *h, imu_xyz_t xyz);
 
+int accel_test(uint8_t addr);
 
 /*************************************************************************
  * used to talk to i2c: generally won't use these in the client.
