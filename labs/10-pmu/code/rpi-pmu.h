@@ -13,6 +13,8 @@
 // use the <cp_asm> macro to define the different 
 // get/set PMU instructions.
 cp_asm(pmu_cycle, p15, 0, c15, c12, 1)
+cp_asm(pmu_control, p15, 0, c15, c12, 0)
+
 
 // you should fill in some additional ones.
 
@@ -37,8 +39,6 @@ static inline void pmu_off(void) {
 
 // p 3-134 arm1176.pdf: configure the PMU control register
 static inline void pmu_control_config(uint32_t in) {
-    todo("implement");
-
     pmu_control_set(in);
 }
 
@@ -46,12 +46,12 @@ static inline void pmu_control_config(uint32_t in) {
 // field from the PMU control register and 
 // returning it.
 static inline uint32_t pmu_type0(void) {
-    todo("implement");
+    return bits_get(pmu_control_get(), 20, 27);
 }
 
 // set PMU event0 as <type> and enable it.
 static inline void pmu_enable0(uint32_t type) {
-    todo("implement");
+    pmu_control_set(bit_set(bits_set(pmu_control_get(), 20, 27, type), 4));
     assert(pmu_type0() == type);
 }
 
@@ -59,13 +59,13 @@ static inline void pmu_enable0(uint32_t type) {
 // field from the PMU control register and 
 // returning it.
 static inline uint32_t pmu_type1(void) {
-    todo("implement");
+    return bits_get(pmu_control_get(), 12, 19);
 }
 
 // set event1 as <type> and enable it.
 static inline void pmu_enable1(uint32_t type) {
     assert((type & 0xff) == type);
-    todo("implement");
+    pmu_control_set(bit_set(bits_set(pmu_control_get(), 12, 19, type), 5));
 
     assert(pmu_type1() == type);
 }
@@ -87,9 +87,9 @@ static inline void pmu_enable(unsigned n, uint32_t type) {
 // should be eliminated at compile time.
 static inline uint32_t pmu_event_get(unsigned n) {
     if(n==0)
-        return pmu_event0_get();
+        return pmu_type0();
     else if(n == 1)
-        return pmu_event1_get();
+        return pmu_type1();
     else
         panic("bad PMU coprocessor number=%d\n", n);
 }
