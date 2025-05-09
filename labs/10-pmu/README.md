@@ -106,6 +106,9 @@ Incomplete set of Ways to prevent:
 ------------------------------------------------------------------
 #### Part 1: Implement `code/rpi-pmu.h`
 
+***NOTE: In the interests of getting people writing the weird programs
+we actually pushed an implementation of this code/rpi-pmu.h.staff***
+
 The first thing to do is to define the PMU routines.  In the interest of
 getting to puzzle quickly we give you a bunch of the definitions and some
 helper macros --- you have to write the low-level manipulation routines.
@@ -264,6 +267,17 @@ Use the counters to figure out:
 
   5. Use the counters to figure out the branch prediction algorithm.  
 
+  6. Since the d-cache and tlb counters require virtual memory, we
+     pushed a virtual memory implementation `code-vm/dcache-test.c` that
+     sets up a simple identity VM mapping and does some simple tests to
+     validate expected behavior using the PMU counters: 
+        1. That the first data access to cached memory misses in 
+           the both the d-cache and micro d-tlb (compulsory misses).
+        2. That subeqeuent accesses hit;
+        3. After invalidating the tlb,  everything misses again.
+
+     You can easily mess with the test to measure other things.
+
 ------------------------------------------------------------------
 #### Part 3: write tiny programs to show other counters.
 
@@ -271,6 +285,30 @@ This is a choose-your-own adventure:  look
 through the counters and write the smallest programs you can to shows
 off something they can measure.  You'll notice that some of them don't
 do exactly what they claim.
+
+Some easy ones:
+  1. Count the write back drained.  AFAIK, both the "dsb" and "dmb"
+     barriers increment.  We have function calls for these in libpi.
+     You can also inline them:
+
+        cp_asm_set_raw(cp15_dmb, p15, 0, c7, c10, 5)
+        cp_asm_set_raw(cp15_dsb, p15, 0, c7, c10, 4)
+        #define cp15_dmb cp15_dmb_set_raw
+        #define cp15_dsb cp15_dsb_set_raw
+
+  2. Data accesses (`data_access`): seems to work as expected.  I
+     used `volatile` accesses to defeat the compiler.  
+
+     Puzzle (that I don't know): why does the `wb_drain` (0x12) also
+     increase?  this doesn't make sense to me.
+
+  3. call-ret: the call (`call_cnt`) and return (`ret_hit`) counters
+     for me only seem to work with the branch prediction turned on.
+     And the return hits seem to max out at 3.  Let me know if you figure
+     out anything more than this!
+
+  4. Branch: branches include at least "branch and link" (function calls).
+     The branch counters are unclear to me, tbh.
 
 I'll add some suggestions (which you can ignore) as the lab goes.
 If you see this sentence do a pull!
