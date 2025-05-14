@@ -297,7 +297,6 @@ void notmain(void) {
     enum { N = 10 };
     for(int i = 0; i < N; i++) {
         output("about to do a PUT32!\n");
-
         // write a 32 bit value so we can
         // make sure no byte got messed up or
         // ignored.
