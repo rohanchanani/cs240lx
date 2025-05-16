@@ -1,5 +1,17 @@
 ## Memcheck trap II: the system.
 
+### Clarifications
+
+NOTE: 
+  - You *do not* have to textually match the error messages for
+    Part 2 (the purify checker).   If you do, it's great for us for
+    grading, but you just have to get the type of operation (load,
+    store), and where the error was (before or after the block and by
+    how many bytes).
+
+### Overview
+
+
 Last time we did an ad hoc memory trapping hack so you could grab
 all loads and stores using domain tricks and watchpoint faults.
 
@@ -160,6 +172,144 @@ You now have a simple, clean, kernel level memory corruption checker.
 Very, very few people can say the same.
 
 ------------------------------------------------------------------------
-### Extensions.
+#### Extension: compute the actual number of bytes accessed.
 
-There are tons of extensions.  If you see this sentence do a pull.
+The biggest limit of the current code is that it doesn't correctly
+compute how many bytes an instruction accesses.  For this you'll parse
+the machine instruction and determine how many bytes it accesses.
+You should write some test code that shows that you do this correctly.
+
+(If you are blocked on this I do have a header for it.)
+
+-------------------------------------------------------------------------------
+#### Extension: replace a bunch of our `.o` files.
+
+We use a bunch of code from old labs.  You should already have versions,
+so can start dropping in yours instead of ours.
+
+-------------------------------------------------------------------------------
+#### Extension: add simple shadow to `check-purify.c`
+
+Here you'll do a simple shadow memory.  We'll just allocate a single 4-byte word
+to keep things easy.  There are three parts to this:
+
+  1. For each byte of heap memory, we'll have a byte of shadow memory holding
+     its state.  I put the shadow memory in the second half of the heap
+     Create and map this during your own time initialization.
+
+  2. In `purify_alloc`, turn checking off so the shadow memory can be
+     written, mark its shadow memory as `ALLOCATED`, and then turn
+     checking back off.
+
+     How this is used: The exception handler will check if the memory
+     being read or written to is `ALLOCATED` and give errors for
+     everything else.  It needs to be a system call since eventually we
+     will be protecting the shadow memory with its own domain id.
+
+  3. In `purify_free` mark the state as `FREED`.
+
+Measure how much things get sped up.  (For the slow test it should
+be significant).
+
+------------------------------------------------------------------------
+#### Extension: simple device memory checker.
+
+Device memory should only be written with a str instruction and only
+loaded with a ldr instrution --- no `push`, `pop`, load byte store byte
+etc.  This is a pretty  simple checker that gets you used to messing
+around with domains.
+
+  1. Put the device memory in its own domain.
+  2. Pass this domain ID to the memtrace checker.
+  3. Check every device access to make sure it uses the right
+     instructions.
+  4. Run a bunch of device code and flag errors. 
+  5. To catch compiler bugs, you can redefine `put32`, `get32` etc
+     in the `rpi.h` header to be inline functions that take volatile
+     32-bit pointers and perform the assignment (put32) or dereference
+     (get32).  This will give many more opportunities for the compiler
+     to cause problems.
+  6. Even more fancy: you can extend the checker to detect when we read
+     or write one device A and then read or write a second device
+     B without performing a memory barrier.  You'd just need to 
+     add code that detects when you call the memory barrier code.
+     (You could override the routine, rewrite it using your JIT 
+     knowledge, or possibly add single-stepping to look for the 
+     barrier instruction.)
+
+You will probably want to modify `memmap-default.c` so that it tags
+BCM memory better.  You may need to put these in domain 0 since we map
+device memory (BCM) using 16MB memory supersections and the arm1176 doc
+states supersections have a domain 0.  (Note, I haven't tested if this
+is true for pinned mappings or only true for page tables.)
+
+
+------------------------------------------------------------------------
+#### Extension: fancier device memory checker
+
+A very common, nasty problem in embedded is that the code uses pointers
+to manipulate device memory, but either the programmer does not use
+`volatile` correctly or the compiler has a bug.   
+
+Device memory bugs are very nasty and also very easy to make since you
+are doing stuff to memory that the compiler thinks is redundant.  For
+example:
+  - Multiple back-to-back writes to the same location, so the compiler
+    believes it just needs to do the last write.  Examples: 
+    both the UART and i2c fifo queue.
+  - Multiple reads to the same location without an intervening
+    write (so that the compiler believes it can remove them).  This
+    came up when we did mailbox and UART "is there space" checks.
+
+As a recent example, several people had device i2c bugs because they
+were sloppy with not using `volatile`.
+
+Using your memory tracing you can write a checker for this pretty
+easily.  The key property we will exploit is that `volatile` acceses
+are invariant across optimization levels.  The compiler cannot remove,
+reorder, or add them.  
+
+How:
+  1. Modify the memtrace code so that it can do memory trapping on
+     device memory.  This shouldn't require much work, but you will
+     have to be careful for circularity problems.
+  2. Run your device driver and log the device addresses read
+     and written along with the values.
+  3. As a sanity check: Re-run the device code against this log and
+     for each read, return the value read, and for each write, check that
+     the written value matches the log.  If the code is deterministic
+     and your code doesn't have bugs, this replay should succeed no
+     matter how many times you do it.
+  4. Now recompile the code with different optimization levels ("-O0",
+     "-O1", "-Ofast" etc) and rerun it against the log.  (You'll have to
+     ship the log over with your binary.) If any read or write changes
+     you know there is a bug.
+
+------------------------------------------------------------------------
+#### Extensions: protect system memory.
+
+Right now, the client code --- which is presumably buggy or we wouldn't
+be running a bug finder on it --- can corrupt our checker memory.
+We can extend our uses of domains to protect checker memory similarly
+to how we trap on heap:
+  1. Tag all checker memory with its own private domain ID.
+  2. By default, disable access to this domain.
+  3. When running the checker code, re-enable access to this domain.
+     When done running the checker code, disable it.
+  4. Any wild read or writes done by the client code will cause a fault.
+
+You can extend this to protecting one peer subsystem from another.
+(E.g., the virtual memory system from the file system and vice versa).
+
+There are different lengths you can push this, up to the extreme of
+protecting the stack, code and data and then running the untrusted code
+at a lower privilege so that it can't arbitrarily give itself access.
+Starts to look like a OS with user code :).  There are some linker script
+tricks you can play to keep different subsystems isolated from each other.
+Interesting exercise if you push it far.
+
+
+------------------------------------------------------------------------
+#### Extensions.
+
+Adding more extensions.  If you see this sentence do a pull.
