@@ -13,10 +13,9 @@
 // use the <cp_asm> macro to define the different 
 // get/set PMU instructions.
 cp_asm(pmu_cycle, p15, 0, c15, c12, 1)
+cp_asm(pmu_event0, p15, 0, c15, c12, 2)
+cp_asm(pmu_event1, p15, 0, c15, c12, 3)
 cp_asm(pmu_control, p15, 0, c15, c12, 0)
-
-
-// you should fill in some additional ones.
 
 // turn PMU on (enables cycle counter)
 //
@@ -39,6 +38,12 @@ static inline void pmu_off(void) {
 
 // p 3-134 arm1176.pdf: configure the PMU control register
 static inline void pmu_control_config(uint32_t in) {
+    // 3-134 says to clear these.
+
+    // you have to *set* these bits to clear the event.
+    in = bits_set(in, 8, 10, 0b111);
+    assert(bits_get(in, 8,10) == 0b111);
+
     pmu_control_set(in);
 }
 
@@ -46,12 +51,18 @@ static inline void pmu_control_config(uint32_t in) {
 // field from the PMU control register and 
 // returning it.
 static inline uint32_t pmu_type0(void) {
-    return bits_get(pmu_control_get(), 20, 27);
+    uint32_t r = pmu_control_get();
+    return bits_get(r, 20, 27);
 }
 
 // set PMU event0 as <type> and enable it.
 static inline void pmu_enable0(uint32_t type) {
-    pmu_control_set(bit_set(bits_set(pmu_control_get(), 20, 27, type), 4));
+    assert((type & 0xff) == type);
+
+    uint32_t r = pmu_control_get();
+    r = bits_set(r, 20, 27, type);
+    pmu_control_config(r | 0b11);
+
     assert(pmu_type0() == type);
 }
 
@@ -59,13 +70,17 @@ static inline void pmu_enable0(uint32_t type) {
 // field from the PMU control register and 
 // returning it.
 static inline uint32_t pmu_type1(void) {
-    return bits_get(pmu_control_get(), 12, 19);
+    uint32_t r = pmu_control_get();
+    return bits_get(r, 12, 19);
 }
 
 // set event1 as <type> and enable it.
 static inline void pmu_enable1(uint32_t type) {
     assert((type & 0xff) == type);
-    pmu_control_set(bit_set(bits_set(pmu_control_get(), 12, 19, type), 5));
+
+    uint32_t r = pmu_control_get();
+    r = bits_set(r, 12, 19, type);
+    pmu_control_config(r | 0b11);
 
     assert(pmu_type1() == type);
 }
@@ -87,9 +102,9 @@ static inline void pmu_enable(unsigned n, uint32_t type) {
 // should be eliminated at compile time.
 static inline uint32_t pmu_event_get(unsigned n) {
     if(n==0)
-        return pmu_type0();
+        return pmu_event0_get();
     else if(n == 1)
-        return pmu_type1();
+        return pmu_event1_get();
     else
         panic("bad PMU coprocessor number=%d\n", n);
 }

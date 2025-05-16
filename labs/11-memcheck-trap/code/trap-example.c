@@ -204,6 +204,7 @@ void memtrace_handler(regs_t *r, uint32_t fault_addr, int load_p) {
 static void data_fault(regs_t *r) {
     // b4-43 [140e pinned mem]
     if (watchpt_fault_p()) {
+	trace("CAUGHT WATCHPT");
     	watchpt_off(watchpt_fault_addr());
 	trap_on();
 	switchto(r);
@@ -228,9 +229,6 @@ static void data_fault(regs_t *r) {
     //  - PUT32 = str r1, [r0]
     //  - GET32 = ldr r0, [r0]
     watchpt_on(fault_addr);
-
-    // turn trapping back on
-    trap_on();
 
     // jump back 
     switchto(r);
@@ -266,7 +264,7 @@ void notmain(void) {
     trap_off();
 
     uint32_t *v = kmalloc(sizeof *v);
-
+	
     // turn trapping back on.  NOTE: for this
     // simplistic test when trapping is on
     // we can *only* read/write to heap memory 

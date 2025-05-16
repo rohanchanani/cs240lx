@@ -67,6 +67,23 @@ static inline uint32_t armv6_b(uint32_t bl_pc, uint32_t target) {
      return 0xea000000 | ((result >> 2) & 0xffffff);
 }
 
+typedef void (*func_t)(void);
+
+func_t compile(int_fp *intv, unsigned n) {
+    int inst = 0;
+    static uint32_t compile[1000];
+    compile[inst++] = armv6_push(14);
+    for (int i = 0; i < n; i++) {
+ 	compile[inst] = armv6_bl((uint32_t) &compile[inst], (uint32_t) intv[i]);
+       inst++;	
+    }
+    compile[inst++] = armv6_pop(14);
+    compile[inst++] = armv6_bx(14);
+    //result[inst++] = armv6_bx(pc_val_get(), (uint32_t) intv[n-1]);
+    func_t = (func_t) compile;
+    return fp;
+}
+
 
 void int_compile(int_fp *intv, unsigned n) {
      int inst = 0;
@@ -103,7 +120,7 @@ void notmain(void) {
     // jump-threadig, must either:
     //  1. generate code when cache is off.
     //  2. invalidate cache before use.
-    // enable_cache();
+    caches_enable();
 
     cnt = 0;
     TIME_CYC_PRINT10("cost of generic-int calling",  generic_call_int(intv,n));

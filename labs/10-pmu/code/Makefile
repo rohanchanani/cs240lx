@@ -1,8 +1,15 @@
 # very simple tests. start here.
 
 PROGS := 2-pmu-test.c
-PROGS := 1-pmu-test.c
-PROGS := 0-pmu-test.c
+PROGS += 1-pmu-test.c
+PROGS += 0-pmu-test.c
+PROGS += 3-pmu-test.c
+PROGS := 4-pmu-test.c
+#PROGS += 5-pmu-test.c
+#PROGS += 6-pmu-test.c
+#PROGS += 7-pmu-test.c
+#PROGS += 8-pmu-test.c
+#PROGS += 9-pmu-test.c
 
 COMMON_SRC := measure-fns.c
 COMMON_SRC += measure-asm.S
