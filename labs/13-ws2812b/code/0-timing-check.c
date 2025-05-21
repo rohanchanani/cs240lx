@@ -37,7 +37,7 @@
 enum { pix_pin = 21 };
 
 // the alignment we need for today.
-#define align()  asm volatile (".align 4")
+#define align()  asm volatile (".align 5")
 
 //********************************************************************
 // part 1. even doing nothing has overhead (of course).  
@@ -254,11 +254,16 @@ void part6(void) {
 
 }
 
+void foo() {
+    gpio_set_off_raw(21);
+}
+
 
 void notmain(void) {
     // enable icache and branch prediction.
     caches_enable();
 
+    gpio_init();
     // not needed since we don't use the result.
     gpio_set_output(pix_pin);
 

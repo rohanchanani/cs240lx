@@ -59,6 +59,7 @@
  *      T1L = 200ns + eps
  */
 #include "cycle-count.h"
+#include "asm-helpers.h"
 
 // A+ CPU speed: 700MHz (700 million cycles per second)
 // Cool use of your mailbox code: Overclock the pi to increase the
@@ -85,14 +86,13 @@
 //      delays to the lowest that seem to consistently work.  for a long
 //      light strip this can add up.
 enum { 
-#   error "you need to define these enums using the datasheet."
 
         // to send a 1: set pin high for T1H ns, then low for T0H ns.
-        T1H = ns_to_cycles(0),        // Width of a 1 bit in cycles
-        T0H = ns_to_cycles(0),        // Width of a 0 bit in cycles
+        T1H = ns_to_cycles(900),        // Width of a 1 bit in cycles
+        T0H = ns_to_cycles(350),        // Width of a 0 bit in cycles
         // to send a 0: set pin high for T1L ns, then low for T0L ns.
-        T1L = ns_to_cycles(0),        // Width of a 1 bit in cycles
-        T0L = ns_to_cycles(0),        // Width of a 0 bit in cycles
+        T1L = ns_to_cycles(350),        // Width of a 1 bit in cycles
+        T0L = ns_to_cycles(900),        // Width of a 0 bit in cycles
 
         // to make the LED switch to the new values, old the pin low for FLUSH ns
         FLUSH = ns_to_cycles(50 *1000)    // how long to hold low to flush
@@ -113,19 +113,30 @@ enum {
 #define gpio_write "error"
 
 
+cp_asm(scratch_2, p15, 0, c13, c0, 2)
+cp_asm(scratch_3, p15, 0, c13, c0, 3)
+
+static inline void gpio_init(void) {
+    scratch_2_set(0x2020001C);
+    scratch_3_set(0x20200028);
+}
+
 // duplicate gpio_set_on/gpio_set_off so we can inline to 
 // reduce overhead. they have to run in < the delay we are 
 // shooting for.
 static inline void gpio_set_on_raw(unsigned pin) {
-    todo("write this code");
+    *((unsigned *) scratch_2_get()) = 1<<(pin);
 }
 static inline void gpio_set_off_raw(unsigned pin) {
-    todo("write this code");
+    *((unsigned *) scratch_3_get()) = 1<<(pin);
 }
 
 // use cycle_cnt_read() to delay <n_cyc> cycles measured from <start_cyc>
 static inline void delay_ncycles(unsigned start_cyc, unsigned n_cyc) {
-    todo("write this code");
+    uint32_t cyc;
+    do {
+        asm volatile("MRC p15, 0, %0, c15, c12, 1" : "=r"(cyc));
+    } while(cyc - start_cyc < n_cyc-8);
 }
 
 /****************************************************************************
@@ -141,42 +152,48 @@ static inline void delay_ncycles(unsigned start_cyc, unsigned n_cyc) {
 // write 1 for <ncycles>: since reading the cycle counter itself takes cycles
 // you may need to add a constant to correct for this.
 static inline void write_1(unsigned pin, unsigned ncycles) {
-    todo("use gpio_set_on_raw to write 1 for <ncycles>");
+    uint32_t out;
+    asm volatile("MRC p15, 0, %0, c15, c12, 1" : "=r"(out));
+    gpio_set_on_raw(pin);
+    delay_ncycles(out, ncycles-15);
 }
 
 // write 0 for <ncycles>: since reading the cycle counter takes cycles you
 // may need to add a constant to correct for it.
 static inline void write_0(unsigned pin, unsigned ncycles) {
-    todo("use gpio_set_off_raw to write 0 for <ncycles>");
+    uint32_t out;
+    asm volatile("MRC p15, 0, %0, c15, c12, 1" : "=r"(out));
+    gpio_set_off_raw(pin);
+    delay_ncycles(out, ncycles-15);
 }
 
 // implement T1H from the datasheet 
 //   (H=high, so call write_1 with the right delay)
 static inline void t1h(unsigned pin) {
-    unimplemented();
+    write_1(pin, T1H);
 }
 
 // implement T0H from the datasheet 
 //   (H=high, so call write_1 with the right delay)
 static inline void t0h(unsigned pin) {
-    unimplemented();
+    write_1(pin, T0H);
 }
 
 // implement T1L from the datasheet. 
 //   (L=low, so call write_0 with the right delay)
 static inline void t1l(unsigned pin) {
-    unimplemented();
+    write_0(pin, T1L);
 }
 
 // implement T0L from the datasheed.
 //   (L=low, so call write_0 with the right delay)
 static inline void t0l(unsigned pin) {
-    unimplemented();
+    write_0(pin, T0L);
 }
 
 // implement RESET from the datasheet.
 static inline void treset(unsigned pin) {
-    unimplemented();
+    write_0(pin, FLUSH);
 }
 
 /***********************************************************************************
@@ -192,7 +209,13 @@ static inline void pix_flush(unsigned pin) {
 
 // transmit a {0,1} bit to the ws2812b
 static inline void pix_sendbit(unsigned pin, uint8_t b) {
-    unimplemented();
+    if (b) {
+        t1h(pin);
+        t1l(pin);
+    } else {
+        t0h(pin);
+        t0l(pin);
+    }
 }
 
 // use pix_sendbit to send byte <b>
@@ -201,7 +224,15 @@ static inline void pix_sendbit(unsigned pin, uint8_t b) {
 // the inlining it becomes huge: unclear if better.  if you decide to 
 // inline it, make sure you run tests before and after.  
 static void pix_sendbyte(unsigned pin, uint8_t b) {
-    unimplemented();
+    pix_sendbit(pin, b & 0x80);
+    pix_sendbit(pin, b & 0x40);
+    pix_sendbit(pin, b & 0x20);
+    pix_sendbit(pin, b & 0x10);
+    pix_sendbit(pin, b & 0x08);
+    pix_sendbit(pin, b & 0x04);
+    pix_sendbit(pin, b & 0x02);
+    pix_sendbit(pin, b & 0x01);
+
 }
 
 // use pix_sendbyte to send bytes [<r> red, <g> green, <b> blue] out 
@@ -212,7 +243,9 @@ static void pix_sendbyte(unsigned pin, uint8_t b) {
 // push them).  when you optimize it's possible you need to trim the delays
 // you use. 
 static inline void pix_sendpixel(unsigned pin, uint8_t r, uint8_t g, uint8_t b) {
-    unimplemented();
+    pix_sendbyte(pin, g);
+    pix_sendbyte(pin, r);
+    pix_sendbyte(pin, b);
 }
 
 // make sure we allow these routines in client code!

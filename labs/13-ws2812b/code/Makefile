@@ -1,5 +1,5 @@
 # do this last.
-PROGS = 2-neopix.c 
+PROGS = 3-gpt.c 
 # do this second:
 PROGS = 1-blink.c  
 # do this first.
