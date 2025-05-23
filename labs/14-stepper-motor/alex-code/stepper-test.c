@@ -11,23 +11,23 @@
 #define MS3 26
 
 // play around with this!
-#define DELAY_BETWEEN_STEPS_USEC 10000 
+#define DELAY_BETWEEN_STEPS_USEC 10 
 
 void test_stepper(){
     printk("testing stepper\n");
     
     stepper_t * stepper = stepper_init(DIR, STEP);
 
-    for(int i = 0; i < 100; i++){
+    for(int i = 0; i < 1000; i++){
         assert(stepper_get_position_in_steps(stepper) == i);
         stepper_step_forward(stepper);
         delay_us(DELAY_BETWEEN_STEPS_USEC);
     }
 
-    for(int i = 0; i < 100; i++){
+    for(int i = 0; i < 1000; i++){
         stepper_step_backward(stepper);
         delay_us(DELAY_BETWEEN_STEPS_USEC);
-        assert(stepper_get_position_in_steps(stepper) == 99 - i);
+        assert(stepper_get_position_in_steps(stepper) == 999 - i);
     }
 
     printk("passed sw checks! How about the hardware?\n");
@@ -67,6 +67,7 @@ void test_stepper_with_interrupts(){
 
 void notmain(){
     uart_init();
+    kmalloc_init(1);
     printk("Stepper: starting\n");
 
     test_stepper();

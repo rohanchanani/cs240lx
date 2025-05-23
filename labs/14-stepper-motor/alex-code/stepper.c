@@ -3,11 +3,13 @@
 #include "math-helpers.h"
 
 stepper_t * stepper_init(unsigned dir, unsigned step){
-    kmalloc_init(1);
     stepper_t * stepper = kmalloc(sizeof(stepper_t));
     
-    unimplemented();
-
+    stepper->step_count = 0;
+    stepper->dir = dir;
+    stepper->step = step;
+    gpio_set_output(dir);
+    gpio_set_output(step);
     return stepper;
 }
 
@@ -23,13 +25,26 @@ stepper_t * stepper_init_with_microsteps(unsigned dir, unsigned step, unsigned M
 
 // how many gpio writes should you do?
 void stepper_step_forward(stepper_t * stepper){
-    unimplemented();
+    dev_barrier();
+    gpio_write(stepper->dir, 1);
+    delay_us(1);
+    gpio_write(stepper->step, 0);
+    delay_us(1);
+    gpio_write(stepper->step, 1);
+    delay_us(1000);
+    gpio_write(stepper->step, 0);
 
     stepper->step_count++;
 }
 
 void stepper_step_backward(stepper_t * stepper){
-    unimplemented();
+    gpio_write(stepper->dir, 0);
+    delay_us(1);
+    gpio_write(stepper->step, 0);
+    delay_us(1);
+    gpio_write(stepper->step, 1);
+    delay_us(1000);
+    gpio_write(stepper->step, 0);
 
     stepper->step_count--;
 }
