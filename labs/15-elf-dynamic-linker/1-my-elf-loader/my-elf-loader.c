@@ -17,27 +17,26 @@ void load_elf(char *filename, char *base) {
 void verify_elf(elf32_header *e_header) {
     // 1. Verify the ELF file magic number, which is 0x7f, 'E', 'L', 'F', in that order
     // Refer to 1-3 and 1-5.
-    todo("Verify the ELF file magic number");
-    // if (???)
-    //     panic("[MY-ELF] Not an ELF file!\n");
-    // else
-    //     printk("[MY-ELF] ELF file magic number verified\n");
+
+
+    if (e_header->e_ident[0]!=0x7f || e_header->e_ident[1] != 'E' || e_header->e_ident[2] != 'L' || e_header->e_ident[3] != 'F') 
+        panic("[MY-ELF] Not an ELF file!\n");
+    else
+        printk("[MY-ELF] ELF file magic number verified\n");
 
     // 2. Verify that the ELF file is either executable or shared object
     // Refer to 1-3.
-    todo("Verify that the ELF file is either executable or shared object");
-    // if (???)
-    //     panic("[MY-ELF] Not an executable or shared object ELF file!\n");
-    // else
-    //     printk("[MY-ELF] ELF file type verified\n");
+    if (e_header->e_type != 2 && e_header->e_type !=3)
+        panic("[MY-ELF] Not an executable or shared object ELF file!\n");
+    else
+        printk("[MY-ELF] ELF file type verified\n");
 
     // 3. Verify that the ELF file is for 32-bit architecture
     // Refer to 1-5 and 1-6.
-    todo("Verify that the ELF file is for 32-bit architecture");
-    // if (???)
-    //     panic("[MY-ELF] Not a 32-bit ELF file!\n");
-    // else
-    //     printk("[MY-ELF] ELF file architecture verified\n");
+    if (e_header->e_ident[4] != 1)
+        panic("[MY-ELF] Not a 32-bit ELF file!\n");
+    else
+        printk("[MY-ELF] ELF file architecture verified\n");
 }
 
 // Zero-initialize the .bss section
@@ -51,17 +50,17 @@ void verify_elf(elf32_header *e_header) {
 // Refer to 1-4, 1-9, 1-10, and 1-13
 void bss_zero_init(elf32_header *e_header) {
     todo("Zero-initialize the .bss section");
-    // elf32_sheader *e_sheaders = ???
-    // for (int i = 0; i < ???; i++) {
-    //     // .bss section found
-    //     if (e_sheaders[i].sh_type == SHT_NOBITS) {
-    //         char *bss_start = ???
-    //         char *bss_end = ???
-    //         memset(bss_start, 0, bss_end - bss_start);
-    //         printk("[MY-ELF] BSS section zero-initialized (%x - %x)\n", bss_start, bss_end);
-    //         return;
-    //     }
-    // }
+    elf32_sheader *e_sheaders = e_header->e_shoff;
+    for (int i = 0; i < ???; i++) {
+        // .bss section found
+        if (e_sheaders[i].sh_type == SHT_NOBITS) {
+            char *bss_start = ???
+            char *bss_end = ???
+            memset(bss_start, 0, bss_end - bss_start);
+            printk("[MY-ELF] BSS section zero-initialized (%x - %x)\n", bss_start, bss_end);
+            return;
+        }
+    }
 }
 
 // Jump to the ELF file's entry point.
