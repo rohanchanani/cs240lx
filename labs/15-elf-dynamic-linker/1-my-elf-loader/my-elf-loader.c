@@ -49,13 +49,12 @@ void verify_elf(elf32_header *e_header) {
 //   - Zero-initialize the .bss section
 // Refer to 1-4, 1-9, 1-10, and 1-13
 void bss_zero_init(elf32_header *e_header) {
-    todo("Zero-initialize the .bss section");
-    elf32_sheader *e_sheaders = e_header->e_shoff;
-    for (int i = 0; i < ???; i++) {
+    elf32_sheader *e_sheaders = (elf32_sheader *) e_header->e_shoff;
+    for (int i = 0; i < e_header->e_shnum; i++) {
         // .bss section found
         if (e_sheaders[i].sh_type == SHT_NOBITS) {
-            char *bss_start = ???
-            char *bss_end = ???
+            char *bss_start = (char *)e_sheaders[i].sh_offset;
+            char *bss_end = bss_start + e_sheaders[i].sh_size;
             memset(bss_start, 0, bss_end - bss_start);
             printk("[MY-ELF] BSS section zero-initialized (%x - %x)\n", bss_start, bss_end);
             return;
@@ -68,13 +67,12 @@ void jump_to_elf_entry(elf32_header *e_header) {
     // Find the entry point of the ELF file.
     // The entry point is the address of the first instruction to execute
     // Refer to 1-4
-    todo("Find the entry point of the ELF file");
-    // uint32_t entry_point = ???;
-    // printk("[MY-ELF] Entry point: %x\n", entry_point);
+
+    uint32_t entry_point = e_header->e_entry;
+    printk("[MY-ELF] Entry point: %x\n", entry_point);
 
     // Branch to the entry point. Woohoo!
-    todo("Branch to the entry point");
     // printk("[MY-ELF] Branching to the entry point\n");
-    // ???
+    BRANCHTO(entry_point);
     // panic("[MY-ELF] Shouldn't reach here!\n");
 }
