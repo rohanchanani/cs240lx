@@ -30,7 +30,7 @@ void notmain(void)
 	}
 
 //USE THIS FOR DEBUGGING PURPOSES - CHANGE TO 0 TO RUN PROPERLY
-#if 1
+#if 0
 	printk("Running code on GPU...\n");
 
 	int debug_time = timer_get_usec();
