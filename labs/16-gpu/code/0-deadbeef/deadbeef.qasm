@@ -1,6 +1,5 @@
 .include "../share/vc4inc/vc4.qinc"
 
-mov 
 
 mov vw_setup, vpm_setup(4, 1, h32(0))   # Write 4 rows, 
                                         # increment by 1 after each write, 
